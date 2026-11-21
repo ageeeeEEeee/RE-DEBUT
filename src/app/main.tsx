@@ -28,10 +28,10 @@ function Cover({ children }: { children: ReactNode }) {
   </section>;
 }
 
-function Artwork({ item, className }: { item: RecordItem; className?: string }) {
+function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {
   const [failed, setFailed] = useState('');
   if (!item.artwork || failed === item.artwork) return null;
-  return <img className={className} src={item.artwork} alt="" loading="lazy" decoding="async"
+  return <img className={className} src={item.artwork} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async"
     referrerPolicy="no-referrer" onError={() => setFailed(item.artwork ?? '')}/>;
 }
 
@@ -205,27 +205,33 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
   const mark = saved.marks[item.id];
   return <>
     <DetailBack/>
-    <div className="page-heading"><div className="kicker"><Disc3 size={19}/> {group.name} · {item.kind}</div>
-      <h1>{item.title}</h1><p>{dateLabel(item.date)} · {item.region}</p></div>
-    <section className="panel detail">
-      <div className="section-title"><h2>发行资料</h2><Badge>{item.status}</Badge></div>
-      <div className="detail-layout">
-        <div>
-          <p>{item.description}</p>
-          <dl>
-            <dt>相关成员</dt><dd>{item.members.join(' · ')}</dd>
-            <dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd>
-            {item.source && <><dt>来源</dt><dd>{item.source.publisher}</dd><dt>核验日期</dt><dd>{item.source.checkedAt}</dd></>}
-          </dl>
-        </div>
-        {item.artwork && <div className="record-icon artwork"><Disc3 aria-hidden="true"/><Artwork item={item}/></div>}
+    <article className="release">
+      <div className="release-overview">
+        {item.artwork && <div className="record-icon release-cover"><Disc3 size={52} aria-hidden="true"/><Artwork item={item} priority/></div>}
+        <header className="release-intro">
+          <div className="release-kind"><Disc3 size={17} aria-hidden="true"/> {group.name} · {item.kind}</div>
+          <h1>{item.title}</h1>
+          <p className="release-date"><time dateTime={item.date}>{dateLabel(item.date)}</time> <span>·</span> {item.region}</p>
+          <p className="release-description">{item.description}</p>
+          <div className="actions">
+            <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
+            <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
+          </div>
+        </header>
       </div>
-      <div className="actions">
-        <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
-        <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
+      <section className="release-facts" aria-labelledby="release-facts-title">
+        <div className="section-title"><h2 id="release-facts-title">发行资料</h2><Badge>{item.status}</Badge></div>
+        <dl>
+          <div><dt>相关成员</dt><dd>{item.members.join(' · ')}</dd></div>
+          <div><dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd></div>
+          {item.source && <>
+            <div><dt>来源</dt><dd>{item.source.publisher}</dd></div>
+            <div><dt>核验日期</dt><dd><time dateTime={item.source.checkedAt}>{item.source.checkedAt}</time></dd></div>
+          </>}
+        </dl>
         {item.source && <a className="button secondary" href={item.source.url} target="_blank" rel="noreferrer">打开官方来源 <ArrowUpRight size={16}/></a>}
-      </div>
-    </section>
+      </section>
+    </article>
   </>;
 }
 
