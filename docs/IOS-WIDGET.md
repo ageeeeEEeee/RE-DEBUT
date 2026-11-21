@@ -1,0 +1,25 @@
+# 在 iPhone 主屏幕安装 RE:DEBUT 小组件
+
+小号和中号显示 TWICE 的历史日期、旅程天数、倍速和当日收录发行。小组件通过 Scriptable 运行，脚本自带发行档案，可在没有网页地址时使用。
+
+## 安装
+
+1. 在 iPhone 安装 [Scriptable](https://apps.apple.com/cn/app/scriptable/id1405459188)，打开一次。
+2. 从 RE:DEBUT 网页的「我的 → iPhone 主屏幕小组件」下载脚本。也可将交付的脚本文本传到手机并打开。复制文件中的全部文本。
+3. 在 Scriptable 点右上角「＋」，新建名为「RE:DEBUT」的脚本，粘贴全文，点运行。菜单可预览小号或中号。
+4. 长按 iPhone 主屏幕空白处，选择「编辑 → 添加小组件」，搜索「Scriptable」，选择小号或中号后添加。
+5. 长按新组件，选择「编辑小组件」，在 **Script** 中选「RE:DEBUT」。
+
+## 沿用网页旅程
+
+在网页的「我的 → 导出 JSON」保存备份。把 JSON 放到 iPhone 的「文件」中，再在 Scriptable 运行「RE:DEBUT」，选择「导入网页旅程备份」。小组件沿用备份中的起点、时区、日界线、倍速和暂停状态。网页里再次改变旅程设置后，可重新导入。收藏和已看状态仍由网页管理。
+
+如果没有导入备份，小组件从出道日开始独立计时。在 Scriptable 内可以暂停、恢复或切换倍速。iOS 决定主屏幕实际刷新时间，设置变更可先用「预览」核对。
+
+点按小组件默认打开 Scriptable 的设置菜单。有已部署的 HTTPS 网页地址时，可在菜单中设置点按后打开网页。电脑的 `127.0.0.1` 预览地址不能直接用作手机入口。
+
+## 从源码构建
+
+在项目根目录运行 `pnpm build:widget`，生成 `public/re-debut-widget.js`。复制此文件内容到 Scriptable。常规 `pnpm build` 也会生成它，并随网页构建一起部署。
+
+小组件渲染入口在 `src/widget/scriptable.mjs`。日期、发行区间和网页备份与 RE:DEBUT 网页共用同一套逻辑。

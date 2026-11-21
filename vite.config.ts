@@ -5,7 +5,7 @@ export default defineConfig({
   base: './',
   plugins: [VitePWA({
     registerType: 'autoUpdate',
-    includeAssets: ['icon.svg'],
+    includeAssets: ['icon.svg', 're-debut-widget.js'],
     manifest: {
       name: 'RE:DEBUT 偶像历史时间机', short_name: 'RE:DEBUT', lang: 'zh-CN',
       start_url: './', scope: './', display: 'standalone',

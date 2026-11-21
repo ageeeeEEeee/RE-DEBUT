@@ -4,7 +4,7 @@
 
 ![RE:DEBUT 旅程首页](docs/journey.png)
 
-[查看移动端档案馆截图](docs/archive-mobile.png) · [阅读开发与学习说明](docs/DEVELOPMENT.md)
+[查看移动端档案馆截图](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [阅读开发与学习说明](docs/DEVELOPMENT.md)
 
 ## 运行与验证
 

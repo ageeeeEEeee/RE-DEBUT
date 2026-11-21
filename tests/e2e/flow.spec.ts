@@ -22,6 +22,11 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   await page.getByRole('button', { name: '收藏', exact: true }).click();
   await page.getByRole('link', { name: '我的', exact: true }).click();
   await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
+  const widgetLink = page.getByRole('link', { name: '下载小组件脚本' });
+  await expect(widgetLink).toBeVisible();
+  const widget = await page.request.get(new URL((await widgetLink.getAttribute('href'))!, page.url()).href);
+  expect(widget.ok()).toBeTruthy();
+  expect(await widget.text()).toContain('await ReDebutWidget.run();');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('re-debut:v1')!).journey)).toEqual(snapshot);
   await page.reload();
   await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
