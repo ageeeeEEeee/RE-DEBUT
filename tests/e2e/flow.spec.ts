@@ -54,3 +54,18 @@ test('desktop landing and archive pass automated WCAG contrast and semantics che
   await expect(page.locator('.record').first().locator('img')).toHaveCount(0);
   await check();
 });
+
+test('a narrow release page loads the bundled handwriting and reflows bilingual text', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.route(url => url.hostname === 'twice.jype.com', route => route.abort());
+  await page.goto('./#/record/formula');
+  const heading = page.getByRole('heading', { name: 'Formula of Love: O+T=<3', exact: true });
+  await expect(heading).toHaveAttribute('lang', 'en');
+  expect(await heading.evaluate(async element => {
+    await document.fonts.ready;
+    return getComputedStyle(element).fontFamily.includes('Courgette') &&
+      [...document.fonts].some(face => face.family === 'Courgette' && face.status === 'loaded');
+  })).toBe(true);
+  await expect(page.getByRole('listitem')).toHaveCount(9);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

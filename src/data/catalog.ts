@@ -62,7 +62,7 @@ const rows: Row[] = [
 ];
 
 export type RecordItem = {
-  id: string; groupId: string; title: string; date: string; kind: Kind;
+  id: string; groupId: string; title: string; titleLanguage: string; date: string; kind: Kind;
   precision: 'day' | 'month' | 'year';
   members: string[]; description: string; region: string; artwork?: string;
   status: '已核验' | '待核验' | '演示数据';
@@ -72,7 +72,8 @@ export type RecordItem = {
 export const catalog: RecordItem[] = rows.map(([id, date, title, kind, url, member, description]) => {
   const japanese = url.startsWith(jp);
   return {
-    id, groupId: group.id, title, date, kind, precision: 'day', status: '已核验',
+    id, groupId: group.id, title, titleLanguage: id === 'kura-kura' || id === 'hare-hare' ? 'ja-Latn' : 'en',
+    date, kind, precision: 'day', status: '已核验',
     members: member ? [member] : group.members,
     description: description ?? (member ? member + ' 的个人发行。' : '收录于 TWICE' + (japanese ? ' 日本' : ' JYP') + '官方发行目录。'),
     region: japanese ? '日本目录' : 'JYP 目录', artwork: artworkById[id],

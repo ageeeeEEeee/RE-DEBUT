@@ -8,6 +8,7 @@ import { catalog, eventsBetween, group, kinds, type RecordItem } from '../data/c
 import { emptyState, loadState, parseState, storageKey, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import '../styles/app.css';
+import '../styles/cjk.css';
 
 const defaultZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const readInitial = () => {
@@ -15,7 +16,8 @@ const readInitial = () => {
   catch { return { saved: emptyState, message: '无法读取本地进度。可在「我的」中导入备份。' }; }
 };
 const dateLabel = (date: string) => date.replaceAll('-', '.');
-const viewDate = (date: string) => date.slice(0, 4) + ' 年 ' + Number(date.slice(5, 7)) + ' 月 ' + Number(date.slice(8)) + ' 日';
+const viewDate = (date: string, gap = '') =>
+  [date.slice(0, 4), '年', Number(date.slice(5, 7)), '月', Number(date.slice(8)), '日'].join(gap);
 
 function Badge({ children }: { children: ReactNode }) {
   return <span className="badge">{children}</span>;
@@ -44,9 +46,12 @@ function Card({ item, mark, toggle, returnTo = '/archive' }: {
       <Artwork item={item}/>
     </span>
     <div className="record-copy">
-      <div className="metadata">{dateLabel(item.date)} <span>·</span> {item.kind} {mark?.watched && <span className="checked">· 已看</span>}</div>
-      <Link className="record-title" to={'/record/' + item.id} state={{ returnTo }}>{item.title}</Link>
-      <div className="metadata">{item.region} <span>·</span> {item.status}</div>
+      <div className="metadata record-meta">
+        <time dateTime={item.date}>{dateLabel(item.date)}</time><span>{item.kind}</span>
+        {mark?.watched && <span className="checked">已看</span>}
+      </div>
+      <Link className="record-title" lang={item.titleLanguage} to={'/record/' + item.id} state={{ returnTo }}>{item.title}</Link>
+      <div className="metadata record-meta"><span>{item.region}</span><span>{item.status}</span></div>
     </div>
     <button type="button" className="icon-button" onClick={() => toggle(item.id, 'favorite')}
       aria-label={(mark?.favorite ? '取消收藏 ' : '收藏 ') + item.title} aria-pressed={!!mark?.favorite}>
@@ -72,7 +77,8 @@ function JourneyPage({ saved, now, update, renderCard }: {
     <section className="section">
       <div className="section-title"><h2>选择团体</h2></div>
       <button className="group-option" aria-pressed={selected === group.id} onClick={() => setSelected(group.id)}>
-        <span className="record-icon"><AudioLines/></span><span><strong>TWICE</strong><small>韩国女子组合 · 2015.10.20 出道</small></span>
+        <span className="record-icon"><AudioLines/></span>
+        <span><strong lang="en">{group.name}</strong><small>韩国女子组合 · <span className="debut-date"><time dateTime={group.debut}>{dateLabel(group.debut)}</time> 出道</span></small></span>
         <span className="radio">{selected === group.id && <Check size={15}/>}</span>
       </button>
       <div className="start-row"><p>默认从出道日开始，按 1× 速度前进。</p>
@@ -87,7 +93,7 @@ function JourneyPage({ saved, now, update, renderCard }: {
   return <>
     <Cover>
       <div className="kicker"><Orbit size={17}/> {group.name} <span>•</span> 历史旅程</div>
-      <h1 className="date-heading">{dateLabel(current.date)}</h1>
+      <h1 className="date-heading"><time dateTime={current.date}>{dateLabel(current.date)}</time></h1>
       <p>第 {current.day.toLocaleString('zh-CN')} 个历史日 <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
       <Link className="button secondary" to="/calendar"><CalendarDays size={17}/> 历史日历</Link>
     </Cover>
@@ -101,7 +107,12 @@ function JourneyPage({ saved, now, update, renderCard }: {
       </button>
     </section>
     <section className="section">
-      <div className="section-title"><h2>今日历史</h2><span className="metadata">{current.from === current.date ? viewDate(current.date) : dateLabel(current.from) + ' — ' + dateLabel(current.date)}</span></div>
+      <div className="section-title history-heading">
+        <h2>今日历史</h2>
+        <span className="metadata">{current.from === current.date
+          ? <time dateTime={current.date}>{viewDate(current.date)}</time>
+          : <><time dateTime={current.from}>{dateLabel(current.from)}</time> 至 <time dateTime={current.date}>{dateLabel(current.date)}</time></>}</span>
+      </div>
       {today.length ? <div className="records">{today.map(item => renderCard(item, '/'))}</div> :
         <Empty><strong>今天没有已收录的新事件</strong><p>可查看历史日历，或进入档案馆自由补档。</p><Link to="/archive">打开档案馆</Link></Empty>}
       {today.length === 0 && suggested && <div className="section"><h2>往期未看</h2>{renderCard(suggested, '/')}</div>}
@@ -129,7 +140,7 @@ function Calendar({ journey, now, renderCard }: { journey: Journey | null; now: 
     <div className="panel calendar">
       <div className="calendar-head">
         <button className="icon-button" aria-label="上个月" disabled={month <= '1900-01'} onClick={() => changeMonth(-1)}><ChevronLeft/></button>
-        <h2>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</h2>
+        <h2><time dateTime={month}>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</time></h2>
         <button className="icon-button" aria-label="下个月" disabled={month >= '9999-11'} onClick={() => changeMonth(1)}><ChevronRight/></button>
       </div>
       <button className="secondary calendar-today" onClick={() => { setMonth(current.slice(0, 7)); setSelected(current); }}>回到当前历史日</button>
@@ -140,12 +151,12 @@ function Calendar({ journey, now, renderCard }: { journey: Journey | null; now: 
           const date = addDays(first, i);
           const dayItems = !journey || date <= current ? eventsBetween(date, date) : [];
           const dayCover = dayItems.find(item => item.artwork);
-          return <button key={date} aria-label={viewDate(date) + (dayItems.length ? ' 有收录事件' : '')} aria-pressed={selected === date}
+          return <button key={date} aria-label={viewDate(date, ' ') + (dayItems.length ? ' 有收录事件' : '')} aria-pressed={selected === date}
             aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}><span>{i + 1}</span>{dayCover && <Artwork item={dayCover} className="day-art"/>}{dayItems.length > 0 && <i/>}</button>;
         })}
       </div>
     </div>
-    <section className="section"><h2>{viewDate(selected)}</h2>
+    <section className="section"><h2><time dateTime={selected}>{viewDate(selected)}</time></h2>
       {records.length ? <div className="records">{records.map(item => renderCard(item, '/calendar'))}</div> :
         <Empty>{journey && selected > current ? '旅程尚未到达这一天。' : '这一天没有已收录的日级事件。'}</Empty>}
     </section>
@@ -210,7 +221,7 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
         {item.artwork && <div className="record-icon release-cover"><Disc3 size={52} aria-hidden="true"/><Artwork item={item} priority/></div>}
         <header className="release-intro">
           <div className="release-kind"><Disc3 size={17} aria-hidden="true"/> {group.name} · {item.kind}</div>
-          <h1>{item.title}</h1>
+          <h1 lang={item.titleLanguage}>{item.title}</h1>
           <p className="release-date"><time dateTime={item.date}>{dateLabel(item.date)}</time> <span>·</span> {item.region}</p>
           <p className="release-description">{item.description}</p>
           <div className="actions">
@@ -222,10 +233,12 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
       <section className="release-facts" aria-labelledby="release-facts-title">
         <div className="section-title"><h2 id="release-facts-title">发行资料</h2><Badge>{item.status}</Badge></div>
         <dl>
-          <div><dt>相关成员</dt><dd>{item.members.join(' · ')}</dd></div>
+          <div><dt>相关成员</dt><dd><ul className="member-list" role="list">
+            {item.members.map((name, index) => <li key={name}>{name}{index < item.members.length - 1 && <span aria-hidden="true">、</span>}</li>)}
+          </ul></dd></div>
           <div><dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd></div>
           {item.source && <>
-            <div><dt>来源</dt><dd>{item.source.publisher}</dd></div>
+            <div><dt>来源</dt><dd lang="en">{item.source.publisher}</dd></div>
             <div><dt>核验日期</dt><dd><time dateTime={item.source.checkedAt}>{item.source.checkedAt}</time></dd></div>
           </>}
         </dl>
@@ -355,7 +368,7 @@ function App() {
   return <>
     <a href="#main-content" className="skip" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳到主要内容</a>
     <header className="top"><div className="top-inner">
-      <Link className="brand" to="/"><span><Orbit size={21}/></span>RE<i>:</i>DEBUT</Link>
+      <Link className="brand" lang="en" to="/"><span className="brand-icon"><Orbit size={21}/></span><span>RE<i>:</i>DEBUT</span></Link>
       <nav className="nav" aria-label="主导航">
         <NavLink to="/" end className={() => ["/", "/calendar"].includes(navSection) ? "active" : undefined}><Orbit size={19}/> <span>旅程</span></NavLink>
         <NavLink to="/archive" className={() => navSection === "/archive" ? "active" : undefined}><Archive size={19}/> <span>档案馆</span></NavLink>

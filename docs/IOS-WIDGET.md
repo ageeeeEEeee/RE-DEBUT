@@ -5,10 +5,12 @@
 ## 安装
 
 1. 在 iPhone 安装 [Scriptable](https://apps.apple.com/cn/app/scriptable/id1405459188)，打开一次。
-2. 从 RE:DEBUT 网页的「我的 → iPhone 主屏幕小组件」下载脚本。也可将交付的脚本文本传到手机并打开。复制文件中的全部文本。
+2. 登录有仓库访问权限的 GitHub 账号，从[最新版本](https://github.com/ageeeeEEeee/RE-DEBUT/releases/latest)下载 `RE-DEBUT-iPhone-Widget.txt`，复制文件中的全部文本。在已部署的 RE:DEBUT 网页里，也可以通过「我的 → iPhone 主屏幕小组件」下载脚本。
 3. 在 Scriptable 点右上角「＋」，新建名为「RE:DEBUT」的脚本，粘贴全文，点运行。菜单可预览小号或中号。
 4. 长按 iPhone 主屏幕空白处，选择「编辑 → 添加小组件」，搜索「Scriptable」，选择小号或中号后添加。
 5. 长按新组件，选择「编辑小组件」，在 **Script** 中选「RE:DEBUT」。
+
+已安装过的用户可以直接替换原脚本全文，再点「预览中号」查看英文作品名的手写效果。保留原脚本名称即可沿用桌面组件。
 
 ## 沿用网页旅程
 

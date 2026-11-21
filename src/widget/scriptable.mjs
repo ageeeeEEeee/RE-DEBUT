@@ -14,6 +14,17 @@ function text(widget, value, font, color, lineLimit = 1) {
   entry.minimumScaleFactor = 0.74;
 }
 
+function releaseTitleFont(title, wide) {
+  if (wide && /^[\p{Script=Latin}\p{P}\p{N}\p{S}\s]+$/u.test(title)) {
+    try {
+      return new Font('Noteworthy-Bold', 18);
+    } catch {
+      // Some Scriptable hosts only expose the system text styles.
+    }
+  }
+  return Font.semiboldSystemFont(wide ? 16 : 13);
+}
+
 async function releaseImage(widget, url, wide) {
   if (!url) return widget;
   try {
@@ -59,8 +70,8 @@ async function renderWidget(journey, now, wide, webAddress) {
   const first = summary.items[0];
   if (first) {
     const release = await releaseImage(widget, first.artwork, wide);
-    text(release, first.title, Font.semiboldSystemFont(wide ? 16 : 13), '#302645', wide ? 1 : 2);
     const others = summary.items.length - 1;
+    text(release, first.title, releaseTitleFont(first.title, wide), '#302645', wide && others ? 1 : 2);
     if (others) {
       text(release, wide ? summary.items[1].title + (others > 1 ? ' 等 ' + others + ' 条' : '') : '另有 ' + others + ' 条发行',
         Font.mediumSystemFont(10), '#514077');

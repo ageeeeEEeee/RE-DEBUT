@@ -4,7 +4,7 @@
 
 ![RE:DEBUT 旅程首页](docs/journey.png)
 
-[查看移动端档案馆截图](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [阅读开发与学习说明](docs/DEVELOPMENT.md)
+[专辑详情预览](docs/release-typography.jpg) · [移动端档案馆预览](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [开发与学习说明](docs/DEVELOPMENT.md)
 
 ## 运行与验证
 
@@ -41,6 +41,8 @@ pnpm preview
 发行标题和日期核对自 [JYP 官方发行目录](https://twice.jype.com/discography)和 [TWICE 日本官方发行目录](https://www.twicejapan.com/discography/)。详情保留来源与核验日期。旅程、日历和档案馆从官方目录加载对应发行的封面，图片无法加载时以唱片图标提示该日有记录。团体发行按团体成员索引，个人发行关联对应成员。当前档案只覆盖部分发行，日历出现空白属正常。未来添加资料时，月级和年级日期只进入档案馆。
 
 项目代码和自制界面图形采用 [MIT](LICENSE)。TWICE 名称、作品与第三方页面归相应权利人。作品封面通过官方链接显示，图片文件不随仓库或网页构建打包。首页的玻璃唱片插图是本项目生成的原创视觉。这是非官方粉丝项目。
+
+网页的作品名与字标使用随应用打包的 Courgette，授权见 [SIL Open Font License 1.1](public/licenses/courgette-OFL.txt)。中文正文使用设备上的苹方、微软雅黑等系统字体。
 
 ## 部署
 
