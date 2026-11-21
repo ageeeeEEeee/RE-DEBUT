@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { StrictMode, useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
@@ -7,6 +7,9 @@ import { addDays, changeJourney, createJourney, dayNumber, isoDay, isDay, journe
 import { catalog, eventsBetween, group, kinds, type RecordItem } from '../data/catalog';
 import { emptyState, loadState, parseState, storageKey, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
+import TypographyPage from './TypographyPage';
+import { readTheme, normalizeTheme, themeKey, type ThemeId } from '../styles/themes';
+import '../styles/theme.css';
 import '../styles/app.css';
 import '../styles/cjk.css';
 
@@ -302,6 +305,7 @@ function Me({ saved, now, write, renderCard }: {
   return <>
     <div className="page-heading"><div className="kicker"><UserRound size={18}/> 本机进度</div><h1>我的</h1><p>{current ? group.name + ' · 第 ' + current.day + ' 个历史日' : '尚未开启团体旅程'}</p></div>
     <div className="stats"><div className="panel"><strong>{watched}</strong><span>已看</span></div><div className="panel"><strong>{favorites.length}</strong><span>收藏</span></div></div>
+    <div className="actions"><Link className="button secondary" to="/typography"><Settings2 size={17}/> 字体与排版</Link></div>
     <section className="section"><h2>收藏</h2>{favorites.length ? <div className="records">{favorites.map(item => renderCard(item, '/me'))}</div> : <Empty>收藏的发行记录会显示在这里。</Empty>}</section>
     {journey && <section className="section panel settings"><h2><Settings2 size={21}/> 旅程设置</h2>
       <form onSubmit={saveSettings}>
@@ -331,13 +335,20 @@ function Me({ saved, now, write, renderCard }: {
 
 function App() {
   const { pathname, state: routeState } = useLocation();
-  const navSection = pathname === '/calendar' ? '/' :
+  const navSection = pathname === '/typography' ? '/me' : pathname === '/calendar' ? '/' :
     pathname.startsWith('/record/') ? (routeState?.returnTo ?? '/archive') : pathname;
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   const [initial] = useState(readInitial);
   const [saved, setSaved] = useState(initial.saved);
   const [message, setMessage] = useState(initial.message);
   const [now, setNow] = useState(Date.now);
+  const [theme, setTheme] = useState(readTheme);
+  useLayoutEffect(() => { document.documentElement.dataset.typeTheme = theme; }, [theme]);
+  const applyTheme = (id: ThemeId) => {
+    setTheme(id);
+    try { localStorage.setItem(themeKey, id); return true; }
+    catch { return false; }
+  };
   useEffect(() => {
     const update = () => setNow(Date.now());
     const timer = window.setInterval(update, 15_000);
@@ -347,6 +358,7 @@ function App() {
   }, []);
   useEffect(() => {
     const sync = (event: StorageEvent) => {
+      if (event.key === themeKey || event.key === null) setTheme(normalizeTheme(event.newValue));
       if (event.key !== storageKey) return;
       try { setSaved(event.newValue ? parseState(event.newValue) : emptyState); }
       catch { setMessage('另一个标签页的进度无法读取。'); }
@@ -383,6 +395,7 @@ function App() {
         <Route path="/archive" element={<ArchivePage saved={saved} renderCard={renderCard}/>}/>
         <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle}/>}/>
         <Route path="/me" element={<Me saved={saved} now={now} write={write} renderCard={renderCard}/>}/>
+        <Route path="/typography" element={<TypographyPage active={theme} onApply={applyTheme}/>}/>
         <Route path="*" element={<><h1>页面不存在</h1><Link to="/">返回旅程</Link></>}/>
       </Routes>
     </main>

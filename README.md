@@ -4,7 +4,7 @@
 
 ![RE:DEBUT 旅程首页](docs/journey.png)
 
-[专辑详情预览](docs/release-typography.jpg) · [移动端档案馆预览](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [开发与学习说明](docs/DEVELOPMENT.md)
+[字体方案对比](docs/font-comparison.jpg) · [默认排版规范](docs/design.md) · [专辑详情预览](docs/release-typography.jpg) · [移动端档案馆预览](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [开发与学习说明](docs/DEVELOPMENT.md)
 
 ## 运行与验证
 
@@ -34,6 +34,7 @@ pnpm preview
 - **旅程** — 选择团体、从出道或指定日期启程、1×／3×／7×、暂停和恢复、历史日历。倍速推进后，当天显示该次跨过的全部精确日期记录。
 - **档案馆** — 按关键词、年份、类型、成员和观看状态筛选。详情可标记已看、收藏和跳转到官方来源。浏览未来内容不会改变旅程锚点。
 - **我的** — 查看收藏和观看统计，调整起点、时区和日界线，导出、导入或清除本机进度。
+- **字体与排版** — 在「我的」中对照同一张专辑的四种中英文排版，点「应用到网页」后，当前浏览器会记住选择。可导出带字体和授权的独立 `theme.css` 与所选方案的 `design.md`。
 - **PWA** — 在 HTTPS 或 localhost 下，支持的浏览器可安装。首次加载完成且 Service Worker 生效后，应用界面和内置档案可离线使用。官方外链仍需联网。
 
 ## 内容与版权
@@ -42,7 +43,7 @@ pnpm preview
 
 项目代码和自制界面图形采用 [MIT](LICENSE)。TWICE 名称、作品与第三方页面归相应权利人。作品封面通过官方链接显示，图片文件不随仓库或网页构建打包。首页的玻璃唱片插图是本项目生成的原创视觉。这是非官方粉丝项目。
 
-网页的作品名与字标使用随应用打包的 Courgette，授权见 [SIL Open Font License 1.1](public/licenses/courgette-OFL.txt)。中文正文使用设备上的苹方、微软雅黑等系统字体。
+网页的作品名与字标使用 Courgette，圆润方案的中文标题使用站酷庆科黄油体的标题字形子集。两者均随应用打包。中文正文使用设备上的苹方、微软雅黑等系统字体。[Courgette 授权](public/licenses/courgette-OFL.txt) · [黄油体授权](public/licenses/huangyou-OFL.txt)
 
 ## 部署
 

@@ -1,14 +1,4 @@
-html:lang(zh-CN) {
-  line-break: strict;
-  word-break: normal;
-}
-
-p:lang(zh-CN) {
-  text-wrap: pretty;
-  text-autospace: ideograph-alpha ideograph-numeric;
-}
-
-time, .debut-date {
+.debut-date {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
