@@ -53,6 +53,7 @@ test('time zones, configurable boundaries and daylight saving use local civil da
 test('catalog has unique records, checked sources and accurate inclusive intervals', () => {
   assert.ok(catalog.length >= 30);
   validateCatalog(catalog);
+  assert.ok(catalog.every(item => item.artwork));
   assert.throws(() => validateCatalog([...catalog, catalog[0]]), /重复/);
   assert.throws(() => validateCatalog([{ ...catalog[0], date: '2025-02-29' }]), /无效/);
   assert.deepEqual(eventsBetween('2015-10-18', '2015-10-22').map(item => item.id), ['story-begins']);

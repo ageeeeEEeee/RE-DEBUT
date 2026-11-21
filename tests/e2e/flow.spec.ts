@@ -3,12 +3,19 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('mobile journey, archive, detail, favorites and saved progress', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
+  await page.route(url => url.hostname === 'twice.jype.com' && url.pathname === '/_next/image', route =>
+    route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));
   await page.goto('./');
   await expect(page.getByRole('heading', { name: '回到出道那天' })).toBeVisible();
   await page.getByRole('button', { name: /TWICE/ }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
   await expect(page.getByRole('heading', { name: '2015.10.20' })).toBeVisible();
+  const releaseCover = page.locator('.record img');
+  await expect(releaseCover).toHaveAttribute('src', /THE_STORY_BEGINS/);
+  await expect.poll(() => releaseCover.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await page.getByRole('link', { name: '历史日历' }).click();
+  await expect(page.getByRole('button', { name: '2015 年 10 月 20 日 有收录事件' }).locator('img'))
+    .toHaveAttribute('src', /THE_STORY_BEGINS/);
   await expect(page.getByRole('link', { name: 'THE STORY BEGINS' })).toBeVisible();
   await page.getByRole('link', { name: '返回旅程' }).click();
   await page.getByRole('button', { name: '7×' }).click();
@@ -38,10 +45,12 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
 
 test('desktop landing and archive pass automated WCAG contrast and semantics checks', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
+  await page.route(url => ['twice.jype.com', 's3-aop.plusmember.jp'].includes(url.hostname), route => route.abort());
   await page.goto('./');
   const check = async () => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
   await check();
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await expect(page.getByRole('heading', { name: '档案馆' })).toBeVisible();
+  await expect(page.locator('.record').first().locator('img')).toHaveCount(0);
   await check();
 });

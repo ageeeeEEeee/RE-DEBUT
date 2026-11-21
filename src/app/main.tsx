@@ -2,10 +2,11 @@ import { StrictMode, useEffect, useState, type FormEvent, type ReactNode } from 
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
-  Clock3, Disc3, Download, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
+  Clock3, Disc3, Download, Film, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
 import { addDays, changeJourney, createJourney, dayNumber, isoDay, isDay, journeyView, speeds, type Journey } from '../domain/timeline';
 import { catalog, eventsBetween, group, kinds, type RecordItem } from '../data/catalog';
 import { emptyState, loadState, parseState, storageKey, type Mark, type Saved } from '../storage/state';
+import coverVisual from '../assets/cover-disc.webp';
 import '../styles/app.css';
 
 const defaultZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -22,9 +23,16 @@ function Badge({ children }: { children: ReactNode }) {
 
 function Cover({ children }: { children: ReactNode }) {
   return <section className="cover">
-    <div className="orbital" aria-hidden="true"><div className="orbit-cross"/><div className="orbit-ring"/><div className="planet"/><div className="planet-line"/><div className="satellite"/></div>
+    <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>
     <div className="cover-content">{children}</div>
   </section>;
+}
+
+function Artwork({ item, className }: { item: RecordItem; className?: string }) {
+  const [failed, setFailed] = useState('');
+  if (!item.artwork || failed === item.artwork) return null;
+  return <img className={className} src={item.artwork} alt="" loading="lazy" decoding="async"
+    referrerPolicy="no-referrer" onError={() => setFailed(item.artwork ?? '')}/>;
 }
 
 function Card({ item, mark, toggle, returnTo = '/archive' }: {
@@ -32,7 +40,8 @@ function Card({ item, mark, toggle, returnTo = '/archive' }: {
 }) {
   return <article className="record">
     <span className={'record-icon ' + (item.kind === '单曲' ? 'violet' : '')} aria-hidden="true">
-      {item.kind === '单曲' ? <AudioLines/> : <Disc3/>}
+      {item.kind === '单曲' ? <AudioLines/> : item.kind === '影像' ? <Film/> : <Disc3/>}
+      <Artwork item={item}/>
     </span>
     <div className="record-copy">
       <div className="metadata">{dateLabel(item.date)} <span>·</span> {item.kind} {mark?.watched && <span className="checked">· 已看</span>}</div>
@@ -58,10 +67,10 @@ function JourneyPage({ saved, now, update, renderCard }: {
     <Cover>
       <div className="kicker"><Orbit size={17}/> 历史时间机</div>
       <h1>回到出道那天</h1>
-      <p>从团体的出道日启程，按当年的顺序重温每一次发行与舞台。</p>
+      <p>从出道日启程，按当年的顺序重温每次发行。</p>
     </Cover>
     <section className="section">
-      <div className="section-title"><h2>选择团体</h2><span className="metadata">当前收录 1 个团体</span></div>
+      <div className="section-title"><h2>选择团体</h2></div>
       <button className="group-option" aria-pressed={selected === group.id} onClick={() => setSelected(group.id)}>
         <span className="record-icon"><AudioLines/></span><span><strong>TWICE</strong><small>韩国女子组合 · 2015.10.20 出道</small></span>
         <span className="radio">{selected === group.id && <Check size={15}/>}</span>
@@ -129,9 +138,10 @@ function Calendar({ journey, now, renderCard }: { journey: Journey | null; now: 
         {Array.from({ length: blanks }, (_, i) => <span key={'blank' + i}/>)}
         {Array.from({ length: dayCount }, (_, i) => {
           const date = addDays(first, i);
-          const hasEvents = (!journey || date <= current) && eventsBetween(date, date).length > 0;
-          return <button key={date} aria-label={viewDate(date) + (hasEvents ? ' 有收录事件' : '')} aria-pressed={selected === date}
-            aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}>{i + 1}{hasEvents && <i/>}</button>;
+          const dayItems = !journey || date <= current ? eventsBetween(date, date) : [];
+          const dayCover = dayItems.find(item => item.artwork);
+          return <button key={date} aria-label={viewDate(date) + (dayItems.length ? ' 有收录事件' : '')} aria-pressed={selected === date}
+            aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}><span>{i + 1}</span>{dayCover && <Artwork item={dayCover} className="day-art"/>}{dayItems.length > 0 && <i/>}</button>;
         })}
       </div>
     </div>
@@ -168,7 +178,7 @@ function ArchivePage({ saved, renderCard }: { saved: Saved; renderCard: (item: R
       </div>
     </div>
     <section className="section"><div className="section-title"><h2>全部记录 <span className="count" aria-live="polite">{results.length}</span></h2><select value={order} aria-label="排序" onChange={event => setOrder(event.target.value)}><option value="asc">从早到晚</option><option value="desc">从晚到早</option></select></div>
-      {results.length ? <div className="records">{results.map(item => renderCard(item))}</div> :
+      {results.length ? <div className="records archive-records">{results.map(item => renderCard(item))}</div> :
         <Empty>没有找到匹配的记录。 <button className="text-button" onClick={() => { search(''); setYear(''); setKind(''); setMember(''); setProgress(''); }}>清空筛选</button></Empty>}
     </section>
   </>;
@@ -199,9 +209,17 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
       <h1>{item.title}</h1><p>{dateLabel(item.date)} · {item.region}</p></div>
     <section className="panel detail">
       <div className="section-title"><h2>发行资料</h2><Badge>{item.status}</Badge></div>
-      <p>{item.description}</p>
-      <dl><dt>相关成员</dt><dd>{item.members.join(' · ')}</dd><dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd>
-        {item.source && <><dt>来源</dt><dd>{item.source.publisher}</dd><dt>核验日期</dt><dd>{item.source.checkedAt}</dd></>}</dl>
+      <div className="detail-layout">
+        <div>
+          <p>{item.description}</p>
+          <dl>
+            <dt>相关成员</dt><dd>{item.members.join(' · ')}</dd>
+            <dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd>
+            {item.source && <><dt>来源</dt><dd>{item.source.publisher}</dd><dt>核验日期</dt><dd>{item.source.checkedAt}</dd></>}
+          </dl>
+        </div>
+        {item.artwork && <div className="record-icon artwork"><Disc3 aria-hidden="true"/><Artwork item={item}/></div>}
+      </div>
       <div className="actions">
         <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
         <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
@@ -293,7 +311,9 @@ function Me({ saved, now, write, renderCard }: {
 }
 
 function App() {
-  const { pathname } = useLocation();
+  const { pathname, state: routeState } = useLocation();
+  const navSection = pathname === '/calendar' ? '/' :
+    pathname.startsWith('/record/') ? (routeState?.returnTo ?? '/archive') : pathname;
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   const [initial] = useState(readInitial);
   const [saved, setSaved] = useState(initial.saved);
@@ -331,9 +351,9 @@ function App() {
     <header className="top"><div className="top-inner">
       <Link className="brand" to="/"><span><Orbit size={21}/></span>RE<i>:</i>DEBUT</Link>
       <nav className="nav" aria-label="主导航">
-        <NavLink to="/" end><Orbit size={19}/> <span>旅程</span></NavLink>
-        <NavLink to="/archive"><Archive size={19}/> <span>档案馆</span></NavLink>
-        <NavLink to="/me"><UserRound size={19}/> <span>我的</span></NavLink>
+        <NavLink to="/" end className={() => ["/", "/calendar"].includes(navSection) ? "active" : undefined}><Orbit size={19}/> <span>旅程</span></NavLink>
+        <NavLink to="/archive" className={() => navSection === "/archive" ? "active" : undefined}><Archive size={19}/> <span>档案馆</span></NavLink>
+        <NavLink to="/me" className={() => navSection === "/me" ? "active" : undefined}><UserRound size={19}/> <span>我的</span></NavLink>
       </nav>
     </div></header>
     <main id="main-content" tabIndex={-1}>

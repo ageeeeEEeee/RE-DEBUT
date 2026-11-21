@@ -1,4 +1,4 @@
-/* global Alert, Color, DocumentPicker, FileManager, Font, LinearGradient, ListWidget, Point, Script, URLScheme, config */
+/* global Alert, Color, DocumentPicker, FileManager, Font, LinearGradient, ListWidget, Point, Request, Script, Size, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, speeds } from '../domain/timeline.ts';
 
@@ -14,36 +14,59 @@ function text(widget, value, font, color, lineLimit = 1) {
   entry.minimumScaleFactor = 0.74;
 }
 
-function renderWidget(journey, now, wide, webAddress) {
+async function releaseImage(widget, url, wide) {
+  if (!url) return widget;
+  try {
+    const request = new Request(url);
+    request.timeoutInterval = 3;
+    const image = await request.loadImage();
+    const row = widget.addStack();
+    row.layoutHorizontally();
+    row.centerAlignContent();
+    const cover = row.addImage(image);
+    const size = wide ? 42 : 31;
+    cover.imageSize = new Size(size, size);
+    cover.cornerRadius = 8;
+    row.addSpacer(7);
+    const release = row.addStack();
+    release.layoutVertically();
+    return release;
+  } catch {
+    return widget;
+  }
+}
+
+async function renderWidget(journey, now, wide, webAddress) {
   const widget = new ListWidget();
   const gradient = new LinearGradient();
   gradient.startPoint = new Point(0, 0);
   gradient.endPoint = new Point(1, 1);
-  gradient.colors = [new Color('#1b2542'), new Color('#080b14')];
-  gradient.locations = [0, 1];
+  gradient.colors = [new Color('#eee5ff'), new Color('#f8f6ff'), new Color('#dff5ed')];
+  gradient.locations = [0, 0.62, 1];
   widget.backgroundGradient = gradient;
   widget.setPadding(13, 14, 13, 14);
   widget.url = webAddress || URLScheme.forRunningScript();
 
   const summary = widgetSummary(journey, now);
   widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
-  text(widget, '◉  TWICE   ·   RE:DEBUT', Font.semiboldSystemFont(10), '#a9e5ff');
+  text(widget, '◉  TWICE   ·   RE:DEBUT', Font.semiboldSystemFont(10), '#4e388f');
   widget.addSpacer(7);
-  text(widget, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 29 : 22), '#f1f6ff');
+  text(widget, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 29 : 22), '#251c40');
   widget.addSpacer(3);
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
-  text(widget, '旅程第 ' + summary.day + ' 天  ·  ' + speed, Font.mediumSystemFont(10), '#becbe6');
+  text(widget, '旅程第 ' + summary.day + ' 天  ·  ' + speed, Font.mediumSystemFont(10), '#544966');
   widget.addSpacer();
   const first = summary.items[0];
   if (first) {
-    text(widget, first.title, Font.semiboldSystemFont(wide ? 16 : 13), '#ebf3ff', wide ? 1 : 2);
+    const release = await releaseImage(widget, first.artwork, wide);
+    text(release, first.title, Font.semiboldSystemFont(wide ? 16 : 13), '#302645', wide ? 1 : 2);
     const others = summary.items.length - 1;
     if (others) {
-      text(widget, wide ? summary.items[1].title + (others > 1 ? ' 等 ' + others + ' 条' : '') : '另有 ' + others + ' 条发行',
-        Font.mediumSystemFont(10), '#d1b8ff');
+      text(release, wide ? summary.items[1].title + (others > 1 ? ' 等 ' + others + ' 条' : '') : '另有 ' + others + ' 条发行',
+        Font.mediumSystemFont(10), '#514077');
     }
   } else {
-    text(widget, '今日暂无收录发行', Font.semiboldSystemFont(12), '#ebf3ff');
+    text(widget, '今日暂无收录发行', Font.semiboldSystemFont(12), '#302645');
   }
   return widget;
 }
@@ -102,8 +125,8 @@ async function configure(state, store) {
   menu.title = 'RE:DEBUT 小组件';
   menu.message = previous.date + ' · 旅程第 ' + previous.day + ' 天';
   const actions = [
-    ['预览小号', async () => { await renderWidget(state.journey, Date.now(), false, state.webAddress).presentSmall(); }],
-    ['预览中号', async () => { await renderWidget(state.journey, Date.now(), true, state.webAddress).presentMedium(); }],
+    ['预览小号', async () => { await (await renderWidget(state.journey, Date.now(), false, state.webAddress)).presentSmall(); }],
+    ['预览中号', async () => { await (await renderWidget(state.journey, Date.now(), true, state.webAddress)).presentMedium(); }],
     ['导入网页旅程备份', async () => {
       const journey = await pickJourney();
       if (!journey) return;
@@ -137,18 +160,18 @@ export async function run() {
     const store = localStore();
     const state = store.load();
     if (config.runsInWidget) {
-      Script.setWidget(renderWidget(state.journey, Date.now(), config.widgetFamily !== 'small', state.webAddress));
+      Script.setWidget(await renderWidget(state.journey, Date.now(), config.widgetFamily !== 'small', state.webAddress));
     } else {
       await configure(state, store);
     }
   } catch (error) {
     if (config.runsInWidget) {
       const widget = new ListWidget();
-      widget.backgroundColor = new Color('#101625');
+      widget.backgroundColor = new Color('#f3edfc');
       widget.setPadding(14, 14, 14, 14);
-      text(widget, 'RE:DEBUT', Font.boldSystemFont(17), '#a9e5ff');
+      text(widget, 'RE:DEBUT', Font.boldSystemFont(17), '#4e388f');
       widget.addSpacer(8);
-      text(widget, '点按打开设置', Font.mediumSystemFont(13), '#eef3ff', 2);
+      text(widget, '点按打开设置', Font.mediumSystemFont(13), '#302645', 2);
       widget.url = URLScheme.forRunningScript();
       Script.setWidget(widget);
     } else {
