@@ -1,10 +1,16 @@
-import { group, catalog } from '../data/catalog.ts';
+import { group, catalog, findGroup } from '../data/catalog.ts';
 import { isDay, speeds, type Journey } from '../domain/timeline.ts';
 
 export type Mark = { watched: boolean; favorite: boolean; updatedAt: number };
-export type Saved = { version: 1; journey: Journey | null; marks: Record<string, Mark> };
+export type Saved = {
+  version: 1;
+  groupId: string;
+  journey: Journey | null;
+  otherJourneys: Record<string, Journey>;
+  marks: Record<string, Mark>;
+};
 export const storageKey = 're-debut:v1';
-export const emptyState: Saved = { version: 1, journey: null, marks: {} };
+export const emptyState: Saved = { version: 1, groupId: group.id, journey: null, otherJourneys: {}, marks: {} };
 const map = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const nonnegative = (value: unknown): value is number =>
@@ -20,9 +26,25 @@ export function parseState(serialized: string): Saved {
         typeof mark.favorite !== 'boolean' || !nonnegative(mark.updatedAt)) throw new Error('资料进度无效');
     marks[id] = { watched: mark.watched, favorite: mark.favorite, updatedAt: mark.updatedAt };
   }
-  if (raw.journey === null) return { version: 1, journey: null, marks };
-  const journey = raw.journey;
-  if (!map(journey) || journey.groupId !== group.id || !isDay(journey.start) || journey.start < group.debut ||
+  const journey = raw.journey === null ? null : parseJourney(raw.journey);
+  const artist = findGroup(raw.groupId ?? journey?.groupId ?? group.id);
+  if (!artist || (journey && journey.groupId !== artist.id)) throw new Error('团体无效');
+  const otherJourneys: Saved['otherJourneys'] = {};
+  if (raw.otherJourneys !== undefined) {
+    if (!map(raw.otherJourneys)) throw new Error('旅程格式无效');
+    for (const [id, value] of Object.entries(raw.otherJourneys)) {
+      const other = parseJourney(value);
+      if (other.groupId !== id || id === artist.id) throw new Error('旅程团体无效');
+      otherJourneys[id] = other;
+    }
+  }
+  return { version: 1, groupId: artist.id, journey, otherJourneys, marks };
+}
+
+function parseJourney(journey: unknown): Journey {
+  if (!map(journey)) throw new Error('旅程格式无效');
+  const artist = findGroup(journey.groupId);
+  if (!artist || !isDay(journey.start) || journey.start < artist.debut ||
       journey.start > '2099-12-31' || !Array.isArray(journey.segments) || !journey.segments.length) {
     throw new Error('旅程格式无效');
   }
@@ -43,7 +65,14 @@ export function parseState(serialized: string): Saved {
       clock: { timezone: part.clock.timezone, boundary: part.clock.boundary }
     };
   });
-  return { version: 1, journey: { groupId: group.id, start: journey.start, segments }, marks };
+  return { groupId: artist.id, start: journey.start, segments };
+}
+
+export function switchGroup<T extends Pick<Saved, 'groupId' | 'journey' | 'otherJourneys'>>(saved: T, groupId: string): T {
+  if (saved.groupId === groupId || !findGroup(groupId)) return saved;
+  const { [groupId]: journey, ...otherJourneys } = saved.otherJourneys;
+  if (saved.journey) otherJourneys[saved.groupId] = saved.journey;
+  return { ...saved, groupId, journey: journey ?? null, otherJourneys };
 }
 
 export function loadState(storage: Pick<Storage, 'getItem'>): Saved {

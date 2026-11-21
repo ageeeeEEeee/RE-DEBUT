@@ -1,21 +1,23 @@
-import { eventsBetween, group } from '../data/catalog.ts';
+import { eventsBetween, findGroup, group } from '../data/catalog.ts';
 import { createJourney, journeyView, localDay, type Clock, type Journey } from '../domain/timeline.ts';
 import { parseState } from '../storage/state.ts';
 
-export function startWidgetJourney(now: number, timezone: string) {
-  return createJourney(group.id, group.debut, now, { timezone, boundary: 0 });
+export function startWidgetJourney(now: number, timezone: string, groupId = group.id) {
+  const artist = findGroup(groupId) ?? group;
+  return createJourney(artist.id, artist.debut, now, { timezone, boundary: 0 });
 }
 
 export function importWidgetJourney(raw: string): Journey {
   if (raw.length > 2_000_000) throw new Error('备份文件过大。');
   const { journey } = parseState(raw);
-  if (!journey) throw new Error('备份中没有旅程。请先在网页开启旅程再导出。');
+  if (!journey) throw new Error('备份中没有旅程。请在网页切换到已开启旅程的团体再导出。');
   return journey;
 }
 
 export function widgetSummary(journey: Journey, now: number) {
   const current = journeyView(journey, now);
-  return { ...current, items: eventsBetween(current.from, current.date) };
+  const artist = findGroup(journey.groupId) ?? group;
+  return { ...current, groupName: artist.name, items: eventsBetween(current.from, current.date, artist.id) };
 }
 
 export function nextWidgetRefresh(now: number, clock: Clock) {

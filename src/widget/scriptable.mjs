@@ -1,6 +1,8 @@
 /* global Alert, Color, DocumentPicker, FileManager, Font, LinearGradient, ListWidget, Point, Request, Script, Size, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, speeds } from '../domain/timeline.ts';
+import { groups } from '../data/catalog.ts';
+import { parseState, switchGroup } from '../storage/state.ts';
 
 const stateName = 're-debut-widget-v1.json';
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -60,7 +62,7 @@ async function renderWidget(journey, now, wide, webAddress) {
 
   const summary = widgetSummary(journey, now);
   widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
-  text(widget, '◉  TWICE   ·   RE:DEBUT', Font.semiboldSystemFont(10), '#4e388f');
+  text(widget, '◉  ' + summary.groupName + '   ·   RE:DEBUT', Font.semiboldSystemFont(10), '#4e388f');
   widget.addSpacer(7);
   text(widget, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 29 : 22), '#251c40');
   widget.addSpacer(3);
@@ -96,13 +98,16 @@ function localStore() {
   return {
     load() {
       if (!files.fileExists(path)) {
-        const initial = { journey: startWidgetJourney(Date.now(), timezone()), webAddress: '' };
+        const initial = { journey: startWidgetJourney(Date.now(), timezone()), otherJourneys: {}, webAddress: '' };
         files.writeString(path, JSON.stringify(initial));
         return initial;
       }
       const saved = JSON.parse(files.readString(path));
-      const journey = importWidgetJourney(JSON.stringify({ version: 1, journey: saved.journey, marks: {} }));
-      return { journey, webAddress: httpsAddress.test(saved.webAddress) ? saved.webAddress : '' };
+      const { journey, otherJourneys } = parseState(JSON.stringify({
+        version: 1, journey: saved.journey, otherJourneys: saved.otherJourneys, marks: {}
+      }));
+      if (!journey) throw new Error('未找到小组件的旅程。');
+      return { journey, otherJourneys, webAddress: httpsAddress.test(saved.webAddress) ? saved.webAddress : '' };
     },
     save(state) { files.writeString(path, JSON.stringify(state)); }
   };
@@ -134,14 +139,26 @@ async function configure(state, store) {
   const previous = widgetSummary(state.journey, Date.now());
   const menu = new Alert();
   menu.title = 'RE:DEBUT 小组件';
-  menu.message = previous.date + ' · 旅程第 ' + previous.day + ' 天';
+  menu.message = previous.groupName + ' · ' + previous.date + ' · 旅程第 ' + previous.day + ' 天';
+  const selectGroup = (groupId) => switchGroup({ ...state, groupId: state.journey.groupId }, groupId);
   const actions = [
     ['预览小号', async () => { await (await renderWidget(state.journey, Date.now(), false, state.webAddress)).presentSmall(); }],
     ['预览中号', async () => { await (await renderWidget(state.journey, Date.now(), true, state.webAddress)).presentMedium(); }],
+    ['切换团体', async () => {
+      const picker = new Alert();
+      picker.title = '切换团体';
+      picker.message = '当前团体为 ' + previous.groupName;
+      for (const artist of groups) picker.addAction(artist.name);
+      picker.addCancelAction('取消');
+      const artist = groups[await picker.presentSheet()];
+      if (!artist || artist.id === state.journey.groupId) return;
+      const next = selectGroup(artist.id);
+      store.save({ ...next, journey: next.journey ?? startWidgetJourney(Date.now(), timezone(), artist.id) });
+    }],
     ['导入网页旅程备份', async () => {
       const journey = await pickJourney();
       if (!journey) return;
-      store.save({ ...state, journey });
+      store.save({ ...selectGroup(journey.groupId), journey });
       await showMessage('旅程已导入', '小组件会在 iOS 下次刷新时显示更新后的旅程。');
     }],
     [previous.paused ? '恢复旅程' : '暂停旅程', async () =>

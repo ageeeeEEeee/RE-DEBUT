@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { ChevronLeft, Code2, Disc3, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { catalog } from '../data/catalog';
+import { group, groupCatalog } from '../data/catalog';
 import { exportTheme, themes, type ThemeId } from '../styles/themes';
 import '../styles/typography-preview.css';
 
-const debut = catalog[0];
+const debut = groupCatalog(group.id)[0];
 
 function AlbumSample() {
   const [imageFailed, setImageFailed] = useState(false);

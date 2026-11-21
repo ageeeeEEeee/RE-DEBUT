@@ -1,10 +1,20 @@
 import { isDay } from '../domain/timeline.ts';
 import { artworkById } from './artwork.ts';
+import { blackpinkReleases, itzyReleases, seventeenReleases } from './group-releases.ts';
 
 export const group = {
   id: 'twice', name: 'TWICE', debut: '2015-10-20', region: '韩国', type: '女子组合',
   members: ['NAYEON', 'JEONGYEON', 'MOMO', 'SANA', 'JIHYO', 'MINA', 'DAHYUN', 'CHAEYOUNG', 'TZUYU']
 };
+const blackpink = { id: 'blackpink', name: 'BLACKPINK', debut: '2016-08-08', region: '韩国', type: '女子组合',
+  members: ['JISOO', 'JENNIE', 'ROSÉ', 'LISA'] };
+const itzy = { id: 'itzy', name: 'ITZY', debut: '2019-02-12', region: '韩国', type: '女子组合',
+  members: ['YEJI', 'LIA', 'RYUJIN', 'CHAERYEONG', 'YUNA'] };
+const seventeen = { id: 'seventeen', name: 'SEVENTEEN', debut: '2015-05-26', region: '韩国', type: '男子组合',
+  members: ['S.COUPS', 'JEONGHAN', 'JOSHUA', 'JUN', 'HOSHI', 'WONWOO', 'WOOZI', 'THE 8', 'MINGYU', 'DK', 'SEUNGKWAN', 'VERNON', 'DINO'] };
+export const groups = [group, seventeen, blackpink, itzy];
+export type Group = typeof group;
+export const findGroup = (id: unknown) => groups.find(entry => entry.id === id);
 export const kinds = ['专辑', '单曲', '影像', '活动'] as const;
 type Kind = typeof kinds[number];
 type Row = [id: string, date: string, title: string, kind: Kind, source: string, member?: string, description?: string];
@@ -69,7 +79,7 @@ export type RecordItem = {
   source?: { publisher: string; url: string; checkedAt: string };
 };
 
-export const catalog: RecordItem[] = rows.map(([id, date, title, kind, url, member, description]) => {
+const twiceCatalog: RecordItem[] = rows.map(([id, date, title, kind, url, member, description]) => {
   const japanese = url.startsWith(jp);
   return {
     id, groupId: group.id, title, titleLanguage: id === 'kura-kura' || id === 'hare-hare' ? 'ja-Latn' : 'en',
@@ -79,7 +89,28 @@ export const catalog: RecordItem[] = rows.map(([id, date, title, kind, url, memb
     region: japanese ? '日本目录' : 'JYP 目录', artwork: artworkById[id],
     source: { url, publisher: japanese ? 'TWICE JAPAN OFFICIAL' : 'JYP ENTERTAINMENT', checkedAt: '2026-11-22' }
   } satisfies RecordItem;
-}).sort((a, b) => a.date.localeCompare(b.date));
+});
+
+const otherCatalogs = [
+  { artist: seventeen, releases: seventeenReleases, publisher: 'SEVENTEEN OFFICIAL', region: '官方目录' },
+  { artist: blackpink, releases: blackpinkReleases, publisher: 'YG ENTERTAINMENT', region: 'YG 目录' },
+  { artist: itzy, releases: itzyReleases, publisher: 'JYP ENTERTAINMENT', region: 'JYP 目录' }
+];
+
+export const catalog: RecordItem[] = [
+  ...twiceCatalog,
+  ...otherCatalogs.flatMap(({ artist, releases, publisher, region }) => releases.map(([id, date, title, kind, url, artwork, description]) => ({
+    id, groupId: artist.id, title, titleLanguage: kind === '活动' ? 'zh-CN' : 'en', date, kind, artwork, region, precision: 'day',
+    status: '已核验', members: artist.members,
+    description: description ?? (date === artist.debut ? artist.name + ' 的出道发行。' : '收录于 ' + artist.name + ' 官方发行目录。'),
+    source: { url, publisher, checkedAt: '2026-11-22' }
+  } satisfies RecordItem)))
+].sort((a, b) => a.date.localeCompare(b.date));
+
+export const groupCatalog = (groupId: string) => catalog.filter(item => item.groupId === groupId);
+
+const sourceHosts = new Set(['twice.jype.com', 'www.twicejapan.com', 'itzy.jype.com', 'www.ygfamily.com',
+  'www.pledis.co.kr', 'www.seventeen-17.jp', 'www.youtube.com']);
 
 export function validateCatalog(items: RecordItem[]) {
   const ids = new Set<string>();
@@ -89,13 +120,16 @@ export function validateCatalog(items: RecordItem[]) {
     const validDate = item.precision === 'day' ? isDay(item.date) :
       item.precision === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/.test(item.date) : /^\d{4}$/.test(item.date);
     const image = item.artwork ? new URL(item.artwork) : null;
+    const artist = findGroup(item.groupId);
     const validImage = !image || (image.protocol === 'https:' && (
-      (image.hostname === 'twice.jype.com' && image.pathname === '/_next/image') ||
-      (image.hostname === 's3-aop.plusmember.jp' && image.pathname.startsWith('/prod/public/twice/contents/discography/'))));
-    if (!validImage || ids.has(item.id) || keys.has(key) || !validDate || !item.title.trim() ||
-        item.groupId !== group.id || item.members.some(member => !group.members.includes(member)) ||
+      (['twice.jype.com', 'itzy.jype.com'].includes(image.hostname) && image.pathname === '/_next/image') ||
+      (image.hostname === 's3-aop.plusmember.jp' && image.pathname.startsWith('/prod/public/twice/contents/discography/')) ||
+      (image.hostname === 's3-ap-northeast-1.amazonaws.com' && image.pathname.startsWith('/pf-web/fanclubs/15/posts/')) ||
+      (image.hostname === 'www.ygfamily.com' && image.pathname.startsWith('/contents/images/'))));
+    if (!artist || !validImage || ids.has(item.id) || keys.has(key) || !validDate || !item.title.trim() ||
+        item.members.some(member => !artist.members.includes(member)) ||
         (item.status === '已核验' && (!item.source || !isDay(item.source.checkedAt) ||
-          !['twice.jype.com', 'www.twicejapan.com'].includes(new URL(item.source.url).hostname)))) {
+          !sourceHosts.has(new URL(item.source.url).hostname)))) {
       throw new Error('资料记录无效或重复 ' + item.id);
     }
     ids.add(item.id);
@@ -103,5 +137,5 @@ export function validateCatalog(items: RecordItem[]) {
   }
 }
 
-export const eventsBetween = (start: string, end: string) =>
-  catalog.filter(item => item.precision === 'day' && item.date >= start && item.date <= end);
+export const eventsBetween = (start: string, end: string, groupId = group.id) =>
+  groupCatalog(groupId).filter(item => item.precision === 'day' && item.date >= start && item.date <= end);

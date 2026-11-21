@@ -42,3 +42,14 @@ test('requests refresh at the next configured boundary across DST', () => {
     assert.ok(actual >= Date.parse(next) && actual < Date.parse(next) + 1000);
   }
 });
+
+test('uses the selected group after starting or importing a SEVENTEEN journey', () => {
+  const initial = startWidgetJourney(noon, shanghai.timezone, 'seventeen');
+  const raw = JSON.stringify({ version: 1, groupId: 'seventeen', journey: initial, marks: {} });
+  const debut = widgetSummary(importWidgetJourney(raw), noon);
+  assert.equal(debut.groupName, 'SEVENTEEN');
+  assert.equal(debut.date, '2015-05-26');
+  assert.deepEqual(debut.items.map(item => item.id), ['seventeen-debut']);
+  const release = widgetSummary(initial, noon + 3 * 86_400_000);
+  assert.deepEqual(release.items.map(item => item.id), ['seventeen-17-carat']);
+});

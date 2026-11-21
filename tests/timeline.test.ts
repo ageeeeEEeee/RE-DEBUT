@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { changeJourney, createJourney, journeyView, localDay } from '../src/domain/timeline.ts';
 import { catalog, eventsBetween, validateCatalog } from '../src/data/catalog.ts';
-import { emptyState, parseState } from '../src/storage/state.ts';
+import { emptyState, parseState, switchGroup } from '../src/storage/state.ts';
 
 const at = Date.parse;
 const utc = { timezone: 'UTC', boundary: 0 };
@@ -63,4 +63,21 @@ test('invalid backup version and corrupt marks are rejected', () => {
   assert.throws(() => parseState('{"version":2}'));
   assert.throws(() => parseState('{"version":1,"journey":null,"marks":{"unknown":{}}}'));
   assert.deepEqual(parseState(JSON.stringify(emptyState)), emptyState);
+});
+
+test('legacy TWICE backups and independently saved group journeys round trip', () => {
+  const twice = createJourney('twice', '2015-10-20', at('2024-02-27T15:00:00Z'), utc, 7);
+  const marks = { 'story-begins': { watched: true, favorite: true, updatedAt: 1 } };
+  const legacy = parseState(JSON.stringify({ version: 1, journey: twice, marks }));
+  const selected = switchGroup(legacy, 'seventeen');
+  assert.equal(selected.journey, null);
+  assert.deepEqual(selected.otherJourneys.twice, twice);
+  const seventeen = createJourney('seventeen', '2015-05-26', at('2024-02-27T16:00:00Z'), utc);
+  const restored = parseState(JSON.stringify({ ...selected, journey: seventeen }));
+  assert.deepEqual(restored.marks, marks);
+  const backToTwice = switchGroup(restored, 'twice');
+  assert.deepEqual(backToTwice.journey, twice);
+  assert.deepEqual(backToTwice.otherJourneys, { seventeen });
+  assert.deepEqual(eventsBetween('2015-05-26', '2015-05-29', 'seventeen').map(item => item.id),
+    ['seventeen-debut', 'seventeen-17-carat']);
 });

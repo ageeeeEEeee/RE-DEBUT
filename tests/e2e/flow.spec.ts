@@ -69,3 +69,37 @@ test('a narrow release page loads the bundled handwriting and reflows bilingual 
   await expect(page.getByRole('listitem')).toHaveCount(9);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('group selection scopes the calendar, archive, and saved progress at phone width', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+  await page.goto('./');
+  await page.getByRole('button', { name: /TWICE/ }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await page.getByRole('button', { name: '7×' }).click();
+  await page.getByRole('button', { name: '暂停' }).click();
+  await page.getByRole('button', { name: '收藏 THE STORY BEGINS' }).click();
+  const switcher = page.getByRole('combobox', { name: '切换团体' });
+  await switcher.selectOption('seventeen');
+  await expect(page.getByRole('button', { name: /SEVENTEEN/ })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await expect(page.getByRole('heading', { name: '2015.05.26' })).toBeVisible();
+  await page.getByRole('link', { name: '历史日历' }).click();
+  await expect(page.getByRole('button', { name: '2015 年 5 月 26 日 有收录事件' })).toHaveAttribute('aria-current', 'date');
+  await expect(page.getByRole('link', { name: 'SEVENTEEN 正式出道' })).toBeVisible();
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await expect(page.getByRole('link', { name: '17 CARAT' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'THE STORY BEGINS' })).toHaveCount(0);
+  await switcher.selectOption('blackpink');
+  await expect(page.getByRole('link', { name: 'SQUARE ONE' })).toBeVisible();
+  await switcher.selectOption('itzy');
+  await expect(page.getByRole('link', { name: 'IT’z Different' })).toBeVisible();
+  await page.reload();
+  await expect(switcher).toHaveValue('itzy');
+  await switcher.selectOption('twice');
+  await page.getByRole('link', { name: '旅程', exact: true }).click();
+  await expect(page.getByRole('button', { name: '7×' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '恢复' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '取消收藏 THE STORY BEGINS' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
