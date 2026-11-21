@@ -1,0 +1,51 @@
+# RE:DEBUT
+
+面向偶像爱好者的中文历史时间机和发行档案馆。选择 TWICE 后，从 2015 年 10 月 20 日开始旅程，或直接在档案馆检索 49 条来自官方目录的发行记录。
+
+![RE:DEBUT 旅程首页](docs/journey.png)
+
+[查看移动端档案馆截图](docs/archive-mobile.png) · [阅读开发与学习说明](docs/DEVELOPMENT.md)
+
+## 运行与验证
+
+需要 Node.js 22.12 或更新版本。项目使用 pnpm 10.32.1，依赖锁定在 `pnpm-lock.yaml`。应用无需环境变量或后端。
+
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+浏览器打开终端显示的本地地址。若系统没有 Corepack，可使用 `npm install -g pnpm@10.32.1` 安装 pnpm。
+
+```sh
+pnpm lint
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+pnpm preview
+```
+
+在 Linux 环境首次安装 Playwright 时，可用 `pnpm exec playwright install --with-deps chromium` 安装系统依赖。可以用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指向已有的 Chromium 浏览器。GitHub Actions 运行同一组检查。
+
+## 功能
+
+- **旅程** — 选择团体、从出道或指定日期启程、1×／3×／7×、暂停和恢复、历史日历。倍速推进后，当天显示该次跨过的全部精确日期记录。
+- **档案馆** — 按关键词、年份、类型、成员和观看状态筛选。详情可标记已看、收藏和跳转到官方来源。浏览未来内容不会改变旅程锚点。
+- **我的** — 查看收藏和观看统计，调整起点、时区和日界线，导出、导入或清除本机进度。
+- **PWA** — 在 HTTPS 或 localhost 下，支持的浏览器可安装。首次加载完成且 Service Worker 生效后，应用界面和内置档案可离线使用。官方外链仍需联网。
+
+## 内容与版权
+
+发行标题和日期核对自 [JYP 官方发行目录](https://twice.jype.com/discography)和 [TWICE 日本官方发行目录](https://www.twicejapan.com/discography/)。详情保留来源与核验日期。团体发行按团体成员索引，个人发行关联对应成员。当前档案只覆盖部分发行，日历出现空白属正常。未来添加资料时，月级和年级日期只进入档案馆。
+
+项目代码和自制界面图形采用 [MIT](LICENSE)。TWICE 名称、作品与第三方页面归相应权利人。仓库未收录歌曲、视频或艺人照片。这是非官方粉丝项目。
+
+## 部署
+
+`pnpm build` 生成 `dist/`，可部署到任意 HTTPS 静态托管。应用使用哈希路由和相对资源路径，可部署到项目子目录。
+
+GitHub Pages 支持时，在仓库 **Settings → Pages** 选择 **GitHub Actions**，然后手动运行 **GitHub Pages** 工作流。可见性和 Pages 可用性由仓库设置和账户方案决定。发布站点前请确认预期受众。
+
+首版进度保存在当前浏览器，清理网站数据或无痕会话结束会丢失进度。通过 JSON 迁移设备。账号、云同步、系统通知和微信小程序属于后续范围。

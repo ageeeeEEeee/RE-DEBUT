@@ -1,0 +1,349 @@
+import { StrictMode, useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
+  Clock3, Disc3, Download, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
+import { addDays, changeJourney, createJourney, dayNumber, isoDay, isDay, journeyView, speeds, type Journey } from '../domain/timeline';
+import { catalog, eventsBetween, group, kinds, type RecordItem } from '../data/catalog';
+import { emptyState, loadState, parseState, storageKey, type Mark, type Saved } from '../storage/state';
+import '../styles/app.css';
+
+const defaultZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+const readInitial = () => {
+  try { return { saved: loadState(localStorage), message: '' }; }
+  catch { return { saved: emptyState, message: '无法读取本地进度。可在「我的」中导入备份。' }; }
+};
+const dateLabel = (date: string) => date.replaceAll('-', '.');
+const viewDate = (date: string) => date.slice(0, 4) + ' 年 ' + Number(date.slice(5, 7)) + ' 月 ' + Number(date.slice(8)) + ' 日';
+
+function Badge({ children }: { children: ReactNode }) {
+  return <span className="badge">{children}</span>;
+}
+
+function Cover({ children }: { children: ReactNode }) {
+  return <section className="cover">
+    <div className="orbital" aria-hidden="true"><div className="orbit-cross"/><div className="orbit-ring"/><div className="planet"/><div className="planet-line"/><div className="satellite"/></div>
+    <div className="cover-content">{children}</div>
+  </section>;
+}
+
+function Card({ item, mark, toggle, returnTo = '/archive' }: {
+  item: RecordItem; mark?: Mark; toggle: (id: string, key: 'favorite' | 'watched') => void; returnTo?: string
+}) {
+  return <article className="record">
+    <span className={'record-icon ' + (item.kind === '单曲' ? 'violet' : '')} aria-hidden="true">
+      {item.kind === '单曲' ? <AudioLines/> : <Disc3/>}
+    </span>
+    <div className="record-copy">
+      <div className="metadata">{dateLabel(item.date)} <span>·</span> {item.kind} {mark?.watched && <span className="checked">· 已看</span>}</div>
+      <Link className="record-title" to={'/record/' + item.id} state={{ returnTo }}>{item.title}</Link>
+      <div className="metadata">{item.region} <span>·</span> {item.status}</div>
+    </div>
+    <button type="button" className="icon-button" onClick={() => toggle(item.id, 'favorite')}
+      aria-label={(mark?.favorite ? '取消收藏 ' : '收藏 ') + item.title} aria-pressed={!!mark?.favorite}>
+      <Bookmark size={19} fill={mark?.favorite ? 'currentColor' : 'none'}/>
+    </button>
+  </article>;
+}
+
+function Empty({ children }: { children: ReactNode }) {
+  return <div className="empty"><CircleDot size={21} aria-hidden="true"/><div>{children}</div></div>;
+}
+
+function JourneyPage({ saved, now, update, renderCard }: {
+  saved: Saved; now: number; update: (journey: Journey) => void; renderCard: (item: RecordItem, from?: string) => ReactNode
+}) {
+  const [selected, setSelected] = useState('');
+  if (!saved.journey) return <>
+    <Cover>
+      <div className="kicker"><Orbit size={17}/> 历史时间机</div>
+      <h1>回到出道那天</h1>
+      <p>从团体的出道日启程，按当年的顺序重温每一次发行与舞台。</p>
+    </Cover>
+    <section className="section">
+      <div className="section-title"><h2>选择团体</h2><span className="metadata">当前收录 1 个团体</span></div>
+      <button className="group-option" aria-pressed={selected === group.id} onClick={() => setSelected(group.id)}>
+        <span className="record-icon"><AudioLines/></span><span><strong>TWICE</strong><small>韩国女子组合 · 2015.10.20 出道</small></span>
+        <span className="radio">{selected === group.id && <Check size={15}/>}</span>
+      </button>
+      <div className="start-row"><p>默认从出道日开始，按 1× 速度前进。</p>
+        <button className="primary" disabled={!selected} onClick={() => update(createJourney(group.id, group.debut, Date.now(), { timezone: defaultZone, boundary: 0 }))}><Play size={16}/> 开启旅程</button></div>
+    </section>
+  </>;
+  const journey = saved.journey;
+  const current = journeyView(journey, now);
+  const today = eventsBetween(current.from, current.date);
+  const change = (options: Parameters<typeof changeJourney>[2]) => update(changeJourney(journey, Date.now(), options));
+  const suggested = catalog.find(item => item.date < current.from && !saved.marks[item.id]?.watched);
+  return <>
+    <Cover>
+      <div className="kicker"><Orbit size={17}/> {group.name} <span>•</span> 历史旅程</div>
+      <h1 className="date-heading">{dateLabel(current.date)}</h1>
+      <p>第 {current.day.toLocaleString('zh-CN')} 个历史日 <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
+      <Link className="button secondary" to="/calendar"><CalendarDays size={17}/> 历史日历</Link>
+    </Cover>
+    <section className="controls" aria-label="旅程控制">
+      <div><Clock3 size={19} aria-hidden="true"/><strong>旅程速度</strong></div>
+      <div className="segmented" role="group" aria-label="选择倍速">{speeds.map(speed =>
+        <button key={speed} aria-pressed={current.speed === speed} onClick={() => { if (speed !== current.speed) change({ speed }); }}>{speed}×</button>
+      )}</div>
+      <button className="secondary" onClick={() => change({ paused: !current.paused })}>
+        {current.paused ? <Play size={16}/> : <Pause size={16}/>} {current.paused ? '恢复' : '暂停'}
+      </button>
+    </section>
+    <section className="section">
+      <div className="section-title"><h2>今日历史</h2><span className="metadata">{current.from === current.date ? viewDate(current.date) : dateLabel(current.from) + ' — ' + dateLabel(current.date)}</span></div>
+      {today.length ? <div className="records">{today.map(item => renderCard(item, '/'))}</div> :
+        <Empty><strong>今天没有已收录的新事件</strong><p>可查看历史日历，或进入档案馆自由补档。</p><Link to="/archive">打开档案馆</Link></Empty>}
+      {today.length === 0 && suggested && <div className="section"><h2>往期未看</h2>{renderCard(suggested, '/')}</div>}
+    </section>
+  </>;
+}
+
+function Calendar({ journey, now, renderCard }: { journey: Journey | null; now: number; renderCard: (item: RecordItem, from?: string) => ReactNode }) {
+  const current = journey ? journeyView(journey, now).date : group.debut;
+  const [selected, setSelected] = useState(current);
+  const [month, setMonth] = useState(current.slice(0, 7));
+  const first = month + '-01';
+  const next = isoDay(dayNumber(month + '-28') + 4).slice(0, 7) + '-01';
+  const dayCount = dayNumber(next) - dayNumber(first);
+  const blanks = (new Date(first + 'T00:00:00Z').getUTCDay() + 6) % 7;
+  const changeMonth = (amount: number) => {
+    const target = amount > 0 ? next : addDays(first, -1);
+    setMonth(target.slice(0, 7));
+    setSelected(target.slice(0, 7) + '-01');
+  };
+  const records = journey && selected > current ? [] : eventsBetween(selected, selected);
+  return <>
+    <Link className="back" to="/"><ChevronLeft size={18}/> 返回旅程</Link>
+    <h1>历史日历</h1>
+    <div className="panel calendar">
+      <div className="calendar-head">
+        <button className="icon-button" aria-label="上个月" disabled={month <= '1900-01'} onClick={() => changeMonth(-1)}><ChevronLeft/></button>
+        <h2>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</h2>
+        <button className="icon-button" aria-label="下个月" disabled={month >= '9999-11'} onClick={() => changeMonth(1)}><ChevronRight/></button>
+      </div>
+      <button className="secondary calendar-today" onClick={() => { setMonth(current.slice(0, 7)); setSelected(current); }}>回到当前历史日</button>
+      <div className="calendar-grid">
+        {['一', '二', '三', '四', '五', '六', '日'].map(day => <span key={day} className="metadata">{day}</span>)}
+        {Array.from({ length: blanks }, (_, i) => <span key={'blank' + i}/>)}
+        {Array.from({ length: dayCount }, (_, i) => {
+          const date = addDays(first, i);
+          const hasEvents = (!journey || date <= current) && eventsBetween(date, date).length > 0;
+          return <button key={date} aria-label={viewDate(date) + (hasEvents ? ' 有收录事件' : '')} aria-pressed={selected === date}
+            aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}>{i + 1}{hasEvents && <i/>}</button>;
+        })}
+      </div>
+    </div>
+    <section className="section"><h2>{viewDate(selected)}</h2>
+      {records.length ? <div className="records">{records.map(item => renderCard(item, '/calendar'))}</div> :
+        <Empty>{journey && selected > current ? '旅程尚未到达这一天。' : '这一天没有已收录的日级事件。'}</Empty>}
+    </section>
+  </>;
+}
+
+function ArchivePage({ saved, renderCard }: { saved: Saved; renderCard: (item: RecordItem, from?: string) => ReactNode }) {
+  const [query, search] = useState('');
+  const [year, setYear] = useState('');
+  const [kind, setKind] = useState('');
+  const [member, setMember] = useState('');
+  const [progress, setProgress] = useState('');
+  const [order, setOrder] = useState('asc');
+  const atom = query.trim().toLocaleLowerCase();
+  const years = [...new Set(catalog.map(item => item.date.slice(0, 4)))];
+  const results = catalog.filter(item => (!year || item.date.startsWith(year)) && (!kind || item.kind === kind) &&
+    (!member || item.members.includes(member)) &&
+    (!progress || (progress === 'favorite' ? saved.marks[item.id]?.favorite : progress === 'watched' ? saved.marks[item.id]?.watched : !saved.marks[item.id]?.watched)) &&
+    (!atom || [item.title, item.date, item.kind, item.description, item.region, ...item.members].join(' ').toLocaleLowerCase().includes(atom)));
+  if (order === 'desc') results.reverse();
+  return <>
+    <div className="page-heading"><div className="kicker"><Archive size={18}/> {group.name}</div><h1>档案馆</h1><p>检索官方发行记录，按自己的节奏补档。</p></div>
+    <div className="panel filters">
+      <label className="search"><Search size={20}/><input type="search" aria-label="搜索档案" placeholder="搜索作品、成员或关键词" value={query} onChange={event => search(event.target.value)}/></label>
+      <div className="filter-row">
+        <Select label="年份" value={year} onChange={setYear} values={years} blank="全部年份"/>
+        <Select label="类型" value={kind} onChange={setKind} values={kinds} blank="全部类型"/>
+        <Select label="成员" value={member} onChange={setMember} values={group.members} blank="全部成员"/>
+        <label className="field">进度<select value={progress} onChange={event => setProgress(event.target.value)}><option value="">全部进度</option><option value="favorite">已收藏</option><option value="watched">已看</option><option value="unwatched">未看</option></select></label>
+      </div>
+    </div>
+    <section className="section"><div className="section-title"><h2>全部记录 <span className="count" aria-live="polite">{results.length}</span></h2><select value={order} aria-label="排序" onChange={event => setOrder(event.target.value)}><option value="asc">从早到晚</option><option value="desc">从晚到早</option></select></div>
+      {results.length ? <div className="records">{results.map(item => renderCard(item))}</div> :
+        <Empty>没有找到匹配的记录。 <button className="text-button" onClick={() => { search(''); setYear(''); setKind(''); setMember(''); setProgress(''); }}>清空筛选</button></Empty>}
+    </section>
+  </>;
+}
+
+function Select({ label, value, onChange, values, blank }: { label: string; value: string; onChange: (value: string) => void; values: readonly string[]; blank?: string }) {
+  return <label className="field">{label}<select value={value} onChange={event => onChange(event.target.value)}>
+    {blank && <option value="">{blank}</option>}
+    {values.map(option => <option key={option}>{option}</option>)}
+  </select></label>;
+}
+
+function DetailBack() {
+  const { state } = useLocation();
+  const returnTo = typeof state?.returnTo === 'string' && ['/', '/archive', '/me', '/calendar'].includes(state.returnTo) ? state.returnTo : '/archive';
+  const labels: Record<string, string> = { '/': '旅程', '/archive': '档案馆', '/me': '我的', '/calendar': '历史日历' };
+  return <Link className="back" to={returnTo}><ChevronLeft size={18}/> 返回{labels[returnTo]}</Link>;
+}
+
+function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'favorite' | 'watched') => void }) {
+  const { id } = useParams();
+  const item = catalog.find(entry => entry.id === id);
+  if (!item) return <><h1>找不到这条记录</h1><Link to="/archive">返回档案馆</Link></>;
+  const mark = saved.marks[item.id];
+  return <>
+    <DetailBack/>
+    <div className="page-heading"><div className="kicker"><Disc3 size={19}/> {group.name} · {item.kind}</div>
+      <h1>{item.title}</h1><p>{dateLabel(item.date)} · {item.region}</p></div>
+    <section className="panel detail">
+      <div className="section-title"><h2>发行资料</h2><Badge>{item.status}</Badge></div>
+      <p>{item.description}</p>
+      <dl><dt>相关成员</dt><dd>{item.members.join(' · ')}</dd><dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd>
+        {item.source && <><dt>来源</dt><dd>{item.source.publisher}</dd><dt>核验日期</dt><dd>{item.source.checkedAt}</dd></>}</dl>
+      <div className="actions">
+        <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
+        <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
+        {item.source && <a className="button secondary" href={item.source.url} target="_blank" rel="noreferrer">打开官方来源 <ArrowUpRight size={16}/></a>}
+      </div>
+    </section>
+  </>;
+}
+
+function Me({ saved, now, write, renderCard }: {
+  saved: Saved; now: number; write: (state: Saved) => void; renderCard: (item: RecordItem, from?: string) => ReactNode;
+}) {
+  const journey = saved.journey;
+  const current = journey ? journeyView(journey, now) : null;
+  const [start, setStart] = useState(journey?.start ?? group.debut);
+  const [timezone, setTimezone] = useState(current?.clock.timezone ?? defaultZone);
+  const [boundary, setBoundary] = useState(current?.clock.boundary ?? 0);
+  const [feedback, setFeedback] = useState('');
+  const navigate = useNavigate();
+  const favorites = catalog.filter(item => saved.marks[item.id]?.favorite);
+  const watched = catalog.filter(item => saved.marks[item.id]?.watched).length;
+
+  function saveSettings(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!journey || !current || !isDay(start) || start < group.debut || start > '2099-12-31') return;
+    try { new Intl.DateTimeFormat('zh-CN', { timeZone: timezone }); }
+    catch { setFeedback('请输入有效时区，例如 Asia/Shanghai。'); return; }
+    const clock = { timezone, boundary };
+    if (start !== journey.start && !window.confirm('切换起点会从所选历史日期重新开始旅程。继续吗？')) return;
+    const at = Date.now();
+    const next = start === journey.start ? changeJourney(journey, at, { clock }) : createJourney(group.id, start, at, clock, current.speed);
+    write({ ...saved, journey: next });
+    setFeedback('旅程设置已保存。');
+  }
+
+  function exportState() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 're-debut-backup.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function importState(file: File | undefined) {
+    if (!file) return;
+    try {
+      if (file.size > 2_000_000) throw new Error('文件过大');
+      const imported = parseState(await file.text());
+      if (!window.confirm('用此备份替换当前设备中的旅程与进度？')) return;
+      write(imported);
+      const restored = imported.journey?.segments.at(-1);
+      setStart(imported.journey?.start ?? group.debut);
+      setTimezone(restored?.clock.timezone ?? defaultZone);
+      setBoundary(restored?.clock.boundary ?? 0);
+      setFeedback('备份已导入。');
+    } catch { setFeedback('无法导入。请选择由 RE:DEBUT 导出的有效 JSON 备份。'); }
+  }
+
+  return <>
+    <div className="page-heading"><div className="kicker"><UserRound size={18}/> 本机进度</div><h1>我的</h1><p>{current ? group.name + ' · 第 ' + current.day + ' 个历史日' : '尚未开启团体旅程'}</p></div>
+    <div className="stats"><div className="panel"><strong>{watched}</strong><span>已看</span></div><div className="panel"><strong>{favorites.length}</strong><span>收藏</span></div></div>
+    <section className="section"><h2>收藏</h2>{favorites.length ? <div className="records">{favorites.map(item => renderCard(item, '/me'))}</div> : <Empty>收藏的发行记录会显示在这里。</Empty>}</section>
+    {journey && <section className="section panel settings"><h2><Settings2 size={21}/> 旅程设置</h2>
+      <form onSubmit={saveSettings}>
+        <div className="filter-row">
+          <label className="field">历史起点<input type="date" required min={group.debut} max="2099-12-31" value={start} onChange={event => setStart(event.target.value)}/></label>
+          <label className="field">时区<input required value={timezone} maxLength={64} onChange={event => setTimezone(event.target.value.trim())}/></label>
+          <label className="field">日界线<select value={boundary} onChange={event => setBoundary(Number(event.target.value))}>{Array.from({ length: 24 }, (_, hour) => <option key={hour} value={hour}>{String(hour).padStart(2, '0')}:00</option>)}</select></label>
+        </div>
+        <button className="primary" type="submit">保存设置</button>
+      </form>
+    </section>}
+    <section className="section panel settings"><h2><Globe2 size={21}/> 本地数据</h2>
+      <p>旅程、收藏和观看状态保存在当前浏览器。可以导出备份，或导入到另一台设备。</p>
+      <div className="actions">
+        <button className="secondary" onClick={exportState}><Download size={17}/> 导出 JSON</button>
+        <label className="button secondary import">导入 JSON<input type="file" accept=".json,application/json" aria-label="导入 JSON" onChange={event => { void importState(event.target.files?.[0]); event.target.value = ''; }}/></label>
+        <button className="secondary danger" onClick={() => { if (window.confirm('删除本机全部旅程、收藏与观看记录？')) { write(emptyState); navigate('/'); } }}>清除进度</button>
+      </div>
+      {feedback && <p role="status">{feedback}</p>}
+    </section>
+  </>;
+}
+
+function App() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const [initial] = useState(readInitial);
+  const [saved, setSaved] = useState(initial.saved);
+  const [message, setMessage] = useState(initial.message);
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    const update = () => setNow(Date.now());
+    const timer = window.setInterval(update, 15_000);
+    window.addEventListener('focus', update);
+    document.addEventListener('visibilitychange', update);
+    return () => { clearInterval(timer); window.removeEventListener('focus', update); document.removeEventListener('visibilitychange', update); };
+  }, []);
+  useEffect(() => {
+    const sync = (event: StorageEvent) => {
+      if (event.key !== storageKey) return;
+      try { setSaved(event.newValue ? parseState(event.newValue) : emptyState); }
+      catch { setMessage('另一个标签页的进度无法读取。'); }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+  const write = (state: Saved) => {
+    setSaved(state);
+    setNow(Date.now());
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); setMessage(''); }
+    catch { setMessage('浏览器无法保存进度。刷新前可在「我的」中导出备份。'); }
+  };
+  const toggle = (id: string, key: 'favorite' | 'watched') => {
+    const mark = saved.marks[id] ?? { watched: false, favorite: false };
+    write({ ...saved, marks: { ...saved.marks, [id]: { ...mark, [key]: !mark[key], updatedAt: Date.now() } } });
+  };
+  const renderCard = (item: RecordItem, from?: string) => <Card key={item.id} item={item} mark={saved.marks[item.id]} toggle={toggle} returnTo={from}/>;
+  return <>
+    <a href="#main-content" className="skip" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳到主要内容</a>
+    <header className="top"><div className="top-inner">
+      <Link className="brand" to="/"><span><Orbit size={21}/></span>RE<i>:</i>DEBUT</Link>
+      <nav className="nav" aria-label="主导航">
+        <NavLink to="/" end><Orbit size={19}/> <span>旅程</span></NavLink>
+        <NavLink to="/archive"><Archive size={19}/> <span>档案馆</span></NavLink>
+        <NavLink to="/me"><UserRound size={19}/> <span>我的</span></NavLink>
+      </nav>
+    </div></header>
+    <main id="main-content" tabIndex={-1}>
+      {message && <div className="notice" role="status">{message}</div>}
+      <Routes>
+        <Route path="/" element={<JourneyPage saved={saved} now={now} update={journey => write({ ...saved, journey })} renderCard={renderCard}/>}/>
+        <Route path="/calendar" element={<Calendar journey={saved.journey} now={now} renderCard={renderCard}/>}/>
+        <Route path="/archive" element={<ArchivePage saved={saved} renderCard={renderCard}/>}/>
+        <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle}/>}/>
+        <Route path="/me" element={<Me saved={saved} now={now} write={write} renderCard={renderCard}/>}/>
+        <Route path="*" element={<><h1>页面不存在</h1><Link to="/">返回旅程</Link></>}/>
+      </Routes>
+    </main>
+    <footer><Sparkles size={14}/> RE:DEBUT <span>·</span> 非官方粉丝项目</footer>
+  </>;
+}
+
+createRoot(document.getElementById('root')!).render(<StrictMode><HashRouter><App/></HashRouter></StrictMode>);

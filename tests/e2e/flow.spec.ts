@@ -1,0 +1,42 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('mobile journey, archive, detail, favorites and saved progress', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: '回到出道那天' })).toBeVisible();
+  await page.getByRole('button', { name: /TWICE/ }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await expect(page.getByRole('heading', { name: '2015.10.20' })).toBeVisible();
+  await page.getByRole('link', { name: '历史日历' }).click();
+  await expect(page.getByRole('link', { name: 'THE STORY BEGINS' })).toBeVisible();
+  await page.getByRole('link', { name: '返回旅程' }).click();
+  await page.getByRole('button', { name: '7×' }).click();
+  await page.getByRole('button', { name: '暂停' }).click();
+  const snapshot = await page.evaluate(() => JSON.parse(localStorage.getItem('re-debut:v1')!).journey);
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await page.getByRole('searchbox').fill('the feels');
+  await expect(page.locator('.record')).toHaveCount(1);
+  await page.getByRole('link', { name: 'The Feels', exact: true }).click();
+  await page.getByRole('button', { name: '标记已看' }).click();
+  await page.getByRole('button', { name: '收藏', exact: true }).click();
+  await page.getByRole('link', { name: '我的', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('re-debut:v1')!).journey)).toEqual(snapshot);
+  await page.reload();
+  await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: '旅程', exact: true }).click();
+  await expect(page.getByRole('button', { name: '7×' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '恢复' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+});
+
+test('desktop landing and archive pass automated WCAG contrast and semantics checks', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await page.goto('./');
+  const check = async () => expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+  await check();
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await expect(page.getByRole('heading', { name: '档案馆' })).toBeVisible();
+  await check();
+});

@@ -1,0 +1,102 @@
+import { isDay } from '../domain/timeline.ts';
+
+export const group = {
+  id: 'twice', name: 'TWICE', debut: '2015-10-20', region: '韩国', type: '女子组合',
+  members: ['NAYEON', 'JEONGYEON', 'MOMO', 'SANA', 'JIHYO', 'MINA', 'DAHYUN', 'CHAEYOUNG', 'TZUYU']
+};
+export const kinds = ['专辑', '单曲', '影像', '活动'] as const;
+type Kind = typeof kinds[number];
+type Row = [id: string, date: string, title: string, kind: Kind, source: string, member?: string, description?: string];
+const jp = 'https://www.twicejapan.com/discography/';
+const jyp = (page: number) => 'https://twice.jype.com/discography?AmSeq=1&PgIndex=' + page;
+const rows: Row[] = [
+  ['story-begins', '2015-10-20', 'THE STORY BEGINS', '专辑', 'https://twice.jype.com/discography/jqpvqq2k', undefined, 'TWICE 发行出道迷你专辑，主打曲为《Like OOH-AHH》。'],
+  ['page-two', '2016-04-25', 'PAGE TWO', '专辑', jyp(6), undefined, '第二张迷你专辑，主打曲为《CHEER UP》。'],
+  ['lane-one', '2016-10-24', 'TWICEcoaster : LANE 1', '专辑', jyp(6)],
+  ['lane-two', '2017-02-20', 'TWICEcoaster : LANE 2', '专辑', jyp(5)],
+  ['signal', '2017-05-15', 'SIGNAL', '专辑', jyp(5)],
+  ['twice-jp', '2017-06-28', '#TWICE', '专辑', jp + 'detail/13/', undefined, 'TWICE 在日本发行的出道精选专辑。'],
+  ['twicetagram', '2017-10-30', 'twicetagram', '专辑', jyp(5)],
+  ['merry-happy', '2017-12-11', 'Merry & Happy', '专辑', jyp(5)],
+  ['what-is-love', '2018-04-09', 'What is Love?', '专辑', jyp(5)],
+  ['wake-me-up', '2018-05-16', 'Wake Me Up', '单曲', jp + 'kind/1/'],
+  ['summer-nights', '2018-07-09', 'Summer Nights', '专辑', jyp(5)],
+  ['yes-or-yes', '2018-11-05', 'YES or YES', '专辑', jyp(4)],
+  ['year-of-yes', '2018-12-12', 'The year of "YES"', '专辑', jyp(4)],
+  ['fancy-you', '2019-04-22', 'FANCY YOU', '专辑', jyp(4)],
+  ['happy-happy', '2019-07-17', 'HAPPY HAPPY', '单曲', jp + 'kind/1/'],
+  ['breakthrough', '2019-07-24', 'Breakthrough', '单曲', jp + 'kind/1/'],
+  ['feel-special', '2019-09-23', 'Feel Special', '专辑', jyp(4)],
+  ['more-and-more', '2020-06-01', 'MORE & MORE', '专辑', jyp(4)],
+  ['fanfare', '2020-07-08', 'Fanfare', '单曲', jp + 'kind/1/'],
+  ['twice-three', '2020-09-16', '#TWICE3', '专辑', jp + 'kind/2/'],
+  ['eyes-wide-open', '2020-10-26', 'Eyes wide open', '专辑', jyp(4)],
+  ['better', '2020-11-18', 'BETTER', '单曲', jp + 'kind/1/'],
+  ['cry-for-me', '2020-12-18', 'CRY FOR ME', '单曲', jyp(3)],
+  ['kura-kura', '2021-05-12', 'Kura Kura', '单曲', jp + 'kind/1/'],
+  ['taste-of-love', '2021-06-09', 'Taste of Love', '专辑', jyp(3), undefined, '日期沿用 JYP 官方目录，具体发行版本可能采用其他日期。'],
+  ['perfect-world', '2021-07-28', 'Perfect World', '专辑', jp + 'kind/2/'],
+  ['the-feels', '2021-10-01', 'The Feels', '单曲', jyp(3)],
+  ['formula', '2021-11-12', 'Formula of Love: O+T=<3', '专辑', jyp(3)],
+  ['doughnut', '2021-12-15', 'Doughnut', '单曲', jp + 'kind/1/'],
+  ['twice-four', '2022-03-16', '#TWICE4', '专辑', jp + 'kind/2/'],
+  ['im-nayeon', '2022-06-24', 'IM NAYEON', '专辑', jyp(3), 'NAYEON'],
+  ['celebrate', '2022-07-27', 'Celebrate', '专辑', jp + 'kind/2/'],
+  ['between', '2022-08-26', 'BETWEEN 1&2', '专辑', jyp(2)],
+  ['moonlight', '2023-01-20', 'MOONLIGHT SUNRISE', '单曲', jyp(2)],
+  ['ready-to-be', '2023-03-10', 'READY TO BE', '专辑', jyp(2)],
+  ['hare-hare', '2023-05-31', 'Hare Hare', '单曲', jp + 'kind/1/'],
+  ['zone', '2023-08-18', 'ZONE', '专辑', jyp(2), 'JIHYO'],
+  ['i-got-you', '2024-02-02', 'I GOT YOU', '单曲', jyp(2)],
+  ['with-you-th', '2024-02-23', 'With YOU-th', '专辑', jyp(2)],
+  ['na', '2024-06-14', 'NA', '专辑', jyp(1), 'NAYEON'],
+  ['dive', '2024-07-17', 'DIVE', '专辑', jp + 'kind/2/'],
+  ['aboutzu', '2024-09-06', 'abouTZU', '专辑', jyp(1), 'TZUYU'],
+  ['strategy', '2024-12-06', 'STRATEGY', '专辑', jyp(1)],
+  ['ready-to-be-live', '2025-03-19', "READY TO BE in JAPAN SPECIAL", '影像', jp],
+  ['twice-five', '2025-05-14', '#TWICE5', '专辑', jp + 'kind/2/'],
+  ['this-is-for', '2025-07-11', 'THIS IS FOR', '专辑', jyp(1)],
+  ['enemy', '2025-08-27', 'ENEMY', '专辑', jp + 'kind/2/'],
+  ['lil-fantasy', '2025-09-12', 'LIL FANTASY vol.1', '专辑', jyp(1), 'CHAEYOUNG'],
+  ['ten', '2025-10-10', 'TEN: The Story Goes On', '专辑', jyp(1)]
+];
+
+export type RecordItem = {
+  id: string; groupId: string; title: string; date: string; kind: Kind;
+  precision: 'day' | 'month' | 'year';
+  members: string[]; description: string; region: string;
+  status: '已核验' | '待核验' | '演示数据';
+  source?: { publisher: string; url: string; checkedAt: string };
+};
+
+export const catalog: RecordItem[] = rows.map(([id, date, title, kind, url, member, description]) => {
+  const japanese = url.startsWith(jp);
+  return {
+    id, groupId: group.id, title, date, kind, precision: 'day', status: '已核验',
+    members: member ? [member] : group.members,
+    description: description ?? (member ? member + ' 的个人发行。' : '收录于 TWICE' + (japanese ? ' 日本' : ' JYP') + '官方发行目录。'),
+    region: japanese ? '日本目录' : 'JYP 目录',
+    source: { url, publisher: japanese ? 'TWICE JAPAN OFFICIAL' : 'JYP ENTERTAINMENT', checkedAt: '2026-11-22' }
+  } satisfies RecordItem;
+}).sort((a, b) => a.date.localeCompare(b.date));
+
+export function validateCatalog(items: RecordItem[]) {
+  const ids = new Set<string>();
+  const keys = new Set<string>();
+  for (const item of items) {
+    const key = item.groupId + '/' + item.date + '/' + item.title.toLowerCase();
+    const validDate = item.precision === 'day' ? isDay(item.date) :
+      item.precision === 'month' ? /^\d{4}-(0[1-9]|1[0-2])$/.test(item.date) : /^\d{4}$/.test(item.date);
+    if (ids.has(item.id) || keys.has(key) || !validDate || !item.title.trim() ||
+        item.groupId !== group.id || item.members.some(member => !group.members.includes(member)) ||
+        (item.status === '已核验' && (!item.source || !isDay(item.source.checkedAt) ||
+          !['twice.jype.com', 'www.twicejapan.com'].includes(new URL(item.source.url).hostname)))) {
+      throw new Error('资料记录无效或重复 ' + item.id);
+    }
+    ids.add(item.id);
+    keys.add(key);
+  }
+}
+
+export const eventsBetween = (start: string, end: string) =>
+  catalog.filter(item => item.precision === 'day' && item.date >= start && item.date <= end);
