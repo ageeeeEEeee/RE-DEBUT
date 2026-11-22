@@ -62,6 +62,49 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
+test('the journey shows its group mark and the calendar control expands around a fixed icon', async ({ page }) => {
+  await page.route(url => url.hostname !== '127.0.0.1', route =>
+    route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));
+  await page.goto('./');
+  await page.getByRole('button', { name: /SEVENTEEN/ }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await expect(page.locator('.cover--artwork')).toBeVisible();
+
+  const mark = page.locator('.journey-group-mark');
+  await expect(mark).toHaveCSS('mask-image', /^url\(/);
+  await expect(mark).toHaveCSS('width', '17px');
+  const firstMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
+  const control = page.getByRole('link', { name: '历史日历', exact: true });
+  const icon = control.locator('svg');
+  const label = control.locator('.cover-calendar-label');
+  const closed = (await control.boundingBox())!;
+  const originalIcon = (await icon.boundingBox())!;
+  const iconColor = await icon.evaluate(element => getComputedStyle(element).color);
+  expect(closed.width).toBe(closed.height);
+  await expect(label).toHaveCSS('opacity', '0');
+  await control.hover();
+  await expect.poll(async () => (await control.boundingBox())!.width).toBeGreaterThan(closed.width + 40);
+  await expect(label).toHaveCSS('opacity', '1');
+  expect(await icon.boundingBox()).toEqual(originalIcon);
+  await expect(icon).toHaveCSS('color', iconColor);
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await control.boundingBox())!.width).toBe(closed.width);
+
+  await control.focus();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(control).toBeFocused();
+  await expect(label).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: '历史日历' })).toBeVisible();
+
+  await page.getByRole('combobox', { name: '切换团体' }).selectOption('twice');
+  await page.getByRole('link', { name: '返回旅程' }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  const secondMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
+  expect(secondMark).not.toBe(firstMark);
+});
+
 test('archive cards expose journey actions without opening the record details', async ({ page }) => {
   await page.clock.install({ time: Date.parse('2026-01-02T12:00:00Z') });
   await page.setViewportSize({ width: 320, height: 780 });

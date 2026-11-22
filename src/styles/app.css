@@ -214,6 +214,46 @@ footer svg { color: var(--accent); }
 .secondary { background: #fff; color: var(--accent-dark); border-color: var(--control-line); }
 .secondary:hover, .icon-button:hover { background: var(--surface-hover); color: var(--accent-dark); }
 .cover .secondary { background: rgb(255 255 255 / 87%); box-shadow: 0 5px 16px rgb(77 56 127 / 9%), inset 0 1px 0 #fff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.journey-group-mark {
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  background-color: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.cover-calendar {
+  --calendar-size: 48px;
+  --calendar-ease: cubic-bezier(.22, 1, .36, 1);
+  display: inline-flex;
+  justify-content: flex-start;
+  inline-size: var(--calendar-size);
+  block-size: var(--calendar-size);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  transition: inline-size .4s var(--calendar-ease);
+}
+.cover--artwork .cover-calendar { color: var(--poster-indigo); }
+.cover-calendar-icon {
+  display: grid;
+  flex: 0 0 calc(var(--calendar-size) - 2px);
+  place-items: center;
+}
+.cover-calendar-label {
+  flex: none;
+  opacity: 0;
+  white-space: nowrap;
+  transform: translateX(-8px);
+  transition: opacity .28s ease, transform .4s var(--calendar-ease);
+}
+.cover-calendar:focus-visible { inline-size: calc(var(--calendar-size) + 4em + 14px); }
+.cover-calendar:focus-visible .cover-calendar-label { opacity: 1; transform: translateX(0); }
+@media (hover: hover) {
+  .cover-calendar:hover { inline-size: calc(var(--calendar-size) + 4em + 14px); }
+  .cover-calendar:hover .cover-calendar-label { opacity: 1; transform: translateX(0); }
+}
 .records { display: grid; }
 .archive-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .record { display: flex; align-items: center; gap: 13px; min-width: 0; padding-inline: 14px; }
@@ -362,6 +402,7 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
   .cover--artwork::after { background: linear-gradient(0deg, var(--poster-paper) 58%, transparent 93%); }
 }
 @media (forced-colors: active) {
+  .journey-group-mark { background-color: ButtonText; forced-color-adjust: none; }
   .cover--artwork::after { background: Canvas; }
   .cover--artwork .date-heading { text-shadow: none; }
 }

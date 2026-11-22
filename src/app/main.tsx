@@ -10,6 +10,7 @@ import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, 
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
 import HistoryArtwork from './HistoryArtwork';
+import GroupMark from './GroupMark';
 import { readTheme, normalizeTheme, themeKey, type ThemeId } from '../styles/themes';
 import '../styles/theme.css';
 import '../styles/app.css';
@@ -155,14 +156,17 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
   const suggested = groupCatalog(artist.id).find(item => item.date < current.from && !saved.marks[item.id]?.watched);
   return <>
     <Cover artwork={artwork}>
-      <div className="kicker"><Orbit size={17}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程</div>
+      <div className="kicker"><GroupMark groupId={artist.id}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程</div>
       <h1 className="date-heading" aria-label={dateLabel(current.date)}>
         <time dateTime={current.date}>{artwork ? <>
           <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
         </> : dateLabel(current.date)}</time>
       </h1>
       <p>{formatJourneyDay(current.day, '个历史日')} <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
-      <Link className="button secondary" to="/calendar"><CalendarDays size={17}/> 历史日历</Link>
+      <Link className="button secondary cover-calendar" to="/calendar" aria-label="历史日历">
+        <span className="cover-calendar-icon" aria-hidden="true"><CalendarDays size={17}/></span>
+        <span className="cover-calendar-label" aria-hidden="true">历史日历</span>
+      </Link>
     </Cover>
     <section className="controls" aria-label="旅程控制">
       <div><Clock3 size={19} aria-hidden="true"/><strong>旅程速度</strong></div>
