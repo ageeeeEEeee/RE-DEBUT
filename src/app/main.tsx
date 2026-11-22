@@ -77,10 +77,23 @@ function Artwork({ item, className, priority = false }: { item: RecordItem; clas
     referrerPolicy="no-referrer" onError={() => setFailed(item.artwork ?? '')}/>;
 }
 
-function Card({ item, mark, toggle, returnTo = '/archive' }: {
-  item: RecordItem; mark?: Mark; toggle: (id: string, key: 'favorite' | 'watched') => void; returnTo?: string
+type RecordJourneyAction = 'start' | 'jump';
+type RecordTravel = (item: RecordItem, action: RecordJourneyAction) => void;
+
+function RecordJourneyActions({ item, travel, className = 'actions' }: {
+  item: RecordItem; travel: RecordTravel; className?: string
 }) {
-  return <article className="record">
+  return <div className={className} role="group" aria-label={item.title + '的旅程操作'}>
+    <button type="button" className="primary" onClick={() => travel(item, 'start')}><Play size={16}/> 从这里开始</button>
+    <button type="button" className="secondary" onClick={() => travel(item, 'jump')}><CalendarDays size={17}/> 跳到这一天</button>
+  </div>;
+}
+
+function Card({ item, mark, toggle, returnTo = '/archive', travel }: {
+  item: RecordItem; mark?: Mark; toggle: (id: string, key: 'favorite' | 'watched') => void; returnTo?: string; travel?: RecordTravel
+}) {
+  const showTravel = !!travel && item.precision === 'day';
+  return <article className={showTravel ? 'record record--travel' : 'record'}>
     <span className={'record-icon ' + (item.kind === '单曲' ? 'violet' : '')} aria-hidden="true">
       {item.kind === '单曲' ? <AudioLines/> : item.kind === '影像' ? <Film/> : <Disc3/>}
       <Artwork item={item}/>
@@ -97,6 +110,7 @@ function Card({ item, mark, toggle, returnTo = '/archive' }: {
       aria-label={(mark?.favorite ? '取消收藏 ' : '收藏 ') + item.title} aria-pressed={!!mark?.favorite}>
       <Bookmark size={19} fill={mark?.favorite ? 'currentColor' : 'none'}/>
     </button>
+    {showTravel && <RecordJourneyActions item={item} travel={travel} className="record-travel-actions"/>}
   </article>;
 }
 
@@ -238,7 +252,7 @@ function Calendar({ artist, journey, now, renderCard }: { artist: Group; journey
   </>;
 }
 
-function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Saved; renderCard: (item: RecordItem, from?: string) => ReactNode }) {
+function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Saved; renderCard: (item: RecordItem) => ReactNode }) {
   const [query, search] = useState('');
   const [year, setYear] = useState('');
   const [kind, setKind] = useState('');
@@ -255,7 +269,7 @@ function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Save
     (!atom || [item.title, item.date, item.kind, item.description, item.region, ...item.members].join(' ').toLocaleLowerCase().includes(atom)));
   if (order === 'desc') results.reverse();
   return <>
-    <div className="page-heading"><div className="kicker"><Archive size={18}/> <span lang="en">{artist.name}</span></div><h1>档案馆</h1><p>打开一条记录，可以从它开始旅程，或跳到它发生的那一天。</p></div>
+    <div className="page-heading"><div className="kicker"><Archive size={18}/> <span lang="en">{artist.name}</span></div><h1>档案馆</h1><p>从记录卡片选定旅程起点，或跳到事件发生的那一天。</p></div>
     <div className="panel filters">
       <label className="search"><Search size={20}/><input type="search" aria-label="搜索档案" placeholder="搜索作品、成员或关键词" value={query} onChange={event => search(event.target.value)}/></label>
       <div className="filter-row">
@@ -286,11 +300,9 @@ function DetailBack() {
   return <Link className="back" to={returnTo}><ChevronLeft size={18}/> 返回{labels[returnTo]}</Link>;
 }
 
-type RecordJourneyAction = 'start' | 'jump';
-
 function Detail({ saved, toggle, travel }: {
   saved: Saved; toggle: (id: string, key: 'favorite' | 'watched') => void;
-  travel: (item: RecordItem, action: RecordJourneyAction) => void
+  travel: RecordTravel
 }) {
   const { id } = useParams();
   const item = catalog.find(entry => entry.id === id);
@@ -306,10 +318,7 @@ function Detail({ saved, toggle, travel }: {
           <h1 lang={item.titleLanguage}>{item.title}</h1>
           <p className="release-date"><time dateTime={item.date}>{dateLabel(item.date)}</time> <span>·</span> {item.region}</p>
           <p className="release-description">{item.description}</p>
-          {item.precision === 'day' && <div className="actions" role="group" aria-label="旅程操作">
-            <button type="button" className="primary" onClick={() => travel(item, 'start')}><Play size={16}/> 从这里开始</button>
-            <button type="button" className="secondary" onClick={() => travel(item, 'jump')}><CalendarDays size={17}/> 跳到这一天</button>
-          </div>}
+          {item.precision === 'day' && <RecordJourneyActions item={item} travel={travel}/>}
           <div className="actions">
             <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
             <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
@@ -492,7 +501,8 @@ function App() {
     const mark = saved.marks[id] ?? { watched: false, favorite: false };
     write({ ...saved, marks: { ...saved.marks, [id]: { ...mark, [key]: !mark[key], updatedAt: Date.now() } } });
   };
-  const renderCard = (item: RecordItem, from?: string) => <Card key={item.id} item={item} mark={saved.marks[item.id]} toggle={toggle} returnTo={from}/>;
+  const renderCard = (item: RecordItem, from?: string, travel?: RecordTravel) =>
+    <Card key={item.id} item={item} mark={saved.marks[item.id]} toggle={toggle} returnTo={from} travel={travel}/>;
   return <>
     <a href="#main-content" className="skip" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>跳到主要内容</a>
     <header className="top"><div className="top-inner">
@@ -515,7 +525,8 @@ function App() {
         <Route path="/" element={<JourneyPage key={artist.id} artist={artist} saved={saved} current={current} today={today} artwork={artwork}
           start={startJourney} update={journey => write({ ...saved, journey })} renderCard={renderCard}/>}/>
         <Route path="/calendar" element={<Calendar key={artist.id} artist={artist} journey={saved.journey} now={now} renderCard={renderCard}/>}/>
-        <Route path="/archive" element={<ArchivePage key={artist.id} artist={artist} saved={saved} renderCard={renderCard}/>}/>
+        <Route path="/archive" element={<ArchivePage key={artist.id} artist={artist} saved={saved}
+          renderCard={item => renderCard(item, '/archive', travelFromRecord)}/>}/>
         <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle} travel={travelFromRecord}/>}/>
         <Route path="/me" element={<Me key={artist.id} artist={artist} saved={saved} now={now} write={write} renderCard={renderCard}/>}/>
         <Route path="/typography" element={<TypographyPage active={theme} onApply={applyTheme}/>}/>

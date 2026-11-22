@@ -62,29 +62,32 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
-test('archive records can set an origin or jump while retaining the saved journey settings', async ({ page }) => {
+test('archive cards expose journey actions without opening the record details', async ({ page }) => {
   await page.clock.install({ time: Date.parse('2026-01-02T12:00:00Z') });
   await page.setViewportSize({ width: 320, height: 780 });
   await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
   await page.goto('./#/archive');
-  const open = async (title: string) => {
+  const findActions = async (title: string) => {
     await page.getByRole('searchbox').fill(title);
-    await page.getByRole('link', { name: title, exact: true }).click();
+    const actions = page.getByRole('group', { name: title + '的旅程操作' });
+    await expect(actions.getByRole('button', { name: '从这里开始' })).toBeVisible();
+    await expect(actions.getByRole('button', { name: '跳到这一天' })).toBeVisible();
+    return actions;
   };
   const archive = () => page.getByRole('link', { name: '档案馆', exact: true }).click();
-  await open('The Feels');
-  await page.getByRole('button', { name: '从这里开始' }).click();
+  const feels = await findActions('The Feels');
+  await feels.getByRole('button', { name: '从这里开始' }).click();
   await expect(page.getByRole('heading', { name: '2021.10.01' })).toBeVisible();
   await expect(page.getByText('第 1 个历史日', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: '7×' }).click();
   await page.getByRole('button', { name: '暂停' }).click();
 
   await archive();
-  await open('THE STORY BEGINS');
+  const debut = await findActions('THE STORY BEGINS');
   page.once('dialog', dialog => dialog.dismiss());
-  await page.getByRole('button', { name: '从这里开始' }).click();
-  await expect(page.getByRole('heading', { name: 'THE STORY BEGINS' })).toBeVisible();
-  await page.getByRole('button', { name: '跳到这一天' }).click();
+  await debut.getByRole('button', { name: '从这里开始' }).click();
+  await expect(page.getByRole('heading', { name: '档案馆' })).toBeVisible();
+  await debut.getByRole('button', { name: '跳到这一天' }).click();
   await expect(page.getByRole('heading', { name: '2015.10.20' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'THE STORY BEGINS', exact: true })).toBeVisible();
   await expect(page.getByText(/起点前/)).toBeVisible();
@@ -97,7 +100,8 @@ test('archive records can set an origin or jump while retaining the saved journe
 
   await archive();
   await page.getByRole('combobox', { name: '切换团体' }).selectOption('ilife');
-  await open('iLiFE! 首场无观众公演');
+  await findActions('iLiFE! 首场无观众公演');
+  await page.getByRole('link', { name: 'iLiFE! 首场无观众公演', exact: true }).click();
   await page.getByRole('button', { name: '从这里开始' }).click();
   await expect(page.getByRole('heading', { name: '2020.06.27' })).toBeVisible();
   await expect(page.getByText('第 1 个历史日', { exact: false })).toBeVisible();
