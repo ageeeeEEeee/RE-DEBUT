@@ -80,8 +80,9 @@ p { font-size: var(--type-body-size); line-height: var(--type-body-leading); }
 .date-heading, .calendar-head h2, h2 > time, .count { font-family: var(--body-font); font-variant-numeric: tabular-nums; }
 .date-heading { font-weight: 700; }
 .record-title { font: 400 clamp(1.19rem, 2vw, 1.42rem)/1.36 var(--handwriting); }
-.record-title:lang(zh) { font-family: var(--body-font); font-weight: 600; }
-.release h1[lang]:not(:lang(zh)) { font: 400 clamp(2.2rem, 5vw, 4.15rem)/1.22 var(--handwriting); }
+.record-title:lang(zh), .record-title[lang="ja"] { font-family: var(--body-font); font-weight: 600; }
+.release h1[lang]:not(:lang(zh), [lang="ja"]) { font: 400 clamp(2.2rem, 5vw, 4.15rem)/1.22 var(--handwriting); }
+.release h1[lang="ja"] { font-family: var(--body-font); font-weight: 700; }
 .section { margin-block-start: var(--section-gap); }
 .records { gap: var(--record-gap); }
 .record { padding-block: var(--record-padding); }

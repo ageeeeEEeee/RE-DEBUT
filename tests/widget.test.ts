@@ -53,3 +53,11 @@ test('uses the selected group after starting or importing a SEVENTEEN journey', 
   const release = widgetSummary(initial, noon + 3 * 86_400_000);
   assert.deepEqual(release.items.map(item => item.id), ['seventeen-17-carat']);
 });
+
+test('starting an iLiFE! widget journey shows the stage debut', () => {
+  const journey = startWidgetJourney(noon, shanghai.timezone, 'ilife');
+  const debut = widgetSummary(journey, noon);
+  assert.equal(debut.groupName, 'iLiFE!');
+  assert.equal(debut.date, '2020-07-19');
+  assert.deepEqual(debut.items.map(item => item.id), ['ilife-debut']);
+});

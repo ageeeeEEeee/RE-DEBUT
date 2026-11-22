@@ -1,6 +1,9 @@
 import type { RecordItem } from './catalog.ts';
 
-type Release = [id: string, date: string, title: string, kind: RecordItem['kind'], source: string, artwork: string, description?: string];
+export type Release = [
+  id: string, date: string, title: string, kind: RecordItem['kind'], source: string,
+  artwork: string, description?: string, members?: string[]
+];
 
 export const seventeenReleases: Release[] = [
   ["seventeen-debut","2015-05-26","SEVENTEEN 正式出道","活动","https://www.pledis.co.kr/artist/detail/seventeen/profile/","https://s3-ap-northeast-1.amazonaws.com/pf-web/fanclubs/15/posts//c6qz3juzkv.png","PLEDIS 将这一天列为正式出道日。图片采用首张迷你专辑《17 CARAT》的封面，专辑于 5 月 29 日发行。"],

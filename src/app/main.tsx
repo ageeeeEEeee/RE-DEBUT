@@ -185,6 +185,7 @@ function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Save
   const [order, setOrder] = useState('asc');
   const atom = query.trim().toLocaleLowerCase();
   const records = groupCatalog(artist.id);
+  const indexedMembers = artist.members.filter(name => records.some(item => item.members.includes(name)));
   const years = [...new Set(records.map(item => item.date.slice(0, 4)))];
   const results = records.filter(item => (!year || item.date.startsWith(year)) && (!kind || item.kind === kind) &&
     (!member || item.members.includes(member)) &&
@@ -198,7 +199,7 @@ function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Save
       <div className="filter-row">
         <Select label="年份" value={year} onChange={setYear} values={years} blank="全部年份"/>
         <Select label="类型" value={kind} onChange={setKind} values={kinds} blank="全部类型"/>
-        <Select label="成员" value={member} onChange={setMember} values={artist.members} blank="全部成员"/>
+        {indexedMembers.length > 0 && <Select label="成员" value={member} onChange={setMember} values={indexedMembers} blank="全部成员"/>}
         <label className="field">进度<select value={progress} onChange={event => setProgress(event.target.value)}><option value="">全部进度</option><option value="favorite">已收藏</option><option value="watched">已看</option><option value="unwatched">未看</option></select></label>
       </div>
     </div>
@@ -247,9 +248,9 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
       <section className="release-facts" aria-labelledby="release-facts-title">
         <div className="section-title"><h2 id="release-facts-title">发行资料</h2><Badge>{item.status}</Badge></div>
         <dl>
-          <div><dt>相关成员</dt><dd><ul className="member-list" role="list">
+          {item.members.length > 0 && <div><dt>相关成员</dt><dd><ul className="member-list" role="list">
             {item.members.map((name, index) => <li key={name}>{name}{index < item.members.length - 1 && <span aria-hidden="true">、</span>}</li>)}
-          </ul></dd></div>
+          </ul></dd></div>}
           <div><dt>日期精度</dt><dd>{{ day: '日', month: '月', year: '年' }[item.precision]}</dd></div>
           {item.source && <>
             <div><dt>来源</dt><dd lang="en">{item.source.publisher}</dd></div>

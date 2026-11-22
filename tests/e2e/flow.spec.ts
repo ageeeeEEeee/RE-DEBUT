@@ -70,6 +70,24 @@ test('a narrow release page loads the bundled handwriting and reflows bilingual 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('iLiFE! opens at the stage debut and retains Japanese release titles', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 780 });
+  await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+  await page.goto('./');
+  await page.getByRole('button', { name: /iLiFE!/ }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await expect(page.getByRole('heading', { name: '2020.07.19' })).toBeVisible();
+  await page.getByRole('link', { name: '历史日历' }).click();
+  await expect(page.getByRole('button', { name: '2020 年 7 月 19 日 有收录事件' })).toHaveAttribute('aria-current', 'date');
+  await expect(page.getByRole('link', { name: 'iLiFE! 舞台出道' })).toBeVisible();
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'THE STORY BEGINS' })).toHaveCount(0);
+  await page.getByRole('searchbox').fill('アイドルライフエクストラパック');
+  await page.getByRole('link', { name: 'アイドルライフエクストラパック', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('lang', 'ja');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
 test('group selection scopes the calendar, archive, and saved progress at phone width', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
