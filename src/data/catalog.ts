@@ -109,9 +109,8 @@ export const catalog: RecordItem[] = [
     source: { url, publisher, checkedAt: '2026-11-22' }
   } satisfies RecordItem))),
   ...ilifeReleases.map(([id, date, title, kind, url, artwork, description = '', members = []]): RecordItem => {
-    const { hostname } = new URL(url);
-    const publisher = hostname === 'artist-guide.net' ? 'Artist Guide' :
-      hostname === 'music.apple.com' ? 'Apple Music 日本区' : 'iLiFE! OFFICIAL';
+    const publisher = url.startsWith('https://artist-guide.net/') ? 'Artist Guide' :
+      url.startsWith('https://music.apple.com/') ? 'Apple Music' : 'iLiFE! OFFICIAL';
     const japaneseTitle = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(title);
     return {
       id, groupId: ilife.id, title, titleLanguage: kind === '活动' ? 'zh-CN' : japaneseTitle ? 'ja' : 'en',

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { runInNewContext } from 'node:vm';
 
 test('mobile journey, archive, detail, favorites and saved progress', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
@@ -33,7 +34,25 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   await expect(widgetLink).toBeVisible();
   const widget = await page.request.get(new URL((await widgetLink.getAttribute('href'))!, page.url()).href);
   expect(widget.ok()).toBeTruthy();
-  expect(await widget.text()).toContain('await ReDebutWidget.run();');
+  const script = await widget.text();
+  let widgetMenu = '';
+  await runInNewContext('(async () => {\n' + script + '\n})()', {
+    config: { runsInWidget: false },
+    FileManager: { local: () => ({
+      documentsDirectory: () => '/',
+      joinPath: (dir: string, name: string) => dir + name,
+      fileExists: () => false,
+      writeString: () => {}
+    }) },
+    Alert: class {
+      title = '';
+      addAction() {}
+      addCancelAction() {}
+      async presentSheet() { widgetMenu = this.title; return -1; }
+    },
+    Script: { complete() {} }
+  });
+  expect(widgetMenu).toBe('RE:DEBUT 小组件');
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('re-debut:v1')!).journey)).toEqual(snapshot);
   await page.reload();
   await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
