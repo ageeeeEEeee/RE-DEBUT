@@ -6,8 +6,8 @@ import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, Chevr
 import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
 import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
-import { framedCovers, type FramedCover } from '../data/framed-covers';
 import { graphicCovers, type GraphicCover } from '../data/graphic-covers';
+import { solidBackgroundCovers, type SolidBackgroundCover } from '../data/solid-background-covers';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
@@ -34,7 +34,7 @@ function Badge({ children }: { children: ReactNode }) {
 type JourneyArtwork =
   | { kind: 'photo'; source: string }
   | ({ kind: 'graphic' } & GraphicCover)
-  | ({ kind: 'framed'; source: string } & FramedCover);
+  | ({ kind: 'original'; source: string } & SolidBackgroundCover);
 
 function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode }) {
   const sideArt = artwork?.kind === 'photo' ? undefined : artwork;
@@ -43,7 +43,7 @@ function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: Jo
     '--cover-background': sideArt.background, '--cover-ink': sideArt.ink
   } as CSSProperties;
   return <section className={'cover' + variant + (badge ? ' cover--journey' : '')} style={colors}
-    data-date-style={sideArt?.kind === 'framed' ? sideArt.dateStyle : undefined}>
+    data-date-style={sideArt?.kind === 'original' ? sideArt.dateStyle : undefined}>
     {artwork?.kind === 'photo' && <HistoryArtwork source={artwork.source}/>}
     {!artwork && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
@@ -87,8 +87,8 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
   }, [palette]);
   if (graphic) return { kind: 'graphic', ...graphic };
   if (!loaded) return undefined;
-  const framed = item && framedCovers[item.id];
-  return framed ? { kind: 'framed', source: loaded, ...framed } : { kind: 'photo', source: loaded };
+  const solid = item && solidBackgroundCovers[item.id];
+  return solid ? { kind: 'original', source: loaded, ...solid } : { kind: 'photo', source: loaded };
 }
 
 function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {

@@ -272,14 +272,14 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test('graphic covers use a solid sampled color and a right-side vector while portraits use halftone', async ({ page }) => {
+test('lettering, solid-background objects, and full-bleed photos use their respective artwork styles', async ({ page }) => {
   await page.addInitScript(() => {
     const journey = (groupId: string, start: string) => ({
       groupId, start, segments: [{ at: Date.now(), offset: 0, speed: 1, paused: true, clock: { timezone: 'UTC', boundary: 0 } }]
     });
     localStorage.setItem('re-debut:v1', JSON.stringify({
       version: 1, groupId: 'itzy', marks: {}, journey: journey('itzy', '2024-01-08'),
-      otherJourneys: { blackpink: journey('blackpink', '2016-08-08'), ilife: journey('ilife', '2020-07-19') }
+      otherJourneys: { blackpink: journey('blackpink', '2026-02-27'), ilife: journey('ilife', '2020-07-19') }
     }));
   });
   await page.route(url => url.hostname !== '127.0.0.1', route =>
@@ -305,14 +305,26 @@ test('graphic covers use a solid sampled color and a right-side vector while por
 
   const groups = page.getByRole('combobox', { name: '切换团体' });
   await groups.selectOption('blackpink');
-  await expect(cover).toHaveCSS('background-color', 'rgb(244, 167, 185)');
-  await expect(date).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(date).toHaveAccessibleName('2026.02.27');
+  await expect(cover).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(date).toHaveCSS('color', 'rgb(230, 159, 177)');
+
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await page.getByRole('searchbox').fill('THE ALBUM');
+  await page.getByRole('group', { name: 'THE ALBUM的旅程操作' })
+    .getByRole('button', { name: '跳到这一天' }).click();
+  const original = page.locator('.cover--original');
+  await expect(original.locator('img.cover-original')).toHaveAttribute('src', /blackpink-album-thealbum\.jpg$/);
+  await expect(original).toHaveCSS('background-color', 'rgb(21, 10, 14)');
+  await expect(original.locator('.date-heading')).toHaveCSS('font-family', /^Georgia/);
+  await expect(vector).toHaveCount(0);
+
   await groups.selectOption('ilife');
   await expect(page.locator('.cover--graphic')).toHaveCount(0);
   await expect(page.locator('.cover--artwork .cover-print-defs')).toHaveCount(1);
 });
 
-test('framed portraits use the original cover with release-specific backgrounds and date fonts', async ({ page }) => {
+test('portraits and collages on solid backgrounds use the original cover and release-specific date styling', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await page.route(url => url.hostname === 'twice.jype.com' && url.pathname === '/_next/image', route =>
     route.request().url().includes('TWICE_SIGNAL') ? route.abort()
@@ -321,8 +333,8 @@ test('framed portraits use the original cover with release-specific backgrounds 
   await page.getByRole('button', { name: /TWICE/ }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
 
-  const cover = page.locator('.cover--framed');
-  const image = cover.locator('img.cover-framed');
+  const cover = page.locator('.cover--original');
+  const image = cover.locator('img.cover-original');
   const date = cover.locator('.date-heading');
   await expect(image).toHaveAttribute('src', /^https:\/\/twice\.jype\.com\/.*THE_STORY_BEGINS/);
   await expect(image).toHaveCSS('object-fit', 'contain');
@@ -346,7 +358,7 @@ test('framed portraits use the original cover with release-specific backgrounds 
   await expect(date).toHaveCSS('font-family', /^Georgia/);
   expect(await cover.evaluate(async panel => {
     await document.fonts.ready;
-    const coverLeft = panel.querySelector('.cover-framed')!.getBoundingClientRect().left;
+    const coverLeft = panel.querySelector('.cover-original')!.getBoundingClientRect().left;
     return [...panel.querySelectorAll('.date-heading time span')].every(line => {
       const range = document.createRange();
       range.selectNodeContents(line);
@@ -354,6 +366,12 @@ test('framed portraits use the original cover with release-specific backgrounds 
     });
   })).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  await jumpTo('BETWEEN 1&2');
+  await expect(image).toHaveAttribute('src', /BETWEEN/);
+  await expect(cover).toHaveCSS('background-color', 'rgb(241, 215, 188)');
+  await expect(date).toHaveCSS('color', 'rgb(107, 36, 56)');
+  await expect(date).toHaveCSS('font-family', /^"Barlow Condensed Date"/);
 
   await jumpTo('SIGNAL');
   await expect(page.getByRole('heading', { name: '2017.05.15' })).toBeVisible();
@@ -395,8 +413,10 @@ test('the history artwork and theme follow the date, with defaults for failed or
 
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.04.24' })).toBeVisible();
-  await expect(photo).toHaveAttribute('src', /4582649139007/);
-  await expect(poster.locator('.date-heading time span')).toHaveText(['2024', '04.24']);
+  const original = page.locator('.cover--original');
+  await expect(original.locator('img.cover-original')).toHaveAttribute('src', /4582649139007/);
+  await expect(original.locator('.date-heading time span')).toHaveText(['2024', '04.24']);
+  await expect(original).toHaveCSS('background-color', 'rgb(255, 231, 243)');
   await expect.poll(() => root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim())).not.toBe(firstTheme);
 
   await page.clock.fastForward(day);
