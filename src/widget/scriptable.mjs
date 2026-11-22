@@ -16,7 +16,7 @@ const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 const httpsAddress = /^https:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i;
 const logos = { twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo, ilife: ilifeLogo };
 
-function text(widget, value, font, color = halftone.indigo, lineLimit = 1) {
+function text(widget, value, font, color = halftone.indigo.color, lineLimit = 1) {
   const entry = widget.addText(value);
   entry.font = font;
   entry.textColor = new Color(color);

@@ -62,6 +62,78 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
+test('the downloadable Scriptable script renders previews and home-screen widgets with valid colors', async ({ request }) => {
+  const response = await request.get('./re-debut-widget.js');
+  expect(response.ok()).toBeTruthy();
+  const script = await response.text();
+
+  class Color {
+    constructor(readonly hex: string) {
+      if (typeof hex !== 'string') throw new TypeError('Expected a hex color string');
+      expect(hex).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  }
+  for (const size of ['small', 'medium']) {
+    for (const runsInWidget of [false, true]) {
+      const labels: { value: string; textColor?: Color }[] = [];
+      let displayed = false;
+      const display = (family: string) => {
+        expect(family).toBe(size);
+        displayed = true;
+      };
+      class Stack {
+        layoutHorizontally() {}
+        layoutVertically() {}
+        centerAlignContent() {}
+        bottomAlignContent() {}
+        addSpacer() {}
+        addStack() { return new Stack(); }
+        addImage() { return { applyFittingContentMode() {} }; }
+        addText(value: string) {
+          const entry = { value };
+          labels.push(entry);
+          return entry;
+        }
+      }
+      const systemFont = (points: number) => ({ points });
+      await runInNewContext('(async () => {\n' + script + '\n})()', {
+        config: { runsInWidget, widgetFamily: size },
+        Color,
+        Font: { semiboldSystemFont: systemFont, mediumSystemFont: systemFont, boldMonospacedSystemFont: systemFont },
+        FileManager: { local: () => ({
+          documentsDirectory: () => '/',
+          joinPath: (dir: string, name: string) => dir + name,
+          fileExists: () => false,
+          writeString: () => {}
+        }) },
+        ListWidget: class extends Stack {
+          setPadding() {}
+          async presentSmall() { display('small'); }
+          async presentMedium() { display('medium'); }
+        },
+        Alert: class {
+          message = '';
+          addAction() {}
+          addCancelAction() {}
+          async presentSheet() { return size === 'small' ? 0 : 1; }
+          async presentAlert() { throw new Error(this.message); }
+        },
+        Data: { fromBase64String: (base64: string) => base64 },
+        Image: { fromData: (data: string) => ({ data }) },
+        Point: class {},
+        Size: class {},
+        LinearGradient: class {},
+        Request: class { async loadImage() { throw new Error('Offline'); } },
+        URLScheme: { forRunningScript: () => 'scriptable:///run/RE-DEBUT' },
+        Script: { setWidget: () => display(size), complete() {} }
+      });
+      expect(displayed).toBe(true);
+      expect(labels[0]).toMatchObject({ value: 'THE STORY BEGINS', textColor: { hex: '#282153' } });
+      expect(labels.at(-1)).toMatchObject({ value: '2015.10.20', textColor: { hex: '#282153' } });
+    }
+  }
+});
+
 test('the journey shows its group mark and the calendar control expands around a fixed icon', async ({ page }) => {
   await page.route(url => url.hostname !== '127.0.0.1', route =>
     route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));

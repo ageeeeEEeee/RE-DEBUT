@@ -1,9 +1,10 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
 const entry = fileURLToPath(new URL('../src/widget/scriptable.mjs', import.meta.url));
 const destination = new URL('../public/re-debut-widget.js', import.meta.url);
+const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const output = await build({
   configFile: false,
   publicDir: false,
@@ -20,4 +21,4 @@ const bundle = Array.isArray(output) ? output[0] : output;
 const chunk = bundle?.output.find(item => item.type === 'chunk' && item.isEntry);
 if (!chunk) throw new Error('Scriptable bundle not produced');
 await mkdir(new URL('../public/', import.meta.url), { recursive: true });
-await writeFile(destination, '// RE:DEBUT · iPhone Scriptable 主屏幕小组件 · MIT\n' + chunk.code, 'utf8');
+await writeFile(destination, '// RE:DEBUT v' + version + ' · iPhone Scriptable 主屏幕小组件 · MIT\n' + chunk.code, 'utf8');
