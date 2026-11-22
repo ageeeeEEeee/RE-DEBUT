@@ -1,17 +1,12 @@
 import { useId } from 'react';
+import { dotThreshold, halftone } from '../domain/halftone';
 
 function dotScreen(diagonal: boolean) {
   const size = 16;
   const cells = [];
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      const dx = (x + 0.5) / size - 0.5;
-      const dy = (y + 0.5) / size - 0.5;
-      const center = dx * dx + dy * dy;
-      const corner = (0.5 - Math.abs(dx)) ** 2 + (0.5 - Math.abs(dy)) ** 2;
-      // Adding centers at the tile corners rotates the dot lattice by 45 degrees.
-      const squaredDistance = diagonal ? 2 * Math.min(center, corner) : center;
-      const shade = Math.round(255 * Math.min(1, Math.PI * squaredDistance));
+      const shade = Math.round(255 * dotThreshold((x + 0.5) / size, (y + 0.5) / size, diagonal));
       cells.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="rgb(${shade},${shade},${shade})"/>`);
     }
   }
@@ -52,8 +47,8 @@ export default function HistoryArtwork({ source }: { source: string }) {
         <filter id={filter} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
           <feColorMatrix in="SourceGraphic" type="matrix"
             values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2126 .7152 .0722 0 0" result="luminance"/>
-          <InkPlate name="pink" screen={pinkScreen} pitch={5} color="var(--poster-pink)" coverage=".89 .76 .59 .33 0"/>
-          <InkPlate name="indigo" screen={indigoScreen} pitch={7} color="var(--poster-indigo)" coverage=".94 .65 .32 .13 0"/>
+          <InkPlate name="pink" screen={pinkScreen} pitch={halftone.pink.pitch} color="var(--poster-pink)" coverage={halftone.pink.coverage.join(' ')}/>
+          <InkPlate name="indigo" screen={indigoScreen} pitch={halftone.indigo.pitch} color="var(--poster-indigo)" coverage={halftone.indigo.coverage.join(' ')}/>
           <feFlood floodColor="var(--poster-paper)" result="paper"/>
           <feBlend in="pink" in2="paper" mode="multiply" result="pink-print"/>
           <feBlend in="indigo" in2="pink-print" mode="multiply"/>

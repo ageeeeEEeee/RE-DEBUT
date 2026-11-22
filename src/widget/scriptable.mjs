@@ -1,14 +1,22 @@
-/* global Alert, Color, DocumentPicker, FileManager, Font, LinearGradient, ListWidget, Point, Request, Script, Size, URLScheme, config */
+/* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, speeds } from '../domain/timeline.ts';
 import { groups } from '../data/catalog.ts';
 import { parseState, switchGroup } from '../storage/state.ts';
+import { halftone } from '../domain/halftone.ts';
+import { widgetPoster } from './poster.mjs';
+import twiceLogo from './logos/twice.png?inline';
+import seventeenLogo from './logos/seventeen.png?inline';
+import blackpinkLogo from './logos/blackpink.png?inline';
+import itzyLogo from './logos/itzy.png?inline';
+import ilifeLogo from './logos/ilife.png?inline';
 
 const stateName = 're-debut-widget-v1.json';
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const httpsAddress = /^https:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i;
+const logos = { twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo, ilife: ilifeLogo };
 
-function text(widget, value, font, color, lineLimit = 1) {
+function text(widget, value, font, color = halftone.indigo, lineLimit = 1) {
   const entry = widget.addText(value);
   entry.font = font;
   entry.textColor = new Color(color);
@@ -16,71 +24,83 @@ function text(widget, value, font, color, lineLimit = 1) {
   entry.minimumScaleFactor = 0.74;
 }
 
-function releaseTitleFont(title, wide) {
-  if (wide && /^[\p{Script=Latin}\p{P}\p{N}\p{S}\s]+$/u.test(title)) {
-    try {
-      return new Font('Noteworthy-Bold', 18);
-    } catch {
-      // Some Scriptable hosts only expose the system text styles.
-    }
-  }
-  return Font.semiboldSystemFont(wide ? 16 : 13);
+function label(stack) {
+  const card = stack.addStack();
+  card.backgroundColor = new Color(halftone.paper, .97);
+  card.cornerRadius = 7;
+  card.setPadding(4, 7, 4, 7);
+  return card;
 }
 
-async function releaseImage(widget, url, wide) {
-  if (!url) return widget;
-  try {
-    const request = new Request(url);
-    request.timeoutInterval = 3;
-    const image = await request.loadImage();
-    const row = widget.addStack();
-    row.layoutHorizontally();
-    row.centerAlignContent();
-    const cover = row.addImage(image);
-    const size = wide ? 42 : 31;
-    cover.imageSize = new Size(size, size);
-    cover.cornerRadius = 8;
-    row.addSpacer(7);
-    const release = row.addStack();
-    release.layoutVertically();
-    return release;
-  } catch {
-    return widget;
+function groupLabel(widget, id, name) {
+  const header = widget.addStack();
+  header.layoutHorizontally();
+  const group = label(header);
+  group.layoutHorizontally();
+  group.centerAlignContent();
+  const source = logos[id];
+  if (source) {
+    const image = group.addImage(Image.fromData(Data.fromBase64String(source.split(',')[1])));
+    image.imageSize = new Size(12, 12);
+    image.applyFittingContentMode();
+    group.addSpacer(5);
   }
+  text(group, name, Font.semiboldSystemFont(12));
+  header.addSpacer();
 }
 
 async function renderWidget(journey, now, wide, webAddress) {
   const widget = new ListWidget();
-  const gradient = new LinearGradient();
-  gradient.startPoint = new Point(0, 0);
-  gradient.endPoint = new Point(1, 1);
-  gradient.colors = [new Color('#eee5ff'), new Color('#f8f6ff'), new Color('#dff5ed')];
-  gradient.locations = [0, 0.62, 1];
-  widget.backgroundGradient = gradient;
-  widget.setPadding(13, 14, 13, 14);
+  widget.setPadding(10, 10, 10, 10);
   widget.url = webAddress || URLScheme.forRunningScript();
 
   const summary = widgetSummary(journey, now);
-  widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
-  text(widget, '◉  ' + summary.groupName + '   ·   RE:DEBUT', Font.semiboldSystemFont(10), '#4e388f');
-  widget.addSpacer(7);
-  text(widget, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 29 : 22), '#251c40');
-  widget.addSpacer(3);
-  const speed = summary.paused ? '已暂停' : summary.speed + '×';
-  text(widget, '旅程第 ' + summary.day + ' 天  ·  ' + speed, Font.mediumSystemFont(10), '#544966');
-  widget.addSpacer();
-  const first = summary.items[0];
-  if (first) {
-    const release = await releaseImage(widget, first.artwork, wide);
-    const others = summary.items.length - 1;
-    text(release, first.title, releaseTitleFont(first.title, wide), '#302645', wide && others ? 1 : 2);
-    if (others) {
-      text(release, wide ? summary.items[1].title + (others > 1 ? ' 等 ' + others + ' 条' : '') : '另有 ' + others + ' 条发行',
-        Font.mediumSystemFont(10), '#514077');
-    }
+  const artwork = summary.items.filter(item => item.artwork).at(-1)?.artwork;
+  const poster = await widgetPoster(artwork, wide);
+  if (poster) {
+    widget.backgroundImage = poster;
   } else {
-    text(widget, '今日暂无收录发行', Font.semiboldSystemFont(12), '#302645');
+    const gradient = new LinearGradient();
+    gradient.startPoint = new Point(0, 0);
+    gradient.endPoint = new Point(1, 1);
+    gradient.colors = [new Color('#eee5ff'), new Color('#f8f6ff'), new Color('#dff5ed')];
+    gradient.locations = [0, 0.62, 1];
+    widget.backgroundGradient = gradient;
   }
+  widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
+  groupLabel(widget, journey.groupId, summary.groupName);
+  widget.addSpacer();
+
+  const footer = widget.addStack();
+  if (wide) {
+    footer.layoutHorizontally();
+    footer.bottomAlignContent();
+  } else {
+    footer.layoutVertically();
+  }
+  const details = label(footer);
+  details.layoutVertically();
+  const first = summary.items[0];
+  text(details, first?.title ?? '今日暂无收录记录', Font.semiboldSystemFont(wide ? 13 : 11));
+  details.addSpacer(2);
+  const speed = summary.paused ? '已暂停' : summary.speed + '×';
+  const others = summary.items.length - 1;
+  text(details, '第 ' + summary.day + ' 天 · ' + speed + (others > 0 ? ' · +' + others : ''),
+    Font.mediumSystemFont(9), '#544966');
+
+  let dateRow;
+  if (wide) {
+    footer.addSpacer(8);
+    footer.addSpacer();
+    dateRow = footer;
+  } else {
+    footer.addSpacer(4);
+    dateRow = footer.addStack();
+    dateRow.layoutHorizontally();
+    dateRow.addSpacer();
+  }
+  const date = label(dateRow);
+  text(date, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17));
   return widget;
 }
 
@@ -197,8 +217,6 @@ export async function run() {
       const widget = new ListWidget();
       widget.backgroundColor = new Color('#f3edfc');
       widget.setPadding(14, 14, 14, 14);
-      text(widget, 'RE:DEBUT', Font.boldSystemFont(17), '#4e388f');
-      widget.addSpacer(8);
       text(widget, '点按打开设置', Font.mediumSystemFont(13), '#302645', 2);
       widget.url = URLScheme.forRunningScript();
       Script.setWidget(widget);

@@ -1,6 +1,8 @@
 # 在 iPhone 主屏幕安装 RE:DEBUT 小组件
 
-小号和中号显示所选团体的历史日期、旅程天数、倍速和当日收录发行。小组件通过 Scriptable 运行，脚本自带 TWICE、SEVENTEEN、BLACKPINK、ITZY 和 iLiFE! 的档案。当天有记录时会尝试加载封面，离线时仍可显示日期和作品名称。
+小号和中号的左上角显示团体标志和团名，右下角显示历史日期。当天有可用封面时，底图使用与网页头图同配色的靛蓝和粉红半调海报。活动或发行名称、旅程天数和倍速放在底部。脚本会缓存最近生成的小号和中号海报。没有可用图片时会显示渐变背景。
+
+小组件通过 Scriptable 运行，脚本自带五个团体的档案。团标取自 [TWICE](https://www.twicejapan.com/)、[SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/)、[BLACKPINK](https://shop.blackpinkmusic.com/)、[ITZY](https://www.itzyjapan.com/) 和 [iLiFE!](https://ilife-heroines.com/) 的官方站点，归各自权利人。
 
 ## 安装
 
