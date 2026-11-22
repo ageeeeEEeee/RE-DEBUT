@@ -537,4 +537,14 @@ function App() {
   </>;
 }
 
+if ('serviceWorker' in navigator) {
+  let controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const hasController = !!navigator.serviceWorker.controller;
+    // Browse-only archive routes can safely reload when a new build takes control.
+    if (controlled && hasController && /^#\/(archive(?:$|[/?])|record\/)/.test(window.location.hash)) window.location.reload();
+    controlled = hasController;
+  });
+}
+
 createRoot(document.getElementById('root')!).render(<StrictMode><HashRouter><App/></HashRouter></StrictMode>);

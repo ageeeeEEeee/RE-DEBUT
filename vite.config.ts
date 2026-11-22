@@ -6,7 +6,19 @@ export default defineConfig({
   plugins: [VitePWA({
     registerType: 'autoUpdate',
     includeAssets: ['icon.svg', 're-debut-widget.js'],
-    workbox: { globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,txt}'] },
+    workbox: {
+      globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,txt}'],
+      directoryIndex: null,
+      navigateFallback: null,
+      runtimeCaching: [{
+        urlPattern: ({ request }) => request.mode === 'navigate',
+        handler: 'NetworkOnly',
+        options: {
+          fetchOptions: { cache: 'reload' },
+          precacheFallback: { fallbackURL: 'index.html' }
+        }
+      }]
+    },
     manifest: {
       name: 'RE:DEBUT 偶像历史时间机', short_name: 'RE:DEBUT', lang: 'zh-CN',
       start_url: './', scope: './', display: 'standalone',

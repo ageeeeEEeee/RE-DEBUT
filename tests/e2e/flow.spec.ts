@@ -110,6 +110,17 @@ test('archive cards expose journey actions without opening the record details', 
   await expect(page.getByRole('heading', { name: '2020.06.27' })).toBeVisible();
 });
 
+test('an offline reload keeps the journey controls on the SEVENTEEN record', async ({ page, context }) => {
+  await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+  await page.goto('./#/record/seventeen-debut');
+  await expect(page.getByRole('button', { name: '从这里开始' })).toBeVisible();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('button', { name: '从这里开始' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '跳到这一天' })).toBeVisible();
+});
+
 test('desktop landing and archive pass automated WCAG contrast and semantics checks', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.route(url => ['twice.jype.com', 's3-aop.plusmember.jp'].includes(url.hostname), route => route.abort());
