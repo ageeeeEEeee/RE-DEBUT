@@ -1,5 +1,5 @@
-import { group, catalog, findGroup } from '../data/catalog.ts';
-import { isDay, speeds, type Journey } from '../domain/timeline.ts';
+import { group, catalog, earliestJourneyDate, findGroup } from '../data/catalog.ts';
+import { dayNumber, isDay, speeds, type Journey, type Segment } from '../domain/timeline.ts';
 
 export type Mark = { watched: boolean; favorite: boolean; updatedAt: number };
 export type Saved = {
@@ -44,26 +44,31 @@ export function parseState(serialized: string): Saved {
 function parseJourney(journey: unknown): Journey {
   if (!map(journey)) throw new Error('旅程格式无效');
   const artist = findGroup(journey.groupId);
-  if (!artist || !isDay(journey.start) || journey.start < artist.debut ||
+  if (!artist || !isDay(journey.start) || journey.start < earliestJourneyDate(artist) ||
       journey.start > '2099-12-31' || !Array.isArray(journey.segments) || !journey.segments.length) {
     throw new Error('旅程格式无效');
   }
+  const minOffset = dayNumber(earliestJourneyDate(artist)) - dayNumber(journey.start);
   let lastAt = 0;
   let lastOffset = 0;
   const segments: Journey['segments'] = journey.segments.map((part: unknown, index) => {
-    if (!map(part) || !nonnegative(part.at) || part.at > 4_102_444_800_000 ||
-        part.at < lastAt || !nonnegative(part.offset) || part.offset > 1_000_000 ||
-        part.offset < lastOffset || (!index && part.offset !== 0) ||
+    if (!map(part)) throw new Error('旅程时间段无效');
+    const jump = part.jump === true;
+    if (!nonnegative(part.at) || part.at > 4_102_444_800_000 || part.at < lastAt ||
+        typeof part.offset !== 'number' || !Number.isSafeInteger(part.offset) || part.offset < minOffset || part.offset > 1_000_000 ||
+        (part.jump !== undefined && !jump) || (!jump && part.offset < lastOffset) || (!index && (jump || part.offset !== 0)) ||
         (part.speed !== speeds[0] && part.speed !== speeds[1] && part.speed !== speeds[2]) ||
         typeof part.paused !== 'boolean' || !map(part.clock) || typeof part.clock.timezone !== 'string' ||
         !nonnegative(part.clock.boundary) || part.clock.boundary > 23) throw new Error('旅程时间段无效');
     new Intl.DateTimeFormat('en', { timeZone: part.clock.timezone });
     lastAt = part.at;
     lastOffset = part.offset;
-    return {
+    const segment: Segment = {
       at: part.at, offset: part.offset, speed: part.speed, paused: part.paused,
       clock: { timezone: part.clock.timezone, boundary: part.clock.boundary }
     };
+    if (jump) segment.jump = true;
+    return segment;
   });
   return { groupId: artist.id, start: journey.start, segments };
 }

@@ -1,6 +1,6 @@
 /* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
-import { changeJourney, speeds } from '../domain/timeline.ts';
+import { changeJourney, formatJourneyDay, speeds } from '../domain/timeline.ts';
 import { groups } from '../data/catalog.ts';
 import { parseState, switchGroup } from '../storage/state.ts';
 import { halftone } from '../domain/halftone.ts';
@@ -74,7 +74,7 @@ async function renderWidget(journey, now, wide, webAddress) {
   }
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
   const others = summary.items.length - 1;
-  text(footer, '第 ' + summary.day + ' 天 · ' + speed + (others > 0 ? ' · +' + others : ''),
+  text(footer, formatJourneyDay(summary.day) + ' · ' + speed + (others > 0 ? ' · +' + others : ''),
     Font.mediumSystemFont(9), '#544966');
 
   let dateRow;
@@ -147,7 +147,7 @@ async function configure(state, store) {
   const previous = widgetSummary(state.journey, Date.now());
   const menu = new Alert();
   menu.title = 'RE:DEBUT 小组件';
-  menu.message = previous.groupName + ' · ' + previous.date + ' · 旅程第 ' + previous.day + ' 天';
+  menu.message = previous.groupName + ' · ' + previous.date + ' · ' + formatJourneyDay(previous.day);
   const selectGroup = (groupId) => switchGroup({ ...state, groupId: state.journey.groupId }, groupId);
   const actions = [
     ['预览小号', async () => { await (await renderWidget(state.journey, Date.now(), false, state.webAddress)).presentSmall(); }],

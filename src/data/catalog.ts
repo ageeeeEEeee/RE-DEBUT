@@ -154,3 +154,8 @@ export function validateCatalog(items: RecordItem[]) {
 
 export const eventsBetween = (start: string, end: string, groupId = group.id) =>
   groupCatalog(groupId).filter(item => item.precision === 'day' && item.date >= start && item.date <= end);
+
+export function earliestJourneyDate(artist: Group) {
+  const earliest = groupCatalog(artist.id).find(item => item.precision === 'day')?.date;
+  return earliest && earliest < artist.debut ? earliest : artist.debut;
+}

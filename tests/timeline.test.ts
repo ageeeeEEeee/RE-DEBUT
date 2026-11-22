@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changeJourney, createJourney, journeyView, localDay } from '../src/domain/timeline.ts';
+import { changeJourney, createJourney, formatJourneyDay, journeyView, jumpJourney, localDay } from '../src/domain/timeline.ts';
 import { catalog, eventsBetween, validateCatalog } from '../src/data/catalog.ts';
 import { emptyState, parseState, switchGroup } from '../src/storage/state.ts';
 
@@ -36,6 +36,42 @@ test('pause, reload and resume keep the settled position', () => {
   const resumed = changeJourney(restored, at('2024-03-01T07:00:00Z'), { paused: false });
   assert.equal(view(resumed, '2024-03-01T23:59:00Z').date, '2015-10-21');
   assert.equal(view(resumed, '2024-03-02T00:00:00Z').date, '2015-10-22');
+});
+
+test('jumps keep the origin and clock, and begin a new daily event window', () => {
+  const clock = { timezone: 'Asia/Shanghai', boundary: 4 };
+  const initial = createJourney('ilife', '2020-07-19', at('2024-01-01T08:00:00Z'), clock, 7);
+  const forwardAt = at('2024-01-02T08:00:00Z');
+  const forward = jumpJourney(initial, '2024-04-17', forwardAt);
+  assert.equal(journeyView(forward, forwardAt).from, '2024-04-17');
+  assert.equal(journeyView(forward, forwardAt).date, '2024-04-17');
+
+  const instant = at('2024-01-02T09:00:00Z');
+  const paused = changeJourney(forward, instant, { paused: true });
+  const backward = jumpJourney(paused, '2020-06-27', instant);
+  const snapshot = { ...emptyState, groupId: 'ilife', journey: backward };
+  const restored = parseState(JSON.stringify(snapshot)).journey!;
+  const position = journeyView(restored, instant);
+  assert.equal(restored.start, '2020-07-19');
+  assert.equal(position.date, '2020-06-27');
+  assert.equal(position.from, position.date);
+  assert.equal(formatJourneyDay(position.day), '起点前 22 天');
+  assert.equal(position.paused, true);
+  assert.equal(position.speed, 7);
+  assert.deepEqual(position.clock, clock);
+  assert.equal(view(restored, '2024-01-03T09:00:00Z').date, '2020-06-27');
+
+  const resumed = changeJourney(restored, instant, { paused: false, speed: 3 });
+  assert.equal(journeyView(resumed, instant).from, '2020-06-27');
+  assert.equal(view(resumed, '2024-01-03T09:00:00Z').from, '2020-06-28');
+  assert.equal(view(resumed, '2024-01-03T09:00:00Z').date, '2020-06-30');
+  assert.deepEqual(parseState(JSON.stringify({ ...snapshot, journey: resumed })).journey, resumed);
+  assert.throws(() => parseState(JSON.stringify({
+    ...snapshot, journey: { ...backward, segments: [...paused.segments, { ...backward.segments.at(-1), jump: undefined }] }
+  })), /时间段无效/);
+  assert.equal(parseState(JSON.stringify({
+    ...snapshot, journey: createJourney('ilife', '2020-06-16', instant, clock)
+  })).journey?.start, '2020-06-16');
 });
 
 test('time zones, configurable boundaries and daylight saving use local civil dates', () => {

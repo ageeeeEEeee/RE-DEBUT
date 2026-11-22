@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changeJourney, createJourney } from '../src/domain/timeline.ts';
+import { changeJourney, createJourney, jumpJourney } from '../src/domain/timeline.ts';
 import { importWidgetJourney, nextWidgetRefresh, startWidgetJourney, widgetSummary } from '../src/widget/model.ts';
 
 const shanghai = { timezone: 'Asia/Shanghai', boundary: 0 };
@@ -60,4 +60,9 @@ test('starting an iLiFE! widget journey shows the stage debut', () => {
   assert.equal(debut.groupName, 'iLiFE!');
   assert.equal(debut.date, '2020-07-19');
   assert.deepEqual(debut.items.map(item => item.id), ['ilife-debut']);
+  const jump = jumpJourney(journey, '2020-06-27', noon);
+  const raw = JSON.stringify({ version: 1, groupId: 'ilife', journey: jump, marks: {} });
+  const jumped = widgetSummary(importWidgetJourney(raw), noon);
+  assert.equal(jumped.date, '2020-06-27');
+  assert.deepEqual(jumped.items.map(item => item.id), ['ilife-first-live']);
 });

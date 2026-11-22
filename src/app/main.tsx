@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
   Clock3, Disc3, Download, Film, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
-import { addDays, changeJourney, createJourney, dayNumber, isoDay, isDay, journeyView, speeds, type Journey } from '../domain/timeline';
-import { catalog, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
+import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
+import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
@@ -147,7 +147,7 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
           <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
         </> : dateLabel(current.date)}</time>
       </h1>
-      <p>第 {current.day.toLocaleString('zh-CN')} 个历史日 <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
+      <p>{formatJourneyDay(current.day, '个历史日')} <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
       <Link className="button secondary" to="/calendar"><CalendarDays size={17}/> 历史日历</Link>
     </Cover>
     <section className="controls" aria-label="旅程控制">
@@ -255,7 +255,7 @@ function ArchivePage({ artist, saved, renderCard }: { artist: Group; saved: Save
     (!atom || [item.title, item.date, item.kind, item.description, item.region, ...item.members].join(' ').toLocaleLowerCase().includes(atom)));
   if (order === 'desc') results.reverse();
   return <>
-    <div className="page-heading"><div className="kicker"><Archive size={18}/> <span lang="en">{artist.name}</span></div><h1>档案馆</h1><p>检索官方发行记录，按自己的节奏补档。</p></div>
+    <div className="page-heading"><div className="kicker"><Archive size={18}/> <span lang="en">{artist.name}</span></div><h1>档案馆</h1><p>打开一条记录，可以从它开始旅程，或跳到它发生的那一天。</p></div>
     <div className="panel filters">
       <label className="search"><Search size={20}/><input type="search" aria-label="搜索档案" placeholder="搜索作品、成员或关键词" value={query} onChange={event => search(event.target.value)}/></label>
       <div className="filter-row">
@@ -286,7 +286,12 @@ function DetailBack() {
   return <Link className="back" to={returnTo}><ChevronLeft size={18}/> 返回{labels[returnTo]}</Link>;
 }
 
-function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'favorite' | 'watched') => void }) {
+type RecordJourneyAction = 'start' | 'jump';
+
+function Detail({ saved, toggle, travel }: {
+  saved: Saved; toggle: (id: string, key: 'favorite' | 'watched') => void;
+  travel: (item: RecordItem, action: RecordJourneyAction) => void
+}) {
   const { id } = useParams();
   const item = catalog.find(entry => entry.id === id);
   if (!item) return <><h1>找不到这条记录</h1><Link to="/archive">返回档案馆</Link></>;
@@ -301,6 +306,10 @@ function Detail({ saved, toggle }: { saved: Saved; toggle: (id: string, key: 'fa
           <h1 lang={item.titleLanguage}>{item.title}</h1>
           <p className="release-date"><time dateTime={item.date}>{dateLabel(item.date)}</time> <span>·</span> {item.region}</p>
           <p className="release-description">{item.description}</p>
+          {item.precision === 'day' && <div className="actions" role="group" aria-label="旅程操作">
+            <button type="button" className="primary" onClick={() => travel(item, 'start')}><Play size={16}/> 从这里开始</button>
+            <button type="button" className="secondary" onClick={() => travel(item, 'jump')}><CalendarDays size={17}/> 跳到这一天</button>
+          </div>}
           <div className="actions">
             <button className="primary" aria-pressed={!!mark?.watched} onClick={() => toggle(item.id, 'watched')}><Check size={18}/> {mark?.watched ? '取消已看' : '标记已看'}</button>
             <button className="secondary" aria-pressed={!!mark?.favorite} onClick={() => toggle(item.id, 'favorite')}><Bookmark size={17} fill={mark?.favorite ? 'currentColor' : 'none'}/> {mark?.favorite ? '取消收藏' : '收藏'}</button>
@@ -330,6 +339,7 @@ function Me({ artist, saved, now, write, renderCard }: {
 }) {
   const journey = saved.journey;
   const current = journey ? journeyView(journey, now) : null;
+  const earliest = earliestJourneyDate(artist);
   const [start, setStart] = useState(journey?.start ?? artist.debut);
   const [timezone, setTimezone] = useState(current?.clock.timezone ?? defaultZone);
   const [boundary, setBoundary] = useState(current?.clock.boundary ?? 0);
@@ -342,7 +352,7 @@ function Me({ artist, saved, now, write, renderCard }: {
 
   function saveSettings(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!journey || !current || !isDay(start) || start < artist.debut || start > '2099-12-31') return;
+    if (!journey || !current || !isDay(start) || start < earliest || start > '2099-12-31') return;
     try { new Intl.DateTimeFormat('zh-CN', { timeZone: timezone }); }
     catch { setFeedback('请输入有效时区，例如 Asia/Shanghai。'); return; }
     const clock = { timezone, boundary };
@@ -378,14 +388,14 @@ function Me({ artist, saved, now, write, renderCard }: {
   }
 
   return <>
-    <div className="page-heading"><div className="kicker"><UserRound size={18}/> 本机进度</div><h1>我的</h1><p><span lang="en">{artist.name}</span> · {current ? '第 ' + current.day + ' 个历史日' : '尚未开启旅程'}</p></div>
+    <div className="page-heading"><div className="kicker"><UserRound size={18}/> 本机进度</div><h1>我的</h1><p><span lang="en">{artist.name}</span> · {current ? formatJourneyDay(current.day, '个历史日') : '尚未开启旅程'}</p></div>
     <div className="stats"><div className="panel"><strong>{watched}</strong><span>已看</span></div><div className="panel"><strong>{favorites.length}</strong><span>收藏</span></div></div>
     <div className="actions"><Link className="button secondary" to="/typography"><Settings2 size={17}/> 字体与排版</Link></div>
     <section className="section"><h2>收藏</h2>{favorites.length ? <div className="records">{favorites.map(item => renderCard(item, '/me'))}</div> : <Empty>收藏的发行记录会显示在这里。</Empty>}</section>
     {journey && <section className="section panel settings"><h2><Settings2 size={21}/> 旅程设置</h2>
       <form onSubmit={saveSettings}>
         <div className="filter-row">
-          <label className="field">历史起点<input type="date" required min={artist.debut} max="2099-12-31" value={start} onChange={event => setStart(event.target.value)}/></label>
+          <label className="field">历史起点<input type="date" required min={earliest} max="2099-12-31" value={start} onChange={event => setStart(event.target.value)}/></label>
           <label className="field">时区<input required value={timezone} maxLength={64} onChange={event => setTimezone(event.target.value.trim())}/></label>
           <label className="field">日界线<select value={boundary} onChange={event => setBoundary(Number(event.target.value))}>{Array.from({ length: 24 }, (_, hour) => <option key={hour} value={hour}>{String(hour).padStart(2, '0')}:00</option>)}</select></label>
         </div>
@@ -459,6 +469,21 @@ function App() {
     const journey = next.journey ?? createJourney(artist.id, artist.debut, Date.now(), { timezone: defaultZone, boundary: 0 });
     write({ ...next, journey });
   };
+  const travelFromRecord = (item: RecordItem, action: RecordJourneyAction) => {
+    const target = findGroup(item.groupId);
+    if (!target || item.precision !== 'day') return;
+    const next = switchGroup(saved, target.id);
+    if (action === 'start' && next.journey &&
+        !window.confirm('将 ' + dateLabel(item.date) + ' 设为旅程第 1 天？此操作会重设该团体的旅程进度。')) return;
+    const at = Date.now();
+    const last = next.journey?.segments.at(-1);
+    const clock = last?.clock ?? { timezone: defaultZone, boundary: 0 };
+    const journey = action === 'start'
+      ? createJourney(target.id, item.date, at, clock, last?.speed)
+      : jumpJourney(next.journey ?? createJourney(target.id, target.debut, at, clock), item.date, at);
+    write({ ...next, journey });
+    navigate('/');
+  };
   const selectGroup = (groupId: string) => {
     write(switchGroup(saved, groupId));
     if (pathname.startsWith('/record/')) navigate('/archive');
@@ -491,7 +516,7 @@ function App() {
           start={startJourney} update={journey => write({ ...saved, journey })} renderCard={renderCard}/>}/>
         <Route path="/calendar" element={<Calendar key={artist.id} artist={artist} journey={saved.journey} now={now} renderCard={renderCard}/>}/>
         <Route path="/archive" element={<ArchivePage key={artist.id} artist={artist} saved={saved} renderCard={renderCard}/>}/>
-        <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle}/>}/>
+        <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle} travel={travelFromRecord}/>}/>
         <Route path="/me" element={<Me key={artist.id} artist={artist} saved={saved} now={now} write={write} renderCard={renderCard}/>}/>
         <Route path="/typography" element={<TypographyPage active={theme} onApply={applyTheme}/>}/>
         <Route path="*" element={<><h1>页面不存在</h1><Link to="/">返回旅程</Link></>}/>

@@ -62,6 +62,50 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
+test('archive records can set an origin or jump while retaining the saved journey settings', async ({ page }) => {
+  await page.clock.install({ time: Date.parse('2026-01-02T12:00:00Z') });
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+  await page.goto('./#/archive');
+  const open = async (title: string) => {
+    await page.getByRole('searchbox').fill(title);
+    await page.getByRole('link', { name: title, exact: true }).click();
+  };
+  const archive = () => page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await open('The Feels');
+  await page.getByRole('button', { name: '从这里开始' }).click();
+  await expect(page.getByRole('heading', { name: '2021.10.01' })).toBeVisible();
+  await expect(page.getByText('第 1 个历史日', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: '7×' }).click();
+  await page.getByRole('button', { name: '暂停' }).click();
+
+  await archive();
+  await open('THE STORY BEGINS');
+  page.once('dialog', dialog => dialog.dismiss());
+  await page.getByRole('button', { name: '从这里开始' }).click();
+  await expect(page.getByRole('heading', { name: 'THE STORY BEGINS' })).toBeVisible();
+  await page.getByRole('button', { name: '跳到这一天' }).click();
+  await expect(page.getByRole('heading', { name: '2015.10.20' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'THE STORY BEGINS', exact: true })).toBeVisible();
+  await expect(page.getByText(/起点前/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '2015.10.20' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '7×' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '恢复' })).toBeVisible();
+  await page.getByRole('link', { name: '我的', exact: true }).click();
+  await expect(page.getByLabel('历史起点')).toHaveValue('2021-10-01');
+
+  await archive();
+  await page.getByRole('combobox', { name: '切换团体' }).selectOption('ilife');
+  await open('iLiFE! 首场无观众公演');
+  await page.getByRole('button', { name: '从这里开始' }).click();
+  await expect(page.getByRole('heading', { name: '2020.06.27' })).toBeVisible();
+  await expect(page.getByText('第 1 个历史日', { exact: false })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '2020.06.27' })).toBeVisible();
+});
+
 test('desktop landing and archive pass automated WCAG contrast and semantics checks', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.route(url => ['twice.jype.com', 's3-aop.plusmember.jp'].includes(url.hostname), route => route.abort());
