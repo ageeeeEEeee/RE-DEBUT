@@ -4,7 +4,7 @@ import { changeJourney, speeds } from '../domain/timeline.ts';
 import { groups } from '../data/catalog.ts';
 import { parseState, switchGroup } from '../storage/state.ts';
 import { halftone } from '../domain/halftone.ts';
-import { widgetPoster } from './poster.mjs';
+import { readablePoster, widgetPoster } from './poster.mjs';
 import twiceLogo from './logos/twice.png?inline';
 import seventeenLogo from './logos/seventeen.png?inline';
 import blackpinkLogo from './logos/blackpink.png?inline';
@@ -24,41 +24,31 @@ function text(widget, value, font, color = halftone.indigo, lineLimit = 1) {
   entry.minimumScaleFactor = 0.74;
 }
 
-function label(stack) {
-  const card = stack.addStack();
-  card.backgroundColor = new Color(halftone.paper, .97);
-  card.cornerRadius = 7;
-  card.setPadding(4, 7, 4, 7);
-  return card;
-}
-
-function groupLabel(widget, id, name) {
+function scheduleLabel(widget, id, title, wide) {
   const header = widget.addStack();
   header.layoutHorizontally();
-  const group = label(header);
-  group.layoutHorizontally();
-  group.centerAlignContent();
+  header.centerAlignContent();
   const source = logos[id];
   if (source) {
-    const image = group.addImage(Image.fromData(Data.fromBase64String(source.split(',')[1])));
+    const image = header.addImage(Image.fromData(Data.fromBase64String(source.split(',')[1])));
     image.imageSize = new Size(12, 12);
     image.applyFittingContentMode();
-    group.addSpacer(5);
+    header.addSpacer(5);
   }
-  text(group, name, Font.semiboldSystemFont(12));
+  text(header, title, Font.semiboldSystemFont(wide ? 13 : 11));
   header.addSpacer();
 }
 
 async function renderWidget(journey, now, wide, webAddress) {
   const widget = new ListWidget();
-  widget.setPadding(10, 10, 10, 10);
+  widget.setPadding(12, 12, 10, 12);
   widget.url = webAddress || URLScheme.forRunningScript();
 
   const summary = widgetSummary(journey, now);
   const artwork = summary.items.filter(item => item.artwork).at(-1)?.artwork;
   const poster = await widgetPoster(artwork, wide);
   if (poster) {
-    widget.backgroundImage = poster;
+    widget.backgroundImage = readablePoster(poster, wide);
   } else {
     const gradient = new LinearGradient();
     gradient.startPoint = new Point(0, 0);
@@ -68,7 +58,11 @@ async function renderWidget(journey, now, wide, webAddress) {
     widget.backgroundGradient = gradient;
   }
   widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
-  groupLabel(widget, journey.groupId, summary.groupName);
+  const first = summary.items[0];
+  const prefix = summary.groupName + ' ';
+  let title = first?.title ?? '今日暂无日程';
+  if (first?.kind === '活动' && title.startsWith(prefix)) title = title.slice(prefix.length);
+  scheduleLabel(widget, journey.groupId, title, wide);
   widget.addSpacer();
 
   const footer = widget.addStack();
@@ -78,14 +72,9 @@ async function renderWidget(journey, now, wide, webAddress) {
   } else {
     footer.layoutVertically();
   }
-  const details = label(footer);
-  details.layoutVertically();
-  const first = summary.items[0];
-  text(details, first?.title ?? '今日暂无收录记录', Font.semiboldSystemFont(wide ? 13 : 11));
-  details.addSpacer(2);
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
   const others = summary.items.length - 1;
-  text(details, '第 ' + summary.day + ' 天 · ' + speed + (others > 0 ? ' · +' + others : ''),
+  text(footer, '第 ' + summary.day + ' 天 · ' + speed + (others > 0 ? ' · +' + others : ''),
     Font.mediumSystemFont(9), '#544966');
 
   let dateRow;
@@ -99,8 +88,7 @@ async function renderWidget(journey, now, wide, webAddress) {
     dateRow.layoutHorizontally();
     dateRow.addSpacer();
   }
-  const date = label(dateRow);
-  text(date, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17));
+  text(dateRow, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17));
   return widget;
 }
 

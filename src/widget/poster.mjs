@@ -1,5 +1,31 @@
-/* global Data, FileManager, Image, Request, WebView, document */
+/* global Color, Data, DrawContext, FileManager, Image, Rect, Request, Size, WebView, document */
 import { dotThreshold, halftone } from '../domain/halftone.ts';
+
+const posterHeight = 316;
+const mediumWidth = 676;
+
+export function readablePoster(image, wide) {
+  const width = wide ? mediumWidth : posterHeight;
+  const height = posterHeight;
+  const context = new DrawContext();
+  context.size = new Size(width, height);
+  const scale = Math.max(width / image.size.width, height / image.size.height);
+  const imageWidth = image.size.width * scale;
+  const imageHeight = image.size.height * scale;
+  context.drawImageInRect(image, new Rect((width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight));
+
+  // Fade the ink near the edges where the separate, unboxed labels sit.
+  for (let y = 0; y < height; y++) {
+    const top = (66 - y) / 31;
+    const bottom = (104 - (height - 1 - y)) / 40;
+    const amount = Math.min(1, Math.max(top, bottom));
+    if (amount <= 0) continue;
+    const alpha = .89 * amount * amount * (3 - 2 * amount);
+    context.setFillColor(new Color(halftone.paper, alpha));
+    context.fillRect(new Rect(0, y, width, 1));
+  }
+  return context.getImage();
+}
 
 // This function runs in the WebView after the inlined photo has decoded.
 function printPhoto(width, height, video, inks, threshold) {
@@ -87,7 +113,7 @@ export async function widgetPoster(source, wide) {
     const jpeg = Data.fromJPEG(image).toBase64String();
     const web = new WebView();
     await web.loadHTML('<img src="data:image/jpeg;base64,' + jpeg + '">');
-    const args = [wide ? 676 : 316, 316, source.startsWith('https://i.ytimg.com/'), halftone];
+    const args = [wide ? mediumWidth : posterHeight, posterHeight, source.startsWith('https://i.ytimg.com/'), halftone];
     const png = await web.evaluateJavaScript(
       '(' + printPhoto.toString() + ')(...' + JSON.stringify(args) + ', ' + dotThreshold.toString() + ')');
     if (!png) return image;
