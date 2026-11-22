@@ -312,6 +312,54 @@ test('graphic covers use a solid sampled color and a right-side vector while por
   await expect(page.locator('.cover--artwork .cover-print-defs')).toHaveCount(1);
 });
 
+test('framed portraits use the original cover with release-specific backgrounds and date fonts', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.route(url => url.hostname === 'twice.jype.com' && url.pathname === '/_next/image', route =>
+    route.request().url().includes('TWICE_SIGNAL') ? route.abort()
+      : route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));
+  await page.goto('./');
+  await page.getByRole('button', { name: /TWICE/ }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+
+  const cover = page.locator('.cover--framed');
+  const image = cover.locator('img.cover-framed');
+  const date = cover.locator('.date-heading');
+  await expect(image).toHaveAttribute('src', /^https:\/\/twice\.jype\.com\/.*THE_STORY_BEGINS/);
+  await expect(image).toHaveCSS('object-fit', 'contain');
+  await expect(image).toHaveCSS('filter', 'none');
+  await expect(cover).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(cover).toHaveCSS('background-image', 'none');
+  await expect(date).toHaveCSS('color', 'rgb(161, 34, 90)');
+  await expect(date).toHaveCSS('font-family', /^Courgette/);
+
+  const jumpTo = async (title: string) => {
+    await page.getByRole('link', { name: '档案馆', exact: true }).click();
+    await page.getByRole('searchbox').fill(title);
+    await page.getByRole('group', { name: title + '的旅程操作' })
+      .getByRole('button', { name: '跳到这一天' }).click();
+  };
+  await jumpTo('Merry & Happy');
+  await expect(image).toHaveAttribute('src', /Merry.*Happy/);
+  await expect(date).toHaveAccessibleName('2017.12.11');
+  await expect(cover).toHaveCSS('background-color', 'rgb(2, 121, 83)');
+  await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
+  await expect(date).toHaveCSS('font-family', /^Georgia/);
+  expect(await cover.evaluate(async panel => {
+    await document.fonts.ready;
+    const coverLeft = panel.querySelector('.cover-framed')!.getBoundingClientRect().left;
+    return [...panel.querySelectorAll('.date-heading time span')].every(line => {
+      const range = document.createRange();
+      range.selectNodeContents(line);
+      return range.getBoundingClientRect().right < coverLeft;
+    });
+  })).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+  await jumpTo('SIGNAL');
+  await expect(page.getByRole('heading', { name: '2017.05.15' })).toBeVisible();
+  await expect(page.locator('.cover-visual')).toBeVisible();
+});
+
 test('the history artwork and theme follow the date, with defaults for failed or empty days', async ({ page }) => {
   const at = Date.parse('2026-01-02T12:00:00Z');
   const day = 86_400_000;
