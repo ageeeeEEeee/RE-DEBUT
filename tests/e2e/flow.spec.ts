@@ -140,3 +140,47 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   await expect(page.getByRole('button', { name: '取消收藏 THE STORY BEGINS' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
+
+test('the history artwork and theme follow the date, with defaults for failed or empty days', async ({ page }) => {
+  const at = Date.parse('2026-01-02T12:00:00Z');
+  const day = 86_400_000;
+  await page.clock.install({ time: at });
+  await page.setViewportSize({ width: 375, height: 790 });
+  await page.addInitScript(startedAt => {
+    localStorage.setItem('re-debut:v1', JSON.stringify({
+      version: 1, groupId: 'ilife', marks: {}, journey: {
+        groupId: 'ilife', start: '2024-04-17',
+        segments: [{ at: startedAt, offset: 0, speed: 7, paused: false, clock: { timezone: 'UTC', boundary: 0 } }]
+      }
+    }));
+  }, at);
+  await page.route(url => url.hostname !== '127.0.0.1', route => {
+    const url = route.request().url();
+    return /4582649138741|4582649139007/.test(url)
+      ? route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' })
+      : route.abort();
+  });
+  await page.goto('./');
+  const root = page.locator('html');
+  const photo = page.locator('.cover-artwork img');
+  await expect(photo).toHaveAttribute('src', /4582649138741/);
+  await expect(root).toHaveAttribute('data-history-theme', 'artwork');
+  const firstTheme = await root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim());
+
+  await page.clock.fastForward(day);
+  await expect(page.getByRole('heading', { name: '2024.04.24' })).toBeVisible();
+  await expect(photo).toHaveAttribute('src', /4582649139007/);
+  await expect.poll(() => root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim())).not.toBe(firstTheme);
+
+  await page.clock.fastForward(day);
+  await expect(page.getByRole('heading', { name: '2024.05.01' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'キスハグ侵略者!' })).toBeVisible();
+  await expect(page.locator('.cover-visual')).toBeVisible();
+  await expect(root).not.toHaveAttribute('data-history-theme');
+
+  await page.clock.fastForward(day);
+  await expect(page.getByRole('heading', { name: '2024.05.08' })).toBeVisible();
+  await expect(page.getByText('今天没有已收录的新事件')).toBeVisible();
+  await expect(page.locator('.cover-visual')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});

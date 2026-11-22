@@ -5,6 +5,7 @@ import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, Chevr
   Clock3, Disc3, Download, Film, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
 import { addDays, changeJourney, createJourney, dayNumber, isoDay, isDay, journeyView, speeds, type Journey } from '../domain/timeline';
 import { catalog, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
+import { artworkPalettes } from '../data/artwork-palettes';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
@@ -26,11 +27,49 @@ function Badge({ children }: { children: ReactNode }) {
   return <span className="badge">{children}</span>;
 }
 
-function Cover({ children }: { children: ReactNode }) {
-  return <section className="cover">
-    <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>
+function Cover({ children, artwork }: { children: ReactNode; artwork?: string }) {
+  return <section className={artwork ? 'cover cover--artwork' : 'cover'}>
+    {artwork ? <>
+      <img className="cover-backdrop" src={artwork} alt="" referrerPolicy="no-referrer"/>
+      <div className="cover-artwork"><img src={artwork} alt="" referrerPolicy="no-referrer"/></div>
+    </> : <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     <div className="cover-content">{children}</div>
   </section>;
+}
+
+function useHistoryArtwork(item: RecordItem | undefined) {
+  const url = item?.artwork;
+  const [loadedUrl, setLoadedUrl] = useState<string>();
+  useEffect(() => {
+    if (!url) return;
+    let active = true;
+    const image = new Image();
+    image.referrerPolicy = 'no-referrer';
+    image.fetchPriority = 'high';
+    image.src = url;
+    void image.decode().then(() => {
+      if (active) setLoadedUrl(url);
+    }, () => {
+      if (active) setLoadedUrl(undefined);
+    });
+    return () => { active = false; };
+  }, [url]);
+
+  const loaded = url && loadedUrl === url ? url : undefined;
+  const palette = loaded && item ? artworkPalettes[item.id] : undefined;
+  useLayoutEffect(() => {
+    if (!palette) return;
+    const root = document.documentElement;
+    root.dataset.historyTheme = 'artwork';
+    root.style.setProperty('--history-hue', String(palette[0]));
+    root.style.setProperty('--history-saturation', palette[1] + '%');
+    return () => {
+      delete root.dataset.historyTheme;
+      root.style.removeProperty('--history-hue');
+      root.style.removeProperty('--history-saturation');
+    };
+  }, [palette]);
+  return loaded;
 }
 
 function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {
@@ -67,13 +106,14 @@ function Empty({ children }: { children: ReactNode }) {
   return <div className="empty"><CircleDot size={21} aria-hidden="true"/><div>{children}</div></div>;
 }
 
-function JourneyPage({ artist, saved, now, start, update, renderCard }: {
-  artist: Group; saved: Saved; now: number; start: (artist: Group) => void;
+function JourneyPage({ artist, saved, current, today, artwork, start, update, renderCard }: {
+  artist: Group; saved: Saved; current: ReturnType<typeof journeyView> | null;
+  today: RecordItem[]; artwork?: string; start: (artist: Group) => void;
   update: (journey: Journey) => void; renderCard: (item: RecordItem, from?: string) => ReactNode
 }) {
   const [selected, setSelected] = useState(artist);
   const hasJourney = !!saved.otherJourneys[selected.id];
-  if (!saved.journey) return <>
+  if (!saved.journey || !current) return <>
     <Cover>
       <div className="kicker"><Orbit size={17}/> 历史时间机</div>
       <h1>回到出道那天</h1>
@@ -99,12 +139,10 @@ function JourneyPage({ artist, saved, now, start, update, renderCard }: {
     </section>
   </>;
   const journey = saved.journey;
-  const current = journeyView(journey, now);
-  const today = eventsBetween(current.from, current.date, artist.id);
   const change = (options: Parameters<typeof changeJourney>[2]) => update(changeJourney(journey, Date.now(), options));
   const suggested = groupCatalog(artist.id).find(item => item.date < current.from && !saved.marks[item.id]?.watched);
   return <>
-    <Cover>
+    <Cover artwork={artwork}>
       <div className="kicker"><Orbit size={17}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程</div>
       <h1 className="date-heading"><time dateTime={current.date}>{dateLabel(current.date)}</time></h1>
       <p>第 {current.day.toLocaleString('zh-CN')} 个历史日 <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
@@ -357,6 +395,11 @@ function App() {
   const artist = findGroup(saved.groupId) ?? group;
   const [message, setMessage] = useState(initial.message);
   const [now, setNow] = useState(Date.now);
+  const current = saved.journey ? journeyView(saved.journey, now) : null;
+  const today = current ? eventsBetween(current.from, current.date, artist.id) : [];
+  // At higher speeds the current window may include several dates. Use the latest illustrated event.
+  const heroRecord = today.filter(item => item.artwork).at(-1);
+  const artwork = useHistoryArtwork(heroRecord);
   const [theme, setTheme] = useState(readTheme);
   useLayoutEffect(() => { document.documentElement.dataset.typeTheme = theme; }, [theme]);
   const applyTheme = (id: ThemeId) => {
@@ -420,7 +463,8 @@ function App() {
     <main id="main-content" tabIndex={-1}>
       {message && <div className="notice" role="status">{message}</div>}
       <Routes>
-        <Route path="/" element={<JourneyPage key={artist.id} artist={artist} saved={saved} now={now} start={startJourney} update={journey => write({ ...saved, journey })} renderCard={renderCard}/>}/>
+        <Route path="/" element={<JourneyPage key={artist.id} artist={artist} saved={saved} current={current} today={today} artwork={artwork}
+          start={startJourney} update={journey => write({ ...saved, journey })} renderCard={renderCard}/>}/>
         <Route path="/calendar" element={<Calendar key={artist.id} artist={artist} journey={saved.journey} now={now} renderCard={renderCard}/>}/>
         <Route path="/archive" element={<ArchivePage key={artist.id} artist={artist} saved={saved} renderCard={renderCard}/>}/>
         <Route path="/record/:id" element={<Detail saved={saved} toggle={toggle}/>}/>
