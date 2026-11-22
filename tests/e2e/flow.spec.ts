@@ -70,6 +70,19 @@ test('the journey shows its group mark and the calendar control expands around a
   await page.getByRole('button', { name: '开启旅程' }).click();
   await expect(page.locator('.cover--artwork')).toBeVisible();
 
+  const cover = page.locator('.cover--journey');
+  const badge = cover.locator(':scope > .kicker');
+  const checkBadgePlacement = async (top: number, left: number) => {
+    const poster = (await cover.boundingBox())!;
+    const badgeBox = (await badge.boundingBox())!;
+    const date = (await cover.locator('.date-heading').boundingBox())!;
+    expect(badgeBox.y - poster.y).toBe(top);
+    expect(badgeBox.x - poster.x).toBe(left);
+    expect(date.y).toBeGreaterThan(badgeBox.y + badgeBox.height);
+  };
+  await expect(badge).toContainText('SEVENTEEN');
+  await checkBadgePlacement(25, 49);
+
   const mark = page.locator('.journey-group-mark');
   await expect(mark).toHaveCSS('mask-image', /^url\(/);
   await expect(mark).toHaveCSS('width', '17px');
@@ -103,6 +116,8 @@ test('the journey shows its group mark and the calendar control expands around a
   await page.getByRole('button', { name: '开启旅程' }).click();
   const secondMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
   expect(secondMark).not.toBe(firstMark);
+  await page.setViewportSize({ width: 320, height: 780 });
+  await checkBadgePlacement(17, 18);
 });
 
 test('archive cards expose journey actions without opening the record details', async ({ page }) => {

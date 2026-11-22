@@ -29,9 +29,10 @@ function Badge({ children }: { children: ReactNode }) {
   return <span className="badge">{children}</span>;
 }
 
-function Cover({ children, artwork }: { children: ReactNode; artwork?: string }) {
-  return <section className={artwork ? 'cover cover--artwork' : 'cover'}>
+function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: string; badge?: ReactNode }) {
+  return <section className={'cover' + (artwork ? ' cover--artwork' : '') + (badge ? ' cover--journey' : '')}>
     {artwork ? <HistoryArtwork source={artwork}/> : <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
+    {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}</div>
   </section>;
 }
@@ -155,8 +156,9 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
   const change = (options: Parameters<typeof changeJourney>[2]) => update(changeJourney(journey, Date.now(), options));
   const suggested = groupCatalog(artist.id).find(item => item.date < current.from && !saved.marks[item.id]?.watched);
   return <>
-    <Cover artwork={artwork}>
-      <div className="kicker"><GroupMark groupId={artist.id}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程</div>
+    <Cover artwork={artwork} badge={<>
+      <GroupMark groupId={artist.id}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程
+    </>}>
       <h1 className="date-heading" aria-label={dateLabel(current.date)}>
         <time dateTime={current.date}>{artwork ? <>
           <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
