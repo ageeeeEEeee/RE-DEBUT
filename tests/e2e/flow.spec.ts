@@ -176,14 +176,22 @@ test('the history artwork and theme follow the date, with defaults for failed or
   });
   await page.goto('./');
   const root = page.locator('html');
-  const photo = page.locator('.cover-artwork img');
+  const poster = page.locator('.cover--artwork');
+  const photo = poster.locator('.cover-artwork img');
   await expect(photo).toHaveAttribute('src', /4582649138741/);
+  await expect(photo).toHaveCSS('object-fit', 'cover');
+  await expect(photo).toHaveCSS('filter', /^url\(/);
+  await expect(poster.locator('feTile')).toHaveCount(2);
+  const date = page.getByRole('heading', { name: '2024.04.17' });
+  await expect(date.locator('time')).toHaveAttribute('datetime', '2024-04-17');
+  await expect(date.locator('time span')).toHaveText(['2024', '04.17']);
   await expect(root).toHaveAttribute('data-history-theme', 'artwork');
   const firstTheme = await root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim());
 
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.04.24' })).toBeVisible();
   await expect(photo).toHaveAttribute('src', /4582649139007/);
+  await expect(poster.locator('.date-heading time span')).toHaveText(['2024', '04.24']);
   await expect.poll(() => root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim())).not.toBe(firstTheme);
 
   await page.clock.fastForward(day);

@@ -33,7 +33,7 @@ pnpm preview
 
 - **旅程** — 从页面顶部切换团体。各团体分别保存旅程、倍速、收藏和观看记录。可从出道或指定日期启程，随时暂停和恢复，并用历史日历查看已走过的发行。
 - **历史日历** — 默认显示所选团体截至当前历史日的活动，可点日期查看当天记录。
-- **动态头图** — 旅程头图和页面强调色跟随「今日历史」中最新的一张封面。没有封面或图片未加载时显示默认唱片。
+- **历史海报** — 「今日历史」的封面铺满旅程头图，按 [taxue-halftone](https://github.com/taxueseek/taxue-halftone) 的双色印刷方法叠印靛蓝与粉红网点。日期用 Barlow Condensed 错位排在下方，给人物留出空间。页面强调色随原图变化，封面缺失或加载失败时显示默认唱片。
 - **档案馆** — 按关键词、年份、类型、成员和观看状态筛选。详情可标记已看、收藏和跳转到官方来源。浏览未来内容不会改变旅程锚点。
 - **我的** — 查看收藏和观看统计，调整起点、时区和日界线，导出、导入或清除本机进度。
 - **字体与排版** — 在「我的」中对照同一张专辑的四种中英文排版，点「应用到网页」后，当前浏览器会记住选择。可导出带字体和授权的独立 `theme.css` 与所选方案的 `design.md`。
@@ -47,7 +47,7 @@ pnpm preview
 
 更新档案封面后，运行 `pnpm build:palettes` 刷新配色。该命令使用已安装的 Playwright Chromium，生成的数据只包含色相和饱和度。
 
-网页的作品名与字标使用 Courgette，圆润方案的中文标题使用站酷庆科黄油体的标题字形子集。两者均随应用打包。中文正文使用设备上的苹方、微软雅黑等系统字体。[Courgette 授权](public/licenses/courgette-OFL.txt) · [黄油体授权](public/licenses/huangyou-OFL.txt)
+网页的作品名与字标使用 Courgette，圆润方案的中文标题使用站酷庆科黄油体的标题字形子集，历史海报日期使用 Barlow Condensed 的数字子集。三者均随应用打包。中文正文使用设备上的苹方、微软雅黑等系统字体。[Courgette 授权](public/licenses/courgette-OFL.txt) · [黄油体授权](public/licenses/huangyou-OFL.txt) · [Barlow Condensed 授权](public/licenses/barlow-condensed-OFL.txt)
 
 ## 部署
 

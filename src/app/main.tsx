@@ -9,6 +9,7 @@ import { artworkPalettes } from '../data/artwork-palettes';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
+import HistoryArtwork from './HistoryArtwork';
 import { readTheme, normalizeTheme, themeKey, type ThemeId } from '../styles/themes';
 import '../styles/theme.css';
 import '../styles/app.css';
@@ -29,10 +30,7 @@ function Badge({ children }: { children: ReactNode }) {
 
 function Cover({ children, artwork }: { children: ReactNode; artwork?: string }) {
   return <section className={artwork ? 'cover cover--artwork' : 'cover'}>
-    {artwork ? <>
-      <img className="cover-backdrop" src={artwork} alt="" referrerPolicy="no-referrer"/>
-      <div className="cover-artwork"><img src={artwork} alt="" referrerPolicy="no-referrer"/></div>
-    </> : <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
+    {artwork ? <HistoryArtwork source={artwork}/> : <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     <div className="cover-content">{children}</div>
   </section>;
 }
@@ -144,7 +142,11 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
   return <>
     <Cover artwork={artwork}>
       <div className="kicker"><Orbit size={17}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程</div>
-      <h1 className="date-heading"><time dateTime={current.date}>{dateLabel(current.date)}</time></h1>
+      <h1 className="date-heading" aria-label={dateLabel(current.date)}>
+        <time dateTime={current.date}>{artwork ? <>
+          <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
+        </> : dateLabel(current.date)}</time>
+      </h1>
       <p>第 {current.day.toLocaleString('zh-CN')} 个历史日 <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
       <Link className="button secondary" to="/calendar"><CalendarDays size={17}/> 历史日历</Link>
     </Cover>

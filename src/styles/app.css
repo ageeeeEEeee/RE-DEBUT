@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Barlow Condensed Date';
+  src: url('../assets/fonts/barlow-condensed-date.woff2') format('woff2');
+  unicode-range: U+002E, U+0030-0039;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   font-family: var(--body-font);
   color-scheme: light;
@@ -39,7 +47,6 @@
   --violet: hsl(var(--history-hue) var(--history-saturation) 92%);
   --nav-light: var(--surface-hover);
   --nav-active: hsl(var(--history-hue) var(--history-saturation) 87%);
-  --cover-base: hsl(var(--history-hue) var(--history-saturation) 96%);
 }
 * { box-sizing: border-box; }
 body {
@@ -121,36 +128,57 @@ footer svg { color: var(--accent); }
   pointer-events: none;
   background: linear-gradient(90deg, #f7f2ff 8%, #f2edff 39%, rgb(240 235 252 / 50%) 53%, transparent 70%);
 }
-.cover--artwork { background: var(--cover-base, var(--page-bg)); border-color: var(--control-line); }
-.cover--artwork .cover-content { z-index: 2; }
-.cover-backdrop {
-  position: absolute;
-  inset: -12%;
-  width: 124%;
-  height: 124%;
-  object-fit: cover;
-  filter: blur(48px);
-  opacity: .42;
-  pointer-events: none;
+.cover--artwork {
+  --poster-paper: #fff5eb;
+  --poster-indigo: #282153;
+  --poster-pink: #e3408e;
+  min-height: 465px;
+  align-items: end;
+  background: var(--poster-paper);
+  border-color: var(--control-line);
 }
+.cover--artwork .cover-content { z-index: 2; padding-block: 32px; }
 .cover-artwork {
   position: absolute;
-  z-index: 1;
-  inset: 24px 5% 24px auto;
-  width: 41%;
-  display: grid;
-  place-items: center;
+  inset: 0;
+  pointer-events: none;
 }
+.cover-print-defs { position: absolute; }
 .cover-artwork img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 19px rgb(25 23 30 / 22%));
+  object-fit: cover;
+  object-position: center 66%;
 }
+.cover-artwork img[src^="https://i.ytimg.com/"] { object-position: center 30%; }
 .cover--artwork::after {
-  background: linear-gradient(90deg, var(--cover-base, var(--page-bg)) 4%, var(--cover-base, var(--page-bg)) 31%, transparent 76%);
+  background: radial-gradient(ellipse 68% 116% at 4% 99%, rgb(255 245 235 / 94%) 13%, rgb(255 245 235 / 77%) 41%, transparent 84%);
+}
+.cover--artwork .date-heading {
+  font-family: 'Barlow Condensed Date', Impact, var(--body-font);
+  font-size: clamp(4.8rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: .79;
+  letter-spacing: -.025em;
+  color: var(--poster-indigo);
+  text-shadow: .043em .033em var(--poster-pink);
+  margin-block: 15px 18px;
+}
+.cover--artwork .date-heading span { display: block; }
+.cover--artwork .date-heading span + span { margin: .05em 0 0 .33em; }
+.cover--artwork .kicker,
+.cover--artwork .secondary,
+.cover--artwork .cover-content p {
+  color: var(--poster-indigo);
+  background: var(--poster-paper);
+  border-color: rgb(40 33 83 / 27%);
+}
+.cover--artwork .cover-content p {
+  width: fit-content;
+  padding: 4px 9px;
+  font-size: .94rem;
+  border-radius: 6px;
 }
 .kicker { display: flex; align-items: center; gap: 8px; color: var(--accent-dark); font-size: .94rem; font-weight: 650; margin-bottom: 15px; }
 .cover .kicker { width: fit-content; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 72%); }
@@ -288,10 +316,18 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
   .cover-content { max-width: 100%; padding: 23px 17px 21px; }
   .cover-visual { inset: 0 0 auto 0; width: 100%; height: 71%; object-position: 64% 45%; }
   .cover::after { background: linear-gradient(0deg, #f7f2ff 0%, #f5effd 35%, rgb(246 239 253 / 83%) 52%, transparent 72%), linear-gradient(90deg, #f8f0ff 0%, transparent 50%); }
-  .cover--artwork { min-height: 0; padding-top: 186px; }
-  .cover-artwork { inset: 16px 16px auto; width: auto; height: 160px; }
-  .cover--artwork::after { background: linear-gradient(0deg, var(--cover-base, var(--page-bg)) 42%, transparent 85%); }
-  .cover--artwork .cover-content { width: 100%; }
+  .cover--artwork { min-height: clamp(365px, 110vw, 455px); }
+  /* The 4:3 YouTube thumbnails pad 16:9 video frames along the top and bottom. */
+  .cover-artwork img[src^="https://i.ytimg.com/"] {
+    height: calc(100% * 4 / 3);
+    object-position: 54% center;
+    transform: translateY(-12.5%);
+  }
+  .cover--artwork::after {
+    background: radial-gradient(ellipse 110% 90% at 6% 100%, rgb(255 245 235 / 94%) 18%, rgb(255 245 235 / 74%) 48%, transparent 94%);
+  }
+  .cover--artwork .cover-content { width: 100%; padding-block: 21px; }
+  .cover--artwork .date-heading { font-size: clamp(3.8rem, 16vw, 5.2rem); margin-block: 15px; }
   .cover p { max-width: 32ch; }
   .cover .kicker { margin-bottom: 11px; }
   .cover .button { margin-top: 15px; }
@@ -316,11 +352,15 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
   .top, .nav, .cover .secondary, .cover .kicker { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .cover::after { background: linear-gradient(90deg, #f7f2ff, #f7f2ff 54%, transparent 85%); }
   .panel, .record, .controls { border-color: var(--control-line); }
-  .cover--artwork::after { background: linear-gradient(90deg, var(--cover-base, var(--page-bg)) 45%, transparent 86%); }
+  .cover--artwork::after { background: linear-gradient(90deg, var(--poster-paper) 38%, transparent 85%); }
 }
 @media (max-width: 690px) and (prefers-reduced-transparency: reduce), (max-width: 690px) and (prefers-contrast: more) {
   .cover::after { background: linear-gradient(0deg, #f7f2ff, #f7f2ff 61%, transparent 86%); }
-  .cover--artwork::after { background: linear-gradient(0deg, var(--cover-base, var(--page-bg)) 52%, transparent 86%); }
+  .cover--artwork::after { background: linear-gradient(0deg, var(--poster-paper) 58%, transparent 93%); }
+}
+@media (forced-colors: active) {
+  .cover--artwork::after { background: Canvas; }
+  .cover--artwork .date-heading { text-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
