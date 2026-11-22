@@ -1,10 +1,10 @@
-/* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, URLScheme, config */
+/* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, UITable, UITableRow, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, formatJourneyDay, speeds } from '../domain/timeline.ts';
-import { groups } from '../data/catalog.ts';
+import { catalog, groupCatalog, groups, latestIllustratedRecord } from '../data/catalog.ts';
 import { parseState, switchGroup } from '../storage/state.ts';
 import { halftone } from '../domain/halftone.ts';
-import { readablePoster, widgetPoster } from './poster.mjs';
+import { widgetPoster } from './poster.mjs';
 import twiceLogo from './logos/twice.png?inline';
 import seventeenLogo from './logos/seventeen.png?inline';
 import blackpinkLogo from './logos/blackpink.png?inline';
@@ -24,7 +24,7 @@ function text(widget, value, font, color = halftone.indigo.color, lineLimit = 1)
   entry.minimumScaleFactor = 0.74;
 }
 
-function scheduleLabel(widget, id, title, wide) {
+function scheduleLabel(widget, id, title, wide, ink, settingsUrl) {
   const header = widget.addStack();
   header.layoutHorizontally();
   header.centerAlignContent();
@@ -32,23 +32,33 @@ function scheduleLabel(widget, id, title, wide) {
   if (source) {
     const image = header.addImage(Image.fromData(Data.fromBase64String(source.split(',')[1])));
     image.imageSize = new Size(12, 12);
+    image.tintColor = new Color(ink);
+    if (wide) image.url = settingsUrl;
     image.applyFittingContentMode();
     header.addSpacer(5);
   }
-  text(header, title, Font.semiboldSystemFont(wide ? 13 : 11));
+  text(header, title, Font.semiboldSystemFont(wide ? 13 : 11), ink);
   header.addSpacer();
 }
 
-async function renderWidget(journey, now, wide, webAddress) {
+function pinnedRecord(state) {
+  const groupId = state.journey.groupId;
+  return catalog.find(item => item.id === state.pinnedRecords[groupId] && item.groupId === groupId);
+}
+
+async function renderWidget(state, now, wide) {
+  const { journey, webAddress } = state;
   const widget = new ListWidget();
   widget.setPadding(12, 12, 10, 12);
-  widget.url = webAddress || URLScheme.forRunningScript();
+  const settingsUrl = URLScheme.forRunningScript();
+  widget.url = webAddress || settingsUrl;
 
   const summary = widgetSummary(journey, now);
-  const artwork = summary.items.filter(item => item.artwork).at(-1)?.artwork;
-  const poster = await widgetPoster(artwork, wide);
+  const pinned = pinnedRecord(state);
+  const record = pinned ?? latestIllustratedRecord(summary.items);
+  const poster = await widgetPoster(record, wide);
   if (poster) {
-    widget.backgroundImage = readablePoster(poster, wide);
+    widget.backgroundImage = poster.image;
   } else {
     const gradient = new LinearGradient();
     gradient.startPoint = new Point(0, 0);
@@ -58,11 +68,12 @@ async function renderWidget(journey, now, wide, webAddress) {
     widget.backgroundGradient = gradient;
   }
   widget.refreshAfterDate = nextWidgetRefresh(now, summary.clock);
-  const first = summary.items[0];
+  const first = pinned ?? summary.items[0];
   const prefix = summary.groupName + ' ';
   let title = first?.title ?? '今日暂无日程';
   if (first?.kind === '活动' && title.startsWith(prefix)) title = title.slice(prefix.length);
-  scheduleLabel(widget, journey.groupId, title, wide);
+  const ink = poster?.ink ?? halftone.indigo.color;
+  scheduleLabel(widget, journey.groupId, title, wide, ink, settingsUrl);
   widget.addSpacer();
 
   const footer = widget.addStack();
@@ -74,8 +85,9 @@ async function renderWidget(journey, now, wide, webAddress) {
   }
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
   const others = summary.items.length - 1;
-  text(footer, formatJourneyDay(summary.day) + ' · ' + speed + (others > 0 ? ' · +' + others : ''),
-    Font.mediumSystemFont(9), '#544966');
+  const detail = pinned ? '档案记录' : formatJourneyDay(summary.day) + ' · ' + speed + (others > 0 ? ' · +' + others : '');
+  text(footer, detail,
+    Font.mediumSystemFont(9), poster?.ink ?? '#544966');
 
   let dateRow;
   if (wide) {
@@ -88,7 +100,7 @@ async function renderWidget(journey, now, wide, webAddress) {
     dateRow.layoutHorizontally();
     dateRow.addSpacer();
   }
-  text(dateRow, summary.date.replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17));
+  text(dateRow, (pinned?.date ?? summary.date).replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17), ink);
   return widget;
 }
 
@@ -106,7 +118,7 @@ function localStore() {
   return {
     load() {
       if (!files.fileExists(path)) {
-        const initial = { journey: startWidgetJourney(Date.now(), timezone()), otherJourneys: {}, webAddress: '' };
+        const initial = { journey: startWidgetJourney(Date.now(), timezone()), otherJourneys: {}, webAddress: '', pinnedRecords: {} };
         files.writeString(path, JSON.stringify(initial));
         return initial;
       }
@@ -115,7 +127,9 @@ function localStore() {
         version: 1, journey: saved.journey, otherJourneys: saved.otherJourneys, marks: {}
       }));
       if (!journey) throw new Error('未找到小组件的旅程。');
-      return { journey, otherJourneys, webAddress: httpsAddress.test(saved.webAddress) ? saved.webAddress : '' };
+      const pinnedRecords = Object.fromEntries(Object.entries(saved.pinnedRecords ?? {}).filter(([groupId, id]) =>
+        catalog.some(item => item.groupId === groupId && item.id === id)));
+      return { journey, otherJourneys, webAddress: httpsAddress.test(saved.webAddress) ? saved.webAddress : '', pinnedRecords };
     },
     save(state) { files.writeString(path, JSON.stringify(state)); }
   };
@@ -143,15 +157,49 @@ async function setWebAddress(previous) {
   return entered;
 }
 
+async function pickArchiveRecord(groupId) {
+  const search = new Alert();
+  search.title = '选择档案记录';
+  search.message = '在当前团体的档案中按标题或日期查找。留空可浏览全部记录。';
+  search.addTextField('标题或日期', '');
+  search.addAction('显示记录');
+  search.addCancelAction('取消');
+  if (await search.presentAlert() < 0) return;
+  const query = search.textFieldValue(0).trim().toLowerCase();
+  const dateQuery = query.replace(/\./g, '-');
+  const records = groupCatalog(groupId).filter(item =>
+    item.title.toLowerCase().includes(query) || item.date.includes(dateQuery)).reverse();
+  if (records.length === 0) {
+    await showMessage('未找到记录', '试试另一个标题或日期。');
+    return;
+  }
+
+  const table = new UITable();
+  table.showSeparators = true;
+  let selected;
+  for (const record of records) {
+    const row = new UITableRow();
+    row.height = 52;
+    row.addText(record.title, record.date + ' · ' + record.kind);
+    row.onSelect = () => { selected = record; };
+    table.addRow(row);
+  }
+  await table.present();
+  return selected;
+}
+
 async function configure(state, store) {
   const previous = widgetSummary(state.journey, Date.now());
+  const groupId = state.journey.groupId;
+  const pinned = pinnedRecord(state);
   const menu = new Alert();
   menu.title = 'RE:DEBUT 小组件';
-  menu.message = previous.groupName + ' · ' + previous.date + ' · ' + formatJourneyDay(previous.day);
-  const selectGroup = (groupId) => switchGroup({ ...state, groupId: state.journey.groupId }, groupId);
+  menu.message = pinned ? previous.groupName + ' · 固定展示 ' + pinned.title :
+    previous.groupName + ' · ' + previous.date + ' · ' + formatJourneyDay(previous.day);
+  const selectGroup = (nextGroupId) => switchGroup({ ...state, groupId }, nextGroupId);
   const actions = [
-    ['预览小号', async () => { await (await renderWidget(state.journey, Date.now(), false, state.webAddress)).presentSmall(); }],
-    ['预览中号', async () => { await (await renderWidget(state.journey, Date.now(), true, state.webAddress)).presentMedium(); }],
+    ['预览小号', async () => { await (await renderWidget(state, Date.now(), false)).presentSmall(); }],
+    ['预览中号', async () => { await (await renderWidget(state, Date.now(), true)).presentMedium(); }],
     ['切换团体', async () => {
       const picker = new Alert();
       picker.title = '切换团体';
@@ -163,6 +211,17 @@ async function configure(state, store) {
       const next = selectGroup(artist.id);
       store.save({ ...next, journey: next.journey ?? startWidgetJourney(Date.now(), timezone(), artist.id) });
     }],
+    ['选择档案记录', async () => {
+      const record = await pickArchiveRecord(groupId);
+      if (!record) return;
+      store.save({ ...state, pinnedRecords: { ...state.pinnedRecords, [groupId]: record.id } });
+      await showMessage('已固定展示', record.title + ' · ' + record.date);
+    }],
+    ...(pinned ? [['跟随历史旅程', async () => {
+      const pinnedRecords = { ...state.pinnedRecords };
+      delete pinnedRecords[groupId];
+      store.save({ ...state, pinnedRecords });
+    }]] : []),
     ['导入网页旅程备份', async () => {
       const journey = await pickJourney();
       if (!journey) return;
@@ -196,7 +255,7 @@ export async function run() {
     const store = localStore();
     const state = store.load();
     if (config.runsInWidget) {
-      Script.setWidget(await renderWidget(state.journey, Date.now(), config.widgetFamily !== 'small', state.webAddress));
+      Script.setWidget(await renderWidget(state, Date.now(), config.widgetFamily !== 'small'));
     } else {
       await configure(state, store);
     }

@@ -121,6 +121,7 @@ export const catalog: RecordItem[] = [
 ].sort((a, b) => a.date.localeCompare(b.date));
 
 export const groupCatalog = (groupId: string) => catalog.filter(item => item.groupId === groupId);
+export const latestIllustratedRecord = (items: RecordItem[]) => items.filter(item => item.artwork).at(-1);
 
 const sourceHosts = new Set(['twice.jype.com', 'www.twicejapan.com', 'itzy.jype.com', 'www.ygfamily.com',
   'www.pledis.co.kr', 'www.seventeen-17.jp', 'www.youtube.com', 'ilife-heroines.com', 'artist-guide.net', 'music.apple.com']);

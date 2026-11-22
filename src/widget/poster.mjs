@@ -1,11 +1,55 @@
 /* global Color, Data, DrawContext, FileManager, Image, Rect, Request, Size, WebView, document */
+import { eventsBetween, groups, latestIllustratedRecord } from '../data/catalog.ts';
+import { graphicDesigns } from '../data/graphic-covers';
+import { solidBackgroundCovers } from '../data/solid-background-covers';
 import { dotThreshold, halftone } from '../domain/halftone.ts';
 
 const posterHeight = 316;
 const mediumWidth = 676;
+const widgetArtwork = import.meta.glob('./artwork/*.{jpg,png}', { eager: true, import: 'default', query: '?inline' });
+const debutSources = new Map();
+for (const group of groups) {
+  const source = latestIllustratedRecord(eventsBetween(group.debut, group.debut, group.id))?.artwork;
+  if (source) debutSources.set(source, group.id);
+}
 
-export function readablePoster(image, wide) {
-  const width = wide ? mediumWidth : posterHeight;
+function embeddedImage(file) {
+  const data = widgetArtwork['./artwork/' + file];
+  if (data) return Image.fromData(Data.fromBase64String(data.split(',')[1]));
+}
+
+function squareCover(image) {
+  const context = new DrawContext();
+  context.size = new Size(posterHeight, posterHeight);
+  const scale = Math.max(posterHeight / image.size.width, posterHeight / image.size.height);
+  const width = image.size.width * scale;
+  const height = image.size.height * scale;
+  context.drawImageInRect(image, new Rect((posterHeight - width) / 2, (posterHeight - height) / 2, width, height));
+
+  // Shade the edges where the labels sit, keeping the center of the cover in its original colors.
+  for (let y = 0; y < posterHeight; y++) {
+    const shade = Math.min(1, Math.max((66 - y) / 32, (92 - (posterHeight - 1 - y)) / 33));
+    if (shade <= 0) continue;
+    context.setFillColor(new Color('#000000', shade * .76));
+    context.fillRect(new Rect(0, y, posterHeight, 1));
+  }
+  return context.getImage();
+}
+
+function sideCover(image, background) {
+  const context = new DrawContext();
+  context.size = new Size(mediumWidth, posterHeight);
+  context.setFillColor(new Color(background));
+  context.fillRect(new Rect(0, 0, mediumWidth, posterHeight));
+  const scale = Math.min(292 / image.size.width, 230 / image.size.height);
+  const width = image.size.width * scale;
+  const height = image.size.height * scale;
+  context.drawImageInRect(image, new Rect(504 - width / 2, 140 - height / 2, width, height));
+  return context.getImage();
+}
+
+function readablePoster(image) {
+  const width = mediumWidth;
   const height = posterHeight;
   const context = new DrawContext();
   context.size = new Size(width, height);
@@ -89,10 +133,19 @@ function printPhoto(width, height, video, inks, threshold) {
   return canvas.toDataURL('image/png').split(',')[1];
 }
 
-export async function widgetPoster(source, wide) {
-  if (!source) return;
+async function downloadArtwork(source) {
+  try {
+    const request = new Request(source);
+    request.timeoutInterval = 3;
+    return await request.loadImage();
+  } catch {
+    return undefined;
+  }
+}
+
+async function downloadedPoster(source) {
   const files = FileManager.local();
-  const cache = files.joinPath(files.documentsDirectory(), 're-debut-poster-v1-' + (wide ? 'medium' : 'small') + '.json');
+  const cache = files.joinPath(files.documentsDirectory(), 're-debut-poster-v1-medium.json');
   try {
     if (files.fileExists(cache)) {
       const saved = JSON.parse(files.readString(cache));
@@ -105,15 +158,13 @@ export async function widgetPoster(source, wide) {
     // Recreate a missing or damaged cache entry from its original artwork.
   }
 
-  let image;
+  const image = await downloadArtwork(source);
+  if (!image) return;
   try {
-    const request = new Request(source);
-    request.timeoutInterval = 3;
-    image = await request.loadImage();
     const jpeg = Data.fromJPEG(image).toBase64String();
     const web = new WebView();
     await web.loadHTML('<img src="data:image/jpeg;base64,' + jpeg + '">');
-    const args = [wide ? mediumWidth : posterHeight, posterHeight, source.startsWith('https://i.ytimg.com/'), halftone];
+    const args = [mediumWidth, posterHeight, source.startsWith('https://i.ytimg.com/'), halftone];
     const png = await web.evaluateJavaScript(
       '(' + printPhoto.toString() + ')(...' + JSON.stringify(args) + ', ' + dotThreshold.toString() + ')');
     if (!png) return image;
@@ -126,4 +177,36 @@ export async function widgetPoster(source, wide) {
   } catch {
     return image;
   }
+}
+
+async function recordPoster(record, wide) {
+  if (!record) return;
+  const { id, artwork } = record;
+  if (wide && graphicDesigns[id]) {
+    const [file, background, ink] = graphicDesigns[id];
+    const image = embeddedImage(file + '-graphic.png');
+    if (image) return { image: sideCover(image, background), ink };
+  }
+  if (!artwork) return;
+  const debut = debutSources.get(artwork);
+  const solid = wide && solidBackgroundCovers[id];
+  if (!wide || solid) {
+    const image = (debut && embeddedImage(debut + '-cover.jpg')) || await downloadArtwork(artwork);
+    if (image) {
+      return solid ? { image: sideCover(image, solid.background), ink: solid.ink } :
+        { image: squareCover(image), ink: '#ffffff' };
+    }
+    return;
+  }
+  const bundled = debut && embeddedImage(debut + '-medium.jpg');
+  if (bundled) return { image: bundled };
+  const image = await downloadedPoster(artwork);
+  if (image) return { image: readablePoster(image) };
+}
+
+export async function widgetPoster(record, wide) {
+  const poster = await recordPoster(record, wide);
+  if (poster || !wide) return poster;
+  const image = embeddedImage('default-medium.jpg');
+  if (image) return { image };
 }

@@ -2,7 +2,7 @@ export type GraphicCover = { source: string; background: string; ink: string };
 
 const sources = import.meta.glob<string>('../assets/cover-graphics/*.svg', { eager: true, import: 'default', query: '?url' });
 // These covers are primarily lettering or emblems. The colors are sampled from the original assets.
-const designs: Readonly<Record<string, readonly [string, string, string]>> = {
+export const graphicDesigns: Readonly<Partial<Record<string, readonly [string, string, string]>>> = {
   "itzy-born-to-be": ["itzy-born-to-be", "#1e0d0c", "#e8655c"],
   "itzy-tunnel-vision": ["itzy-tunnel-vision", "#393735", "#bdbab8"],
   "itzy-boys-like-you": ["itzy-boys-like-you", "#010002", "#f7f8f7"],
@@ -16,7 +16,9 @@ const designs: Readonly<Record<string, readonly [string, string, string]>> = {
   "blackpink-jump": ["blackpink-jump", "#010101", "#fffcfd"],
 };
 
-export const graphicCovers: Readonly<Partial<Record<string, GraphicCover>>> = Object.fromEntries(
-  Object.entries(designs).map(([id, [file, background, ink]]) =>
-    [id, { source: sources['../assets/cover-graphics/' + file + '.svg'], background, ink }])
-);
+export function graphicCover(id: string): GraphicCover | undefined {
+  const design = graphicDesigns[id];
+  if (!design) return;
+  const [file, background, ink] = design;
+  return { source: sources['../assets/cover-graphics/' + file + '.svg'], background, ink };
+}

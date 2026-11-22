@@ -4,9 +4,9 @@ import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, use
 import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
   Clock3, Disc3, Download, Film, Globe2, Orbit, Pause, Play, Search, Settings2, Sparkles, UserRound } from 'lucide-react';
 import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
-import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
+import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, latestIllustratedRecord, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
-import { graphicCovers, type GraphicCover } from '../data/graphic-covers';
+import { graphicCover, type GraphicCover } from '../data/graphic-covers';
 import { solidBackgroundCovers, type SolidBackgroundCover } from '../data/solid-background-covers';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
@@ -53,7 +53,7 @@ function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: Jo
 }
 
 function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undefined {
-  const graphic = item ? graphicCovers[item.id] : undefined;
+  const graphic = item ? graphicCover(item.id) : undefined;
   const url = graphic ? undefined : item?.artwork;
   const [loadedUrl, setLoadedUrl] = useState<string>();
   useEffect(() => {
@@ -466,7 +466,7 @@ function App() {
   const current = saved.journey ? journeyView(saved.journey, now) : null;
   const today = current ? eventsBetween(current.from, current.date, artist.id) : [];
   // At higher speeds the current window may include several dates. Use the latest illustrated event.
-  const heroRecord = today.filter(item => item.artwork).at(-1);
+  const heroRecord = latestIllustratedRecord(today);
   const artwork = useHistoryArtwork(heroRecord);
   const [theme, setTheme] = useState(readTheme);
   useLayoutEffect(() => { document.documentElement.dataset.typeTheme = theme; }, [theme]);
