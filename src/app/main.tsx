@@ -173,44 +173,66 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
 
 function Calendar({ artist, journey, now, renderCard }: { artist: Group; journey: Journey | null; now: number; renderCard: (item: RecordItem, from?: string) => ReactNode }) {
   const current = journey ? journeyView(journey, now).date : artist.debut;
-  const [selected, setSelected] = useState(current);
-  const [month, setMonth] = useState(current.slice(0, 7));
+  const [selected, setSelected] = useState<string | null>(null);
+  const [viewedMonth, setViewedMonth] = useState<string | null>(null);
+  const month = viewedMonth ?? current.slice(0, 7);
   const first = month + '-01';
   const next = isoDay(dayNumber(month + '-28') + 4).slice(0, 7) + '-01';
   const dayCount = dayNumber(next) - dayNumber(first);
   const blanks = (new Date(first + 'T00:00:00Z').getUTCDay() + 6) % 7;
   const changeMonth = (amount: number) => {
     const target = amount > 0 ? next : addDays(first, -1);
-    setMonth(target.slice(0, 7));
-    setSelected(target.slice(0, 7) + '-01');
+    setViewedMonth(target.slice(0, 7));
+    setSelected(null);
   };
-  const records = journey && selected > current ? [] : eventsBetween(selected, selected, artist.id);
+  const reached = groupCatalog(artist.id).filter(item => item.precision === 'day' && item.date <= current);
+  const byDay = new Map<string, RecordItem[]>();
+  for (const item of reached) {
+    const entries = byDay.get(item.date);
+    if (entries) entries.push(item);
+    else byDay.set(item.date, [item]);
+  }
+  const records = selected ? byDay.get(selected) ?? [] : reached.reverse();
   return <>
     <Link className="back" to="/"><ChevronLeft size={18}/> 返回旅程</Link>
     <h1>历史日历</h1>
-    <div className="panel calendar">
-      <div className="calendar-head">
-        <button className="icon-button" aria-label="上个月" disabled={month <= '1900-01'} onClick={() => changeMonth(-1)}><ChevronLeft/></button>
-        <h2><time dateTime={month}>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</time></h2>
-        <button className="icon-button" aria-label="下个月" disabled={month >= '9999-11'} onClick={() => changeMonth(1)}><ChevronRight/></button>
+    <div className="calendar-layout">
+      <div className="panel calendar">
+        <div className="calendar-head">
+          <button className="icon-button" aria-label="上个月" disabled={month <= '1900-01'} onClick={() => changeMonth(-1)}><ChevronLeft/></button>
+          <h2><time dateTime={month}>{month.slice(0, 4)} 年 {Number(month.slice(5))} 月</time></h2>
+          <button className="icon-button" aria-label="下个月" disabled={month >= '9999-11'} onClick={() => changeMonth(1)}><ChevronRight/></button>
+        </div>
+        <button className="secondary calendar-today" onClick={() => { setViewedMonth(null); setSelected(null); }}>回到当前历史日</button>
+        <div className="calendar-grid">
+          {['一', '二', '三', '四', '五', '六', '日'].map(day => <span key={day} className="metadata">{day}</span>)}
+          {Array.from({ length: blanks }, (_, i) => <span key={'blank' + i}/>)}
+          {Array.from({ length: dayCount }, (_, i) => {
+            const date = addDays(first, i);
+            const dayItems = byDay.get(date) ?? [];
+            const dayCover = dayItems.find(item => item.artwork);
+            return <button key={date} aria-label={viewDate(date, ' ') + (dayItems.length ? ' 有收录事件' : '')} aria-pressed={selected === date}
+              aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}><span>{i + 1}</span>{dayCover && <Artwork item={dayCover} className="day-art"/>}{dayItems.length > 0 && <i/>}</button>;
+          })}
+        </div>
       </div>
-      <button className="secondary calendar-today" onClick={() => { setMonth(current.slice(0, 7)); setSelected(current); }}>回到当前历史日</button>
-      <div className="calendar-grid">
-        {['一', '二', '三', '四', '五', '六', '日'].map(day => <span key={day} className="metadata">{day}</span>)}
-        {Array.from({ length: blanks }, (_, i) => <span key={'blank' + i}/>)}
-        {Array.from({ length: dayCount }, (_, i) => {
-          const date = addDays(first, i);
-          const dayItems = !journey || date <= current ? eventsBetween(date, date, artist.id) : [];
-          const dayCover = dayItems.find(item => item.artwork);
-          return <button key={date} aria-label={viewDate(date, ' ') + (dayItems.length ? ' 有收录事件' : '')} aria-pressed={selected === date}
-            aria-current={date === current ? 'date' : undefined} onClick={() => setSelected(date)}><span>{i + 1}</span>{dayCover && <Artwork item={dayCover} className="day-art"/>}{dayItems.length > 0 && <i/>}</button>;
-        })}
-      </div>
+      <section className="calendar-activities" aria-labelledby="calendar-activities-title">
+        <div className="section-title history-heading">
+          <div>
+            <h2 id="calendar-activities-title">{selected
+              ? <time dateTime={selected}>{viewDate(selected)}</time>
+              : '已走过的活动'}</h2>
+            <p className="metadata calendar-summary" aria-live="polite">
+              {!selected && <>截至 <time dateTime={current}>{viewDate(current)}</time> · </>}{records.length} 条
+            </p>
+          </div>
+          {selected && <button type="button" className="secondary" onClick={() => setSelected(null)}>查看全部</button>}
+        </div>
+        {records.length ? <div className="records">{records.map(item => renderCard(item, '/calendar'))}</div> :
+          <Empty>{selected && selected > current ? '旅程尚未到达这一天。' :
+            selected ? '这一天没有收录活动。' : '截至当前历史日，还没有收录活动。'}</Empty>}
+      </section>
     </div>
-    <section className="section"><h2><time dateTime={selected}>{viewDate(selected)}</time></h2>
-      {records.length ? <div className="records">{records.map(item => renderCard(item, '/calendar'))}</div> :
-        <Empty>{journey && selected > current ? '旅程尚未到达这一天。' : '这一天没有已收录的日级事件。'}</Empty>}
-    </section>
   </>;
 }
 

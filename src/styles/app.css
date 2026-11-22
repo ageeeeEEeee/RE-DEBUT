@@ -256,7 +256,9 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
 .import input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .import:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; }
 .danger { color: #98384d; }
-.calendar { max-width: 660px; margin-top: 18px; }
+.calendar-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
+.calendar-activities { min-width: 0; }
+.calendar-summary { margin-top: 4px; }
 .calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .calendar-today { margin: 12px 0 9px; }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
@@ -308,6 +310,7 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
   .release-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .release-facts dl div:first-child { grid-column: 1 / -1; }
   .calendar-grid { gap: 3px; }
+  .calendar-layout { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   .top, .nav, .cover .secondary, .cover .kicker { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
