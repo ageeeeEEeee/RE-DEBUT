@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { StrictMode, useEffect, useLayoutEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, ChevronLeft, ChevronRight, CircleDot,
@@ -6,6 +6,7 @@ import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, Chevr
 import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
 import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
+import { graphicCovers, type GraphicCover } from '../data/graphic-covers';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
@@ -29,16 +30,25 @@ function Badge({ children }: { children: ReactNode }) {
   return <span className="badge">{children}</span>;
 }
 
-function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: string; badge?: ReactNode }) {
-  return <section className={'cover' + (artwork ? ' cover--artwork' : '') + (badge ? ' cover--journey' : '')}>
-    {artwork ? <HistoryArtwork source={artwork}/> : <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
+type JourneyArtwork = { kind: 'photo'; source: string } | ({ kind: 'graphic' } & GraphicCover);
+
+function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode }) {
+  const variant = artwork?.kind === 'graphic' ? ' cover--graphic' : artwork ? ' cover--artwork' : '';
+  const colors = artwork?.kind === 'graphic'
+    ? { '--graphic-background': artwork.background, '--graphic-ink': artwork.ink } as CSSProperties
+    : undefined;
+  return <section className={'cover' + variant + (badge ? ' cover--journey' : '')} style={colors}>
+    {artwork?.kind === 'photo' && <HistoryArtwork source={artwork.source}/>}
+    {!artwork && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}</div>
+    {artwork?.kind === 'graphic' && <img className="cover-graphic" src={artwork.source} alt="" fetchPriority="high"/>}
   </section>;
 }
 
-function useHistoryArtwork(item: RecordItem | undefined) {
-  const url = item?.artwork;
+function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undefined {
+  const graphic = item ? graphicCovers[item.id] : undefined;
+  const url = graphic ? undefined : item?.artwork;
   const [loadedUrl, setLoadedUrl] = useState<string>();
   useEffect(() => {
     if (!url) return;
@@ -56,7 +66,7 @@ function useHistoryArtwork(item: RecordItem | undefined) {
   }, [url]);
 
   const loaded = url && loadedUrl === url ? url : undefined;
-  const palette = loaded && item ? artworkPalettes[item.id] : undefined;
+  const palette = (graphic || loaded) && item ? artworkPalettes[item.id] : undefined;
   useLayoutEffect(() => {
     if (!palette) return;
     const root = document.documentElement;
@@ -69,7 +79,8 @@ function useHistoryArtwork(item: RecordItem | undefined) {
       root.style.removeProperty('--history-saturation');
     };
   }, [palette]);
-  return loaded;
+  if (graphic) return { kind: 'graphic', ...graphic };
+  return loaded ? { kind: 'photo', source: loaded } : undefined;
 }
 
 function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {
@@ -122,7 +133,7 @@ function Empty({ children }: { children: ReactNode }) {
 
 function JourneyPage({ artist, saved, current, today, artwork, start, update, renderCard }: {
   artist: Group; saved: Saved; current: ReturnType<typeof journeyView> | null;
-  today: RecordItem[]; artwork?: string; start: (artist: Group) => void;
+  today: RecordItem[]; artwork?: JourneyArtwork; start: (artist: Group) => void;
   update: (journey: Journey) => void; renderCard: (item: RecordItem, from?: string) => ReactNode
 }) {
   const [selected, setSelected] = useState(artist);

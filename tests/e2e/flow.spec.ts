@@ -68,7 +68,7 @@ test('the journey shows its group mark and the calendar control expands around a
   await page.goto('./');
   await page.getByRole('button', { name: /SEVENTEEN/ }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
-  await expect(page.locator('.cover--artwork')).toBeVisible();
+  await expect(page.locator('.cover--graphic')).toBeVisible();
 
   const cover = page.locator('.cover--journey');
   const badge = cover.locator(':scope > .kicker');
@@ -270,6 +270,46 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   await expect(page.getByRole('button', { name: '恢复' })).toBeVisible();
   await expect(page.getByRole('button', { name: '取消收藏 THE STORY BEGINS' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('graphic covers use a solid sampled color and a right-side vector while portraits use halftone', async ({ page }) => {
+  await page.addInitScript(() => {
+    const journey = (groupId: string, start: string) => ({
+      groupId, start, segments: [{ at: Date.now(), offset: 0, speed: 1, paused: true, clock: { timezone: 'UTC', boundary: 0 } }]
+    });
+    localStorage.setItem('re-debut:v1', JSON.stringify({
+      version: 1, groupId: 'itzy', marks: {}, journey: journey('itzy', '2024-01-08'),
+      otherJourneys: { blackpink: journey('blackpink', '2016-08-08'), ilife: journey('ilife', '2020-07-19') }
+    }));
+  });
+  await page.route(url => url.hostname !== '127.0.0.1', route =>
+    route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));
+  await page.goto('./');
+  const cover = page.locator('.cover--graphic');
+  const vector = cover.locator('img.cover-graphic');
+  const date = cover.locator('.date-heading');
+  await expect(date).toHaveAccessibleName('2024.01.08');
+  await expect(cover).toHaveCSS('background-color', 'rgb(30, 13, 12)');
+  await expect(cover).toHaveCSS('background-image', 'none');
+  await expect(date).toHaveCSS('color', 'rgb(232, 101, 92)');
+  await expect(vector).toHaveAttribute('src', /data:image\/svg\+xml|\b\.svg$/);
+  await expect(cover.locator('.cover-print-defs')).toHaveCount(0);
+
+  for (const width of [1224, 320]) {
+    await page.setViewportSize({ width, height: 780 });
+    const left = (await date.boundingBox())!;
+    const right = (await vector.boundingBox())!;
+    expect(right.x).toBeGreaterThan(left.x);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+
+  const groups = page.getByRole('combobox', { name: '切换团体' });
+  await groups.selectOption('blackpink');
+  await expect(cover).toHaveCSS('background-color', 'rgb(244, 167, 185)');
+  await expect(date).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await groups.selectOption('ilife');
+  await expect(page.locator('.cover--graphic')).toHaveCount(0);
+  await expect(page.locator('.cover--artwork .cover-print-defs')).toHaveCount(1);
 });
 
 test('the history artwork and theme follow the date, with defaults for failed or empty days', async ({ page }) => {
