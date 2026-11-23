@@ -173,6 +173,7 @@ footer svg { color: var(--accent); }
   background-image: var(--date-atlas);
   background-size: var(--date-atlas-size);
   background-repeat: no-repeat;
+  filter: var(--date-ink-shadow, none);
 }
 .painted-date-label {
   position: absolute;

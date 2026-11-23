@@ -7,12 +7,13 @@ export default function PaintedDateLine({ value, paint, alternate = false, divid
   alternate?: boolean;
   divider?: boolean;
 }) {
-  const { em, image, width, height, glyphHeight, palettes } = paint;
+  const { em, image, width, height, glyphHeight, palettes, shadow } = paint;
   const glyphs = palettes[alternate ? 1 : 0] ?? palettes[0];
   const characters = value + (divider ? '.' : '');
   const style = {
     '--date-atlas': 'url("' + image + '")',
     '--date-atlas-size': width / em + 'em ' + height / em + 'em',
+    '--date-ink-shadow': shadow ? 'drop-shadow(0 .034em .022em ' + shadow + ')' : undefined,
   } as CSSProperties;
   return <span className="painted-date-line" style={style}>
     <b className="painted-date-label">{value}</b>

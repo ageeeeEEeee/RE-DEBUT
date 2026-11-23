@@ -10,7 +10,7 @@
 
 字体库中的每条档案另有彩色 WOFF2。逐张复核标题的宽窄、笔画粗细、转角、倾斜和装饰。[封面处理配置](finishes.json)记录单色用墨，或描边、错位阴影、金属渐变、颗粒和格纹。双色标题的年份和月日分别使用相应配色。涉及两种字形的标题也分别保留笔画轮廓。
 
-纯色字体使用 COLR/CPAL。带纹理的字体使用 sbix，并保留基础 TrueType 轮廓。应用中的彩色细节在浏览器和 Scriptable 中用同源的透明字形图呈现。 [OpenType sbix 规范](https://learn.microsoft.com/en-us/typography/opentype/spec/sbix)
+纯色字体使用 COLR/CPAL。带纹理的字体使用 sbix，并保留基础 TrueType 轮廓。应用中的彩色细节在浏览器和 Scriptable 中用同源的透明字形图呈现。字面和边缘都接近封面底色时，日期会沿数字轮廓加柔影。 [OpenType sbix 规范](https://learn.microsoft.com/en-us/typography/opentype/spec/sbix)
 
 ## 重新生成
 

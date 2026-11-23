@@ -10,7 +10,7 @@ from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.sbixGlyph import Glyph
 from fontTools.ttLib.tables.sbixStrike import Strike
-from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/assets/fonts/cover-dates'
@@ -175,6 +175,68 @@ def read_color_glyphs(id, font, recipe):
     return [layer], top, em
 
 
+def linear_channel(value):
+    value /= 255
+    return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
+
+
+LINEAR = tuple(linear_channel(i) for i in range(256))
+
+
+def luminance(rgb):
+    r, g, b = rgb[:3]
+    return .2126 * LINEAR[r] + .7152 * LINEAR[g] + .0722 * LINEAR[b]
+
+
+def legibility_shadow(variants, background, em):
+    ink = ImageColor.getrgb(background)
+    surface = luminance(ink)
+    opaque = low = edges = low_edges = 0
+    for palette in variants:
+        for char, glyph in palette.items():
+            if char == '.':
+                continue
+            visible = glyph.getchannel('A').point(lambda coverage: 255 if coverage >= 186 else 0)
+            interior = visible.filter(ImageFilter.MinFilter(5 if em >= 168 else 3))
+            for rgba, coverage, inner in zip(glyph.getdata(), visible.getdata(), interior.getdata()):
+                if not coverage:
+                    continue
+                value = luminance(rgba)
+                close = (max(value, surface) + .05) / (min(value, surface) + .05) < 2.35
+                opaque += 1
+                low += close
+                if not inner:
+                    edges += 1
+                    low_edges += close
+    # A pale center with an existing contrasting outline can already be legible.
+    if not opaque or not edges or low / opaque < .60 or low_edges / edges < .52:
+        return None
+
+    anchor, opacity = ((22, 31, 52), 145) if surface >= .28 else ((238, 232, 251), 105)
+    color = tuple(round(channel * .19 + target * .81) for channel, target in zip(ink, anchor))
+    return (*color, opacity)
+
+
+def put_legibility_shadow(variants, shadow, em):
+    blur = em * .022
+    offset = round(em * .034)
+    side = ceil(blur * 2)
+    underneath = side + offset
+    painted = []
+    for palette in variants:
+        layer = {}
+        for char, glyph in palette.items():
+            canvas = Image.new('RGBA', (glyph.width + 2 * side, glyph.height + side + underneath))
+            mask = Image.new('L', canvas.size)
+            mask.paste(glyph.getchannel('A'), (side, side + offset))
+            mask = mask.filter(ImageFilter.GaussianBlur(blur)).point(lambda value: round(value * shadow[3] / 255))
+            put_color(canvas, shadow[:3], mask)
+            canvas.alpha_composite(glyph, (side, side))
+            layer[char] = canvas
+        painted.append(layer)
+    return painted
+
+
 def save_png(image, file, *, keep_colors=False):
     if not keep_colors:
         image = image.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
@@ -296,7 +358,12 @@ def build_finishes():
                     variants, baseline = render_glyphs(faces, recipe)
                     em = PPEM
                 atlases[id] = save_atlas(variants, atlas_dir / f'{id}.png', em, source_em=em, keep_colors=from_specimen)
-                widget_atlases[id] = save_atlas(variants, widget_dir / f'{id}.png', 68, source_em=em)
+                shadow = legibility_shadow(variants, backgrounds[id], em)
+                widget_glyphs = variants
+                if shadow:
+                    atlases[id]['shadow'] = '#' + bytes(shadow).hex()
+                    widget_glyphs = put_legibility_shadow(variants, shadow, em)
+                widget_atlases[id] = save_atlas(widget_glyphs, widget_dir / f'{id}.png', 68, source_em=em)
                 for asset_id in [id, *(alias for alias, target in config['aliases'].items() if target == id)]:
                     path = color_path(asset_id)
                     relative = Path(profiles[asset_id]['group']) / f'{asset_id}.png'

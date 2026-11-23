@@ -5,6 +5,7 @@ type Atlas = {
   width: number;
   height: number;
   glyphHeight: number;
+  shadow?: string;
   palettes: Record<string, number[]>[];
 };
 
