@@ -23,7 +23,7 @@ from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
-from build_date_finishes import build_finishes
+from build_date_finishes import build_finishes, open_color_lettering
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/assets/fonts/cover-dates'
@@ -90,6 +90,21 @@ def read_lettered(id, source):
     return recordings
 
 
+def read_color_outlines(id, period):
+    with open_color_lettering(id) as font:
+        glyphs = font.getGlyphSet()
+        cmap = font.getBestCmap()
+        recordings = {}
+        for char in DIGITS[:-1]:
+            pen = DecomposingRecordingPen(glyphs)
+            glyphs[cmap[ord(char)]].draw(pen)
+            recordings[char] = pen
+    dot = RecordingPen()
+    parse_path(period, dot)
+    recordings['.'] = dot
+    return recordings
+
+
 def read_source_numerals(profile, entry, cache):
     with source_font(entry, cache) as font:
         cache_location = {}
@@ -123,9 +138,12 @@ def bounds_of(recording, transform=(1, 0, 0, 1, 0, 0)):
 
 def build_face(id, profile, sources, cache):
     source = profile['source']
-    is_original = source in {'born', 'lettered'}
+    is_original = source in {'born', 'lettered', 'color-lettering'}
     if is_original:
-        recordings = read_lettered(id, source)
+        if source == 'color-lettering':
+            recordings = read_color_outlines(id, profile['periodOutline'])
+        else:
+            recordings = read_lettered(id, source)
         copyright_notice = 'RE:DEBUT contributors'
         license_name = 'MIT'
         license_url = 'https://github.com/ageeeeEEeee/RE-DEBUT/blob/main/LICENSE'

@@ -23,6 +23,10 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
+def open_color_lettering(id):
+    return TTFont(ASSETS / 'lettering' / f'{id}.woff2', recalcTimestamp=False)
+
+
 def put_color(canvas, color, mask):
     layer = Image.new('RGBA', canvas.size, color)
     layer.putalpha(mask)
@@ -109,14 +113,14 @@ def paint_glyph(char, face, metrics, recipe, colors):
     return canvas.resize((round(width / factor), round(height / factor)), Image.Resampling.LANCZOS)
 
 
-def render_glyphs(fonts, recipe):
+def render_glyphs(fonts, recipe, characters=GLYPHS):
     faces = []
     for font in fonts:
         data = BytesIO()
         font.flavor = None
         font.save(data)
         face = ImageFont.truetype(BytesIO(data.getvalue()), PPEM * SUPERSAMPLE)
-        faces.append((face, {char: face.getbbox(char, anchor='ls') for char in GLYPHS}))
+        faces.append((face, {char: face.getbbox(char, anchor='ls') for char in characters}))
     min_y = min(box[1] for _, bounds in faces for box in bounds.values())
     max_y = max(box[3] for _, bounds in faces for box in bounds.values())
     dx, dy, shadow_radius, _ = recipe['shadow']
@@ -127,20 +131,59 @@ def render_glyphs(fonts, recipe):
     variants = []
     for (face, bounds), colors in zip(faces, [recipe['fill'], recipe.get('alt')]):
         layer = {}
-        for char in GLYPHS:
+        for char in characters:
             metrics = (bounds[char], ceil(face.getlength(char)), pad, baseline, height)
             layer[char] = paint_glyph(char, face, metrics, recipe, colors)
         variants.append(layer)
     return variants, round(baseline / SUPERSAMPLE)
 
 
-def save_png(image, file):
-    image.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(file, format='PNG', optimize=True)
+def read_color_glyphs(id, font, recipe):
+    # Use the approved numerals' original bitmap pixels and side bearings.
+    with open_color_lettering(id) as lettering:
+        em = max(lettering['sbix'].strikes)
+        strike = lettering['sbix'].strikes[em]
+        cmap = lettering.getBestCmap()
+        units_to_pixels = em / lettering['head'].unitsPerEm
+        digits = {}
+        for char in GLYPHS[:-1]:
+            name = cmap[ord(char)]
+            tile = strike.glyphs[name]
+            outline = lettering['glyf'][name]
+            with Image.open(BytesIO(tile.imageData)) as image:
+                rgba = image.convert('RGBA')
+            left = tile.originOffsetX + round(outline.xMin * units_to_pixels)
+            bottom = tile.originOffsetY + round(outline.yMin * units_to_pixels)
+            advance = round(lettering['hmtx'][name][0] * units_to_pixels)
+            digits[char] = (rgba, left, bottom, advance)
+
+    # The specimens show numerals. Paint a matching period for calendar dates.
+    dots, dot_baseline = render_glyphs([font], recipe, '.')
+    dot = dots[0]['.']
+    scale = em / PPEM
+    dot = dot.resize((round(dot.width * scale), round(dot.height * scale)), Image.Resampling.LANCZOS)
+    digits['.'] = (dot, 0, round(dot_baseline * scale) - dot.height, dot.width)
+
+    top = max(bottom + image.height for image, _, bottom, _ in digits.values()) + 2
+    lower = min(bottom for _, _, bottom, _ in digits.values()) - 2
+    layer = {}
+    for char, (image, left, bottom, advance) in digits.items():
+        assert left >= 0, (id, char, left)
+        cell = Image.new('RGBA', (max(advance, left + image.width), top - lower))
+        cell.paste(image, (left, top - bottom - image.height))
+        layer[char] = cell
+    return [layer], top, em
 
 
-def save_atlas(variants, path, em):
-    if em != PPEM:
-        variants = [{char: glyph.resize((round(glyph.width * em / PPEM), round(glyph.height * em / PPEM)),
+def save_png(image, file, *, keep_colors=False):
+    if not keep_colors:
+        image = image.quantize(colors=128, method=Image.Quantize.FASTOCTREE)
+    image.save(file, format='PNG', optimize=True)
+
+
+def save_atlas(variants, path, em, *, source_em=PPEM, keep_colors=False):
+    if em != source_em:
+        variants = [{char: glyph.resize((round(glyph.width * em / source_em), round(glyph.height * em / source_em)),
                                          Image.Resampling.LANCZOS) for char, glyph in layer.items()}
                     for layer in variants]
     cell_width = max(glyph.width for layer in variants for glyph in layer.values()) + 2
@@ -156,7 +199,7 @@ def save_atlas(variants, path, em):
             sheet.paste(glyph, (x, y))
             row[char] = [x, y, glyph.width]
         glyphs.append(row)
-    save_png(sheet, path)
+    save_png(sheet, path, keep_colors=keep_colors)
     return {'em': em, 'width': sheet.width, 'height': sheet.height,
             'glyphHeight': cell_height, 'palettes': glyphs}
 
@@ -177,21 +220,21 @@ def save_flat_font(font, color, path):
     font.save(path)
 
 
-def save_color_font(font, glyphs, baseline, path):
+def save_color_font(font, glyphs, baseline, path, *, em=PPEM, keep_colors=False):
     # Raster strikes preserve gradients and print details. The outline table
     # provides glyphs for readers that display only monochrome TrueType outlines.
-    strike = Strike(ppem=PPEM, resolution=72)
+    strike = Strike(ppem=em, resolution=72)
     for char, image in glyphs.items():
         name = font.getBestCmap()[ord(char)]
         outline = font['glyf'][name]
         image_data = BytesIO()
-        save_png(image, image_data)
+        save_png(image, image_data, keep_colors=keep_colors)
         strike.glyphs[name] = Glyph(glyphName=name, graphicType='png ', imageData=image_data.getvalue(),
-                                    originOffsetX=-round(outline.xMin * PPEM / 1000),
-                                    originOffsetY=baseline - image.height - round(outline.yMin * PPEM / 1000))
-        font['hmtx'][name] = (round(image.width * 1000 / PPEM), outline.xMin)
+                                    originOffsetX=-round(outline.xMin * em / 1000),
+                                    originOffsetY=baseline - image.height - round(outline.yMin * em / 1000))
+        font['hmtx'][name] = (round(image.width * 1000 / em), outline.xMin)
     sbix = newTable('sbix')
-    sbix.strikes[PPEM] = strike
+    sbix.strikes[em] = strike
     font['sbix'] = sbix
     set_color_name(font, path.stem)
     font.flavor = 'woff2'
@@ -246,14 +289,19 @@ def build_finishes():
         with open_face(id) as font:
             with open_face(recipe.get('altFace', id)) as other:
                 faces = [font, other] if 'alt' in recipe else [font]
-                variants, baseline = render_glyphs(faces, recipe)
-                atlases[id] = save_atlas(variants, atlas_dir / f'{id}.png', PPEM)
-                widget_atlases[id] = save_atlas(variants, widget_dir / f'{id}.png', 68)
+                from_specimen = profiles[id]['source'] == 'color-lettering'
+                if from_specimen:
+                    variants, baseline, em = read_color_glyphs(id, font, recipe)
+                else:
+                    variants, baseline = render_glyphs(faces, recipe)
+                    em = PPEM
+                atlases[id] = save_atlas(variants, atlas_dir / f'{id}.png', em, source_em=em, keep_colors=from_specimen)
+                widget_atlases[id] = save_atlas(variants, widget_dir / f'{id}.png', 68, source_em=em)
                 for asset_id in [id, *(alias for alias, target in config['aliases'].items() if target == id)]:
                     path = color_path(asset_id)
                     relative = Path(profiles[asset_id]['group']) / f'{asset_id}.png'
                     save_specimen(variants, ASSETS / 'specimens' / relative, backgrounds[asset_id])
-                    save_color_font(font, variants[0], baseline, path)
+                    save_color_font(font, variants[0], baseline, path, em=em, keep_colors=from_specimen)
                     if 'alt' in recipe:
                         save_color_font(other, variants[1], baseline, path.with_stem(path.stem + '-alternate'))
     for file, data in [('painted-glyphs.json', atlases), ('painted-widget-glyphs.json', widget_atlases)]:

@@ -36,11 +36,16 @@ test('each illustrated catalog record has one cover transcription, numeric font,
 });
 
 test('all layered finishes have valid matching glyph sheets for web and widget', () => {
-  type Atlas = { width: number; height: number; glyphHeight: number; palettes: Record<string, number[]>[] };
+  type Atlas = { em: number; width: number; height: number; glyphHeight: number; palettes: Record<string, number[]>[] };
   type AtlasIndex = { aliases: Record<string, string>; atlases: Record<string, Atlas> };
   for (const [manifest, directory] of [['painted-glyphs.json', 'painted'], ['painted-widget-glyphs.json', 'painted-widget']]) {
     const index: AtlasIndex = JSON.parse(readAsset(manifest).toString('utf8'));
     for (const target of Object.values(index.aliases)) assert.ok(index.atlases[target], target);
+    for (const id of ['izna-handle-with-care', 'izna-set-the-tempo', 'ten']) {
+      assert.equal(readAsset('lettering/' + id + '.woff2').subarray(0, 4).toString(), 'wOF2', id);
+      assert.equal(index.atlases[id].em, directory === 'painted' ? 192 : 68, id);
+      assert.ok(index.atlases[id].glyphHeight < index.atlases[id].em, id);
+    }
     for (const [id, atlas] of Object.entries(index.atlases)) {
       const image = readAsset(directory + '/' + id + '.png');
       assert.equal(image.readUInt32BE(16), atlas.width, id);

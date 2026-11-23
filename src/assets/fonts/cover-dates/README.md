@@ -4,7 +4,7 @@
 
 [封面清单](covers.json)保存了每张封面的主体文字以及数字的字重、字宽、倾斜角度和字距。没有可辨识标题的封面会记录用于设计的图案。重复使用同一张封面的档案保留相同设计。
 
-《BORN TO BE》和《With YOU-th》的数字由样张重绘或描摹。[字形源文件](lettering)按项目 MIT 授权。其余字体从开源字形出发，按封面标题的笔画风格调整，属于为日期制作的演绎。它们沿用各自的 [上游授权与版权声明](licenses)，可在 [字体来源](sources.json)里找到固定版本。发布的网页和 Scriptable 脚本也附上字体授权。
+《BORN TO BE》和《With YOU-th》的数字由样张重绘或描摹。《Handle with Care》《Set the Tempo》和《TEN: The Story Goes On》直接使用各自数字样张的彩色原稿和轮廓，另有配套的日期小数点。[字形源文件](lettering)按项目 MIT 授权。其余字体从开源字形出发，按封面标题的笔画风格调整，属于为日期制作的演绎。它们沿用各自的 [上游授权与版权声明](licenses)，可在 [字体来源](sources.json)里找到固定版本。发布的网页和 Scriptable 脚本也附上字体授权。
 
 ## 彩色字形
 

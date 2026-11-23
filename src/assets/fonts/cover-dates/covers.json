@@ -487,11 +487,11 @@
     "group": "twice",
     "title": "TEN: The Story Goes On",
     "coverText": "THE STORY GOES ON",
-    "source": "cherrybombone",
-    "weight": 400,
-    "width": 0.91,
-    "tilt": 3,
-    "spacing": 38
+    "source": "color-lettering",
+    "width": 1,
+    "tilt": 0,
+    "spacing": 40,
+    "periodOutline": "M 30 10 L 148 10 L 177 31 L 199 130 L 177 155 L 54 155 L 27 137 L 6 34 Z"
   },
   "itzy-different": {
     "group": "itzy",
@@ -1327,21 +1327,21 @@
     "group": "izna",
     "title": "SET THE TEMPO",
     "coverText": "Set The Tempo",
-    "source": "greatvibes",
-    "weight": 400,
-    "width": 1.12,
-    "tilt": 8,
-    "spacing": 44
+    "source": "color-lettering",
+    "width": 1,
+    "tilt": 0,
+    "spacing": 40,
+    "periodOutline": "M 26 57 C 38 116 144 144 153 93 C 165 34 76 -9 36 10 Q 19 21 26 57 Z"
   },
   "izna-handle-with-care": {
     "group": "izna",
     "title": "HANDLE WITH CARE",
     "coverText": "HANDLE WITH CARE",
-    "source": "fredoka",
-    "weight": 720,
-    "width": 1.05,
-    "tilt": -3,
-    "spacing": 30
+    "source": "color-lettering",
+    "width": 1,
+    "tilt": 0,
+    "spacing": 40,
+    "periodOutline": "M 20 70 C 20 148 174 164 178 78 C 183 -7 17 -12 20 70 Z"
   },
   "izna-tour": {
     "group": "izna",
