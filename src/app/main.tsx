@@ -8,8 +8,7 @@ import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCat
 import { artworkPalettes } from '../data/artwork-palettes';
 import { coverDesigns, coverPatterns, defaultCoverDesign, type CoverDesign, type CoverPattern } from '../data/cover-designs';
 import { bundledCover, coverPatternAsset } from '../data/cover-assets';
-import { paintedDate } from '../data/painted-dates';
-import PaintedDateLine from './PaintedDateLine';
+import JourneyDate from './JourneyDate';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
@@ -41,20 +40,30 @@ type JourneyArtwork = {
   patternSource?: string;
 };
 
-function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode }) {
+function Cover({ children, artwork, badge, controls }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode; controls?: ReactNode }) {
+  const [dimensions, setDimensions] = useState<{ source: string; ratio: number }>();
+  const solid = Boolean(artwork?.source && !artwork.pattern);
+  const ratio = dimensions && dimensions.source === artwork?.source ? dimensions.ratio : 1;
   const colors: CSSProperties | undefined = artwork?.source ? {
     '--cover-background': artwork.design[0],
     '--cover-ink': artwork.design[1],
     backgroundImage: artwork.patternSource ? `url("${artwork.patternSource}")` : undefined,
-    '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined
+    '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined,
+    '--art-ratio': solid ? ratio : undefined
   } as CSSProperties : undefined;
-  return <section className={'cover' + (artwork?.source ? ' cover--original' : '') + (badge ? ' cover--journey' : '')} style={colors}
+  const poster = <section className={'cover' + (artwork?.source ? ' cover--original' : '') + (badge ? ' cover--journey' : '') + (solid ? ' cover--solid' : '')} style={colors}
+    data-wide-art={solid && ratio > 1.25 ? true : undefined}
     data-date-cover={artwork?.id} data-date-style={artwork?.design[2]} data-date-layout={artwork?.design[3]} data-pattern={artwork?.pattern?.mode}>
     {!artwork?.source && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
-    <div className="cover-content">{children}</div>
-    {artwork?.source && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"/>}
+    <div className="cover-content">{children}{!solid && controls}</div>
+    {artwork?.source && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"
+      onLoad={solid ? event => {
+        const image = event.currentTarget;
+        if (artwork.source && image.naturalHeight) setDimensions({ source: artwork.source, ratio: image.naturalWidth / image.naturalHeight });
+      } : undefined}/>}
   </section>;
+  return solid ? <div className="journey-poster" style={colors}>{poster}<div className="journey-poster-tools">{controls}</div></div> : poster;
 }
 
 function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undefined {
@@ -182,26 +191,19 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
     </section>
   </>;
   const journey = saved.journey;
-  const paint = artwork && paintedDate(artwork.id);
   const change = (options: Parameters<typeof changeJourney>[2]) => update(changeJourney(journey, Date.now(), options));
   const suggested = groupCatalog(artist.id).find(item => item.date < current.from && !saved.marks[item.id]?.watched);
   return <>
     <Cover artwork={artwork} badge={<>
       <GroupMark groupId={artist.id}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程
-    </>}>
-      <h1 className={paint ? 'date-heading date-heading--painted' : 'date-heading'} aria-label={dateLabel(current.date)}>
-        <time dateTime={current.date}>{paint ? <>
-          <PaintedDateLine value={current.date.slice(0, 4)} paint={paint} divider={artwork?.design[3] === 'inline'}/>
-          <PaintedDateLine value={dateLabel(current.date.slice(5))} paint={paint} alternate/>
-        </> : artwork ? <>
-          <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
-        </> : dateLabel(current.date)}</time>
-      </h1>
+    </>} controls={<>
       <p>{formatJourneyDay(current.day, '个历史日')} <span className="muted">·</span> {current.paused ? '已暂停' : '旅程进行中'}</p>
       <Link className="button secondary cover-calendar" to="/calendar" aria-label="历史日历">
         <span className="cover-calendar-icon" aria-hidden="true"><CalendarDays size={17}/></span>
         <span className="cover-calendar-label" aria-hidden="true">历史日历</span>
       </Link>
+    </>}>
+      <JourneyDate date={current.date} coverId={artwork?.id}/>
     </Cover>
     <section className="controls" aria-label="旅程控制">
       <div><Clock3 size={19} aria-hidden="true"/><strong>旅程速度</strong></div>

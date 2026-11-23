@@ -46,13 +46,13 @@ async function loadCover(source) {
 function paintPattern(context, id, width, height) {
   const pattern = coverPatterns[id];
   const image = pattern && decodeAsset(coverPatternAsset(id));
-  if (!image) return;
+  if (!image) return false;
   if (pattern.mode === 'field') {
     const scale = Math.max(width / image.size.width, height / image.size.height);
     const fieldWidth = image.size.width * scale;
     const fieldHeight = image.size.height * scale;
     context.drawImageInRect(image, new Rect((width - fieldWidth) / 2, (height - fieldHeight) / 2, fieldWidth, fieldHeight));
-    return;
+    return true;
   }
   const tileWidth = pattern.tileSize;
   const tileHeight = tileWidth * image.size.height / image.size.width;
@@ -61,6 +61,7 @@ function paintPattern(context, id, width, height) {
       context.drawImageInRect(image, new Rect(x, y, tileWidth, tileHeight));
     }
   }
+  return true;
 }
 
 function centeredCover(record, image, background, wide) {
@@ -69,7 +70,7 @@ function centeredCover(record, image, background, wide) {
   context.size = new Size(width, posterHeight);
   context.setFillColor(new Color(background));
   context.fillRect(new Rect(0, 0, width, posterHeight));
-  paintPattern(context, record.id, width, posterHeight);
+  const patterned = paintPattern(context, record.id, width, posterHeight);
 
   const heightLimit = wide ? 188 : 158;
   const scale = Math.min((wide ? 368 : 222) / image.size.width, heightLimit / image.size.height);
@@ -77,7 +78,7 @@ function centeredCover(record, image, background, wide) {
   const coverHeight = image.size.height * scale;
   const x = (width - coverWidth) / 2;
   const y = (posterHeight - coverHeight) / 2 - (wide ? 8 : 18);
-  const shadow = decodeAsset(shadowArtwork);
+  const shadow = patterned && decodeAsset(shadowArtwork);
   if (shadow) {
     const padding = wide ? 23 : 18;
     context.drawImageInRect(shadow, new Rect(x - padding, y - padding, coverWidth + padding * 2, coverHeight + padding * 2));

@@ -147,7 +147,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const small = await run('small', '预览小号');
   expect(small.images[1]?.source).toMatchObject({ paths: expect.arrayContaining([expect.any(MockPath)]), opaque: false });
   expect(small.shown?.backgroundImage).toMatchObject({
-    image: { format: 'jpeg' }, rect: { x: 79, y: 61, width: 158 }, fills: [{ hex: '#ffffff' }]
+    image: { format: 'jpeg' }, draws: [new Rect(79, 61, 158, 158)], fills: [{ hex: '#ffffff' }]
   });
 
   const start = journey('seventeen', '2015-05-26');
@@ -172,7 +172,9 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
 
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-20') }));
   const solid = await run('medium');
-  expect(solid.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#ffffff' }] });
+  expect(solid.shown?.backgroundImage).toMatchObject({
+    image: { format: 'jpeg' }, draws: [new Rect(244, 56, 188, 188)], fills: [{ hex: '#ffffff' }]
+  });
   files.set(statePath, JSON.stringify({ journey: journey('ilife', '2020-07-19') }));
   expect((await run('medium')).shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2024-11-25') }));
@@ -197,12 +199,14 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     expect(pinned.images).toHaveLength(2);
   }
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
-  const patterned = await run('small');
-  expect(patterned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
-  expect(patterned.shown?.backgroundImage).toMatchObject({
-    fills: [{ hex: '#c3d9ee' }],
-    draws: expect.arrayContaining([{ x: 48, y: 0, width: 48, height: 48 }])
-  });
+  for (const [size, shadow] of [['small', new Rect(61, 43, 194, 194)], ['medium', new Rect(221, 33, 234, 234)]] as const) {
+    const patterned = await run(size);
+    expect(patterned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
+    expect(patterned.shown?.backgroundImage).toMatchObject({
+      fills: [{ hex: '#c3d9ee' }],
+      draws: expect.arrayContaining([new Rect(48, 0, 48, 48), shadow])
+    });
+  }
   files.set(statePath, JSON.stringify({ journey: journey('itzy', '2024-01-08') }));
   const bornSmall = (await run('small')).images[1];
   const bornMedium = (await run('medium')).images[1];

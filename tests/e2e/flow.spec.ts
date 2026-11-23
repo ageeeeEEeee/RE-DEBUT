@@ -329,13 +329,24 @@ test('lettering, solid-background objects, and photos display the original cover
   expect(loaded).toBe(true);
   expect(yearRight).toBe(monthRight);
   await expect(original).toHaveAttribute('src', /^https:\/\/itzy\.jype\.com\/|itzy-born-to-be-.*\.jpg$|^data:image\/jpeg/);
-  await expect(original).not.toHaveCSS('box-shadow', 'none');
-
-  for (const width of [1224, 320]) {
+  await expect(cover).toHaveCSS('box-shadow', 'none');
+  await expect(original).toHaveCSS('box-shadow', 'none');
+  for (const width of [1224, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 780 });
-    const left = (await date.boundingBox())!;
-    const right = (await original.boundingBox())!;
-    expect(right.x).toBeGreaterThan(left.x);
+    const frame = (await cover.boundingBox())!;
+    const art = (await original.boundingBox())!;
+    expect(Math.abs(art.y - frame.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(art.y + art.height - frame.y - frame.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(art.x + art.width - frame.x - frame.width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(art.height - art.width)).toBeLessThanOrEqual(1); // The supplied test image is square.
+    const [year, monthDay] = await date.locator('time > span').evaluateAll(lines =>
+      lines.map(line => {
+        const rect = line.getBoundingClientRect();
+        return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+      }));
+    expect(year.width).toBeGreaterThan(year.height);
+    expect(monthDay.width).toBeGreaterThan(monthDay.height);
+    expect(Math.max(year.x + year.width, monthDay.x + monthDay.width)).toBeLessThanOrEqual(art.x + 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 
@@ -345,11 +356,17 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(cover).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(date).toHaveCSS('color', 'rgb(230, 159, 177)');
   await expect(cover).toHaveAttribute('data-date-layout', 'inline');
-  await expect(date.locator('time')).toHaveCSS('display', 'inline-grid');
   await expect(date.locator('.painted-date-divider')).toBeHidden();
+  const lines = date.locator('time > span');
+  const narrowYear = (await lines.first().boundingBox())!;
+  const narrowMonthDay = (await lines.last().boundingBox())!;
+  expect(narrowMonthDay.y).toBeGreaterThan(narrowYear.y + narrowYear.height * 0.75);
   await page.setViewportSize({ width: 1224, height: 780 });
-  await expect(date.locator('time')).toHaveCSS('display', 'inline-flex');
   await expect(date.locator('.painted-date-divider')).toBeVisible();
+  const wideYear = (await lines.first().boundingBox())!;
+  const wideMonthDay = (await lines.last().boundingBox())!;
+  expect(Math.abs(wideYear.y - wideMonthDay.y)).toBeLessThanOrEqual(1);
+  expect(wideMonthDay.x).toBeGreaterThanOrEqual(wideYear.x + wideYear.width - 1);
 
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await page.getByRole('searchbox').fill('THE ALBUM');
@@ -418,6 +435,20 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   })).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 
+  // This cover font has tall line metrics. Both rows must fit between the group badge and controls.
+  await jumpTo('MOONLIGHT SUNRISE');
+  await expect(date).toHaveAccessibleName('2023.01.20');
+  for (const width of [320, 1224]) {
+    await page.setViewportSize({ width, height: 780 });
+    await expect.poll(() => cover.evaluate(async panel => {
+      await document.fonts.ready;
+      const badge = panel.querySelector('.kicker')!.getBoundingClientRect();
+      const date = panel.querySelector('time')!.getBoundingClientRect();
+      const tools = panel.parentElement!.querySelector('.journey-poster-tools')!.getBoundingClientRect();
+      return date.top >= badge.bottom - 1 && date.bottom <= Math.min(tools.top, panel.getBoundingClientRect().bottom) + 1;
+    })).toBe(true);
+  }
+  await page.setViewportSize({ width: 320, height: 780 });
   await jumpTo('BETWEEN 1&2');
   await expect(image).toHaveAttribute('src', /BETWEEN/);
   await expect(cover).toHaveAttribute('data-pattern', 'field');
@@ -490,7 +521,7 @@ test('the history artwork and theme follow the date, with defaults for failed or
   const photo = poster.locator('.cover-original');
   await expect(photo).toHaveAttribute('src', /4582649138741/);
   await expect(photo).toHaveCSS('filter', 'none');
-  await expect(photo).not.toHaveCSS('box-shadow', 'none');
+  await expect(photo).toHaveCSS('box-shadow', 'none');
   const date = page.getByRole('heading', { name: '2024.04.17' });
   await expect(date.locator('time')).toHaveAttribute('datetime', '2024-04-17');
   await expect(date.locator('time span')).toHaveText(['2024', '04.17']);
@@ -509,6 +540,7 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await expect(page.getByRole('heading', { name: '2024.05.01' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'キスハグ侵略者!' })).toBeVisible();
   await expect(poster).toHaveAttribute('data-pattern', 'tile');
+  await expect(photo).not.toHaveCSS('box-shadow', 'none');
   await expect(photo).toHaveAttribute('src', /ilife-kiss-hug-.*\.jpg$|^data:image\/jpeg/);
 
   await page.clock.fastForward(day);
