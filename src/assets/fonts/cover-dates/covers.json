@@ -135,9 +135,9 @@
     "coverText": "FANCY / YOU",
     "source": "josefinsans",
     "weight": 480,
-    "width": 1.16,
+    "width": 1.2,
     "tilt": 0,
-    "spacing": 58
+    "spacing": 69
   },
   "happy-happy": {
     "group": "twice",
@@ -205,7 +205,7 @@
     "coverText": "Eyes wide open",
     "source": "bodonimoda",
     "weight": 660,
-    "width": 0.76,
+    "width": 0.72,
     "tilt": 0,
     "spacing": 34
   },
@@ -326,9 +326,9 @@
     "coverText": "BETWEEN 1&2",
     "source": "robotoslab",
     "weight": 900,
-    "width": 0.91,
-    "tilt": -3,
-    "spacing": 53
+    "width": 0.86,
+    "tilt": -7,
+    "spacing": 41
   },
   "moonlight": {
     "group": "twice",
@@ -347,9 +347,9 @@
     "source": "bodonimoda",
     "weight": 610,
     "italic": true,
-    "width": 0.98,
-    "tilt": 4,
-    "spacing": 43
+    "width": 1.02,
+    "tilt": 7,
+    "spacing": 36
   },
   "hare-hare": {
     "group": "twice",
@@ -428,9 +428,9 @@
     "coverText": "Strategy",
     "source": "archivo",
     "weight": 1000,
-    "width": 1.29,
-    "tilt": 3,
-    "spacing": 23
+    "width": 1.23,
+    "tilt": -2,
+    "spacing": 30
   },
   "ready-to-be-live": {
     "group": "twice",
@@ -529,9 +529,9 @@
     "coverText": "NOT SHY",
     "source": "cinzel",
     "weight": 690,
-    "width": 0.93,
-    "tilt": 0,
-    "spacing": 24
+    "width": 0.92,
+    "tilt": -2,
+    "spacing": 37
   },
   "itzy-guess-who": {
     "group": "itzy",
@@ -539,9 +539,9 @@
     "coverText": "GUE?? WHO",
     "source": "bodonimoda",
     "weight": 410,
-    "width": 0.96,
+    "width": 0.92,
     "tilt": 0,
-    "spacing": 24
+    "spacing": 43
   },
   "itzy-crazy-in-love": {
     "group": "itzy",
@@ -559,9 +559,9 @@
     "coverText": "CHECKMATE / SNEAKERS",
     "source": "bodonimoda",
     "weight": 710,
-    "width": 0.84,
+    "width": 0.78,
     "tilt": -6,
-    "spacing": 32
+    "spacing": 40
   },
   "itzy-boys-like-you": {
     "group": "itzy",
@@ -589,9 +589,9 @@
     "coverText": "KILL MY DOUBT",
     "source": "oswald",
     "weight": 700,
-    "width": 0.83,
-    "tilt": 0,
-    "spacing": 23
+    "width": 0.81,
+    "tilt": -2,
+    "spacing": 22
   },
   "itzy-born-to-be": {
     "group": "itzy",
@@ -629,9 +629,9 @@
     "coverText": "TUNNELVISION",
     "source": "anton",
     "weight": 400,
-    "width": 0.76,
+    "width": 0.72,
     "tilt": 0,
-    "spacing": 28
+    "spacing": 36
   },
   "itzy-motto": {
     "group": "itzy",
@@ -709,10 +709,10 @@
     "title": "Ice Cream (with Selena Gomez)",
     "coverText": "ICE Cream",
     "source": "fraunces",
-    "weight": 950,
-    "width": 1.05,
+    "weight": 1000,
+    "width": 1.16,
     "tilt": 0,
-    "spacing": 31
+    "spacing": 18
   },
   "blackpink-the-album": {
     "group": "blackpink",
@@ -730,19 +730,19 @@
     "coverText": "PINK VENOM",
     "source": "cinzel",
     "weight": 650,
-    "width": 1.04,
+    "width": 1.08,
     "tilt": 0,
-    "spacing": 53
+    "spacing": 73
   },
   "blackpink-born-pink": {
     "group": "blackpink",
     "title": "BORN PINK",
     "coverText": "BORN PINK",
     "source": "cinzel",
-    "weight": 540,
-    "width": 1.1,
+    "weight": 450,
+    "width": 0.94,
     "tilt": 0,
-    "spacing": 72
+    "spacing": 76
   },
   "blackpink-jump": {
     "group": "blackpink",
@@ -751,9 +751,9 @@
     "source": "barlowcondensed",
     "weight": 880,
     "italic": true,
-    "width": 0.86,
-    "tilt": 12,
-    "spacing": 26
+    "width": 0.94,
+    "tilt": 16,
+    "spacing": 28
   },
   "blackpink-deadline": {
     "group": "blackpink",
@@ -761,9 +761,9 @@
     "coverText": "DEADLINE",
     "source": "ebgaramond",
     "weight": 770,
-    "width": 1.07,
+    "width": 1.03,
     "tilt": 0,
-    "spacing": 82
+    "spacing": 91
   },
   "seventeen-debut": {
     "group": "seventeen",
@@ -771,9 +771,9 @@
     "coverText": "17 CARAT",
     "source": "orbitron",
     "weight": 560,
-    "width": 1.1,
-    "tilt": 1,
-    "spacing": 39
+    "width": 1.13,
+    "tilt": 0,
+    "spacing": 43
   },
   "seventeen-17-carat": {
     "group": "seventeen",
@@ -781,9 +781,9 @@
     "coverText": "17 CARAT",
     "source": "orbitron",
     "weight": 560,
-    "width": 1.1,
-    "tilt": 1,
-    "spacing": 39
+    "width": 1.13,
+    "tilt": 0,
+    "spacing": 43
   },
   "seventeen-boys-be": {
     "group": "seventeen",
@@ -842,7 +842,7 @@
     "source": "anton",
     "weight": 400,
     "width": 0.88,
-    "tilt": -2,
+    "tilt": -4,
     "spacing": 46
   },
   "seventeen-directors-cut": {
@@ -883,9 +883,9 @@
     "coverText": "An Ode",
     "source": "ebgaramond",
     "weight": 560,
-    "width": 1.09,
+    "width": 1.03,
     "tilt": 0,
-    "spacing": 34
+    "spacing": 40
   },
   "seventeen-heng-garae": {
     "group": "seventeen",
@@ -933,9 +933,9 @@
     "coverText": "Face the Sun",
     "source": "bodonimoda",
     "weight": 580,
-    "width": 0.83,
-    "tilt": -4,
-    "spacing": 28
+    "width": 0.86,
+    "tilt": -3,
+    "spacing": 36
   },
   "seventeen-sector-17": {
     "group": "seventeen",
@@ -1034,9 +1034,9 @@
     "coverText": "むげんだいすき",
     "source": "cherrybombone",
     "weight": 400,
-    "width": 1.03,
-    "tilt": 5,
-    "spacing": 44
+    "width": 1.07,
+    "tilt": 8,
+    "spacing": 32
   },
   "ilife-kimi-sen": {
     "group": "ilife",
@@ -1064,9 +1064,9 @@
     "coverText": "アイライフスターターパック",
     "source": "lilitaone",
     "weight": 400,
-    "width": 0.96,
-    "tilt": 5,
-    "spacing": 43
+    "width": 0.92,
+    "tilt": 10,
+    "spacing": 38
   },
   "ilife-booster-pack": {
     "group": "ilife",
@@ -1217,9 +1217,9 @@
     "coverText": "アイドルライフメガパック",
     "source": "titanone",
     "weight": 400,
-    "width": 1.05,
-    "tilt": -3,
-    "spacing": 53
+    "width": 1.1,
+    "tilt": -7,
+    "spacing": 36
   },
   "ilife-mega-pack": {
     "group": "ilife",
@@ -1227,9 +1227,9 @@
     "coverText": "アイドルライフメガパック",
     "source": "titanone",
     "weight": 400,
-    "width": 1.05,
-    "tilt": -3,
-    "spacing": 53
+    "width": 1.1,
+    "tilt": -7,
+    "spacing": 36
   },
   "ilife-aijo-get-more-dissonance": {
     "group": "ilife",
@@ -1287,11 +1287,11 @@
     "group": "izna",
     "title": "Not Just Pretty",
     "coverText": "NOT JUST Pretty / Mamma Mia!",
-    "source": "pinyonscript",
-    "weight": 400,
-    "width": 1.02,
-    "tilt": 7,
-    "spacing": 46
+    "source": "bodonimoda",
+    "weight": 650,
+    "width": 1.06,
+    "tilt": -4,
+    "spacing": 50
   },
   "izna-fancon": {
     "group": "izna",
@@ -1337,11 +1337,11 @@
     "group": "izna",
     "title": "HANDLE WITH CARE",
     "coverText": "HANDLE WITH CARE",
-    "source": "rubikbubbles",
-    "weight": 400,
-    "width": 1.09,
-    "tilt": -1,
-    "spacing": 49
+    "source": "fredoka",
+    "weight": 720,
+    "width": 1.05,
+    "tilt": -3,
+    "spacing": 30
   },
   "izna-tour": {
     "group": "izna",

@@ -1,0 +1,1431 @@
+{
+  "aliases": {
+    "ilife-megalife-live": "ilife-mega-pack",
+    "seventeen-debut": "seventeen-17-carat"
+  },
+  "covers": {
+    "blackpink-born-pink": {
+      "description": "银灰刻面与石墨细影",
+      "fill": [
+        "#6b6c72",
+        "#41434a",
+        "#7d7e85",
+        "#373940"
+      ],
+      "outline": [
+        [
+          0.8,
+          "#55565b"
+        ]
+      ],
+      "shadow": [
+        1.8,
+        2.6,
+        0.6,
+        "#98989b"
+      ],
+      "highlight": "#fbfafa",
+      "texture": "metal"
+    },
+    "blackpink-ice-cream": {
+      "description": "奶油白和糖果粉、深色细描边与立体投影",
+      "fill": [
+        "#fffefa",
+        "#fff5ec",
+        "#fff1ed"
+      ],
+      "alt": [
+        "#ffdade",
+        "#f49cae",
+        "#ef839f"
+      ],
+      "outline": [
+        [
+          1.8,
+          "#2c141b"
+        ]
+      ],
+      "shadow": [
+        4,
+        5,
+        2.4,
+        "#2c141b"
+      ],
+      "highlight": "#ffffff",
+      "texture": "gloss",
+      "altFace": "the-feels"
+    },
+    "ilife-mugen-daisuki": {
+      "description": "莓红填色、厚奶白描边与玫红底影",
+      "fill": [
+        "#d15a83",
+        "#bc3664",
+        "#a52b59"
+      ],
+      "outline": [
+        [
+          3.4,
+          "#fff7ef"
+        ],
+        [
+          4.4,
+          "#db8ca4"
+        ]
+      ],
+      "shadow": [
+        2.5,
+        4,
+        3.2,
+        "#743449"
+      ],
+      "highlight": "#ffafc8",
+      "texture": "gloss"
+    },
+    "ilife-ilife-starter-pack": {
+      "description": "玫粉亮片、奶白描边和粉色印刷阴影",
+      "fill": [
+        "#ed82b8",
+        "#cf4f90",
+        "#b43e78"
+      ],
+      "outline": [
+        [
+          3.7,
+          "#fff9ed"
+        ],
+        [
+          4.7,
+          "#f0a3c8"
+        ]
+      ],
+      "shadow": [
+        2.6,
+        4.2,
+        3.3,
+        "#9a3c6d"
+      ],
+      "highlight": "#ffe3f4",
+      "texture": "glitter"
+    },
+    "ilife-mega-pack": {
+      "description": "珊瑚粉与湖蓝格纹、奶黄和紫蓝多层描边",
+      "fill": [
+        "#f892bb",
+        "#ec74aa",
+        "#e251a0"
+      ],
+      "alt": [
+        "#a9edff",
+        "#63d7f0",
+        "#74b4ed"
+      ],
+      "outline": [
+        [
+          2.8,
+          "#fff1a1"
+        ],
+        [
+          5.2,
+          "#43388b"
+        ],
+        [
+          6.4,
+          "#b7a3f7"
+        ]
+      ],
+      "shadow": [
+        2.8,
+        4.5,
+        4.3,
+        "#453184"
+      ],
+      "highlight": "#fffdf5",
+      "texture": "checker",
+      "altFace": "ilife-kiss-hug"
+    },
+    "ilife-idol-life-starter-pack": {
+      "description": "烟粉与紫灰细纹、奶白贴纸边",
+      "fill": [
+        "#cc90b2",
+        "#a3648f",
+        "#834369"
+      ],
+      "outline": [
+        [
+          3.2,
+          "#fff6f6"
+        ],
+        [
+          4.4,
+          "#8f5e83"
+        ]
+      ],
+      "shadow": [
+        2,
+        3.5,
+        3.2,
+        "#643e60"
+      ],
+      "highlight": "#ffe2f2",
+      "texture": "glitter"
+    },
+    "ilife-booster-pack": {
+      "description": "蜜桃粉和电紫的贴纸描边",
+      "fill": [
+        "#f6aecb",
+        "#ec78b1",
+        "#dc559a"
+      ],
+      "alt": [
+        "#daacef",
+        "#b88def",
+        "#9172e2"
+      ],
+      "outline": [
+        [
+          2.7,
+          "#fff9f5"
+        ],
+        [
+          4.3,
+          "#8e5abc"
+        ]
+      ],
+      "shadow": [
+        2.1,
+        3.2,
+        3.2,
+        "#69549b"
+      ],
+      "highlight": "#fff5ff",
+      "texture": "gloss"
+    },
+    "ilife-extra-pack": {
+      "description": "蜜桃粉、粉紫闪光和柔白描边",
+      "fill": [
+        "#f8acd2",
+        "#e172b2",
+        "#bb418c"
+      ],
+      "alt": [
+        "#ddc5ff",
+        "#be94e8",
+        "#ab68d3"
+      ],
+      "outline": [
+        [
+          3.4,
+          "#fff8f5"
+        ],
+        [
+          4.5,
+          "#ce83b9"
+        ]
+      ],
+      "shadow": [
+        2,
+        3.6,
+        3.3,
+        "#885079"
+      ],
+      "highlight": "#ffeafa",
+      "texture": "glitter"
+    },
+    "ilife-kiss-hug": {
+      "description": "红粉描边、果冻高光和紫莓底影",
+      "fill": [
+        "#ffc2d9",
+        "#f487b7",
+        "#e6549e"
+      ],
+      "outline": [
+        [
+          2.7,
+          "#fff3cf"
+        ],
+        [
+          4,
+          "#bc3a84"
+        ]
+      ],
+      "shadow": [
+        3,
+        4,
+        3.4,
+        "#682b77"
+      ],
+      "highlight": "#fff7ee",
+      "texture": "gloss"
+    },
+    "ilife-cyclone-life": {
+      "description": "斜体橙粉与靛蓝层叠描边",
+      "fill": [
+        "#ffe2a4",
+        "#ff9b73",
+        "#f27387"
+      ],
+      "alt": [
+        "#b8c5f7",
+        "#8c82cf",
+        "#6456af"
+      ],
+      "outline": [
+        [
+          2.8,
+          "#fff8e6"
+        ],
+        [
+          4.5,
+          "#2d255f"
+        ]
+      ],
+      "shadow": [
+        3,
+        4,
+        3.6,
+        "#34254e"
+      ],
+      "highlight": "#fffceb",
+      "texture": "gloss"
+    },
+    "ilife-meromera": {
+      "description": "桃红到暖橙的斜体印刷渐变与柠檬黄描边",
+      "fill": [
+        "#ffadd1",
+        "#ee529a",
+        "#ec915a"
+      ],
+      "outline": [
+        [
+          2.7,
+          "#ffe9a2"
+        ],
+        [
+          4.2,
+          "#a22c70"
+        ]
+      ],
+      "shadow": [
+        3,
+        4,
+        3.4,
+        "#7c2866"
+      ],
+      "highlight": "#fff1bc",
+      "texture": "gloss"
+    },
+    "ilife-nobishiro-glitter": {
+      "description": "水蓝亮片、柔紫描边和奶白高光",
+      "fill": [
+        "#bee7ff",
+        "#81c4f6",
+        "#70addf"
+      ],
+      "outline": [
+        [
+          2.5,
+          "#fff8f8"
+        ],
+        [
+          4.3,
+          "#9574bb"
+        ]
+      ],
+      "shadow": [
+        2.5,
+        3,
+        3.2,
+        "#685591"
+      ],
+      "highlight": "#fff6fd",
+      "texture": "glitter"
+    },
+    "ilife-kyawapoppindoo": {
+      "description": "糖果色渐变、奶油描边和深紫阴影",
+      "fill": [
+        "#fff9c8",
+        "#fbc882",
+        "#f9a0bb"
+      ],
+      "alt": [
+        "#dbfaff",
+        "#a4dcef",
+        "#8da5f3"
+      ],
+      "outline": [
+        [
+          2.8,
+          "#fffdf5"
+        ],
+        [
+          4,
+          "#78518d"
+        ]
+      ],
+      "shadow": [
+        2.7,
+        4,
+        3.3,
+        "#624476"
+      ],
+      "highlight": "#ffffff",
+      "texture": "gloss"
+    },
+    "the-feels": {
+      "description": "玫红到草莓粉的连笔、粉白细线与桃红阴影",
+      "fill": [
+        "#f8a5cc",
+        "#eb78b5",
+        "#d94a9b"
+      ],
+      "outline": [
+        [
+          2.6,
+          "#fff1f6"
+        ],
+        [
+          3.7,
+          "#bd468b"
+        ]
+      ],
+      "shadow": [
+        2.3,
+        3.3,
+        3,
+        "#9b3b77"
+      ],
+      "highlight": "#fff8f9",
+      "texture": "gloss"
+    },
+    "itzy-boys-like-you": {
+      "description": "奶白粗字、黑色边线与复古错位投影",
+      "fill": [
+        "#fffefa",
+        "#fff6df",
+        "#ffe9d4"
+      ],
+      "outline": [
+        [
+          1.7,
+          "#251c2c"
+        ]
+      ],
+      "shadow": [
+        3.6,
+        5.4,
+        2.5,
+        "#251c2c"
+      ],
+      "highlight": "#ffffff",
+      "texture": "gloss"
+    },
+    "izna-handle-with-care": {
+      "description": "冰蓝软糖、乳白亮边与浅蓝立体阴影",
+      "fill": [
+        "#cbe5f7",
+        "#9ec5e6",
+        "#82aad4"
+      ],
+      "outline": [
+        [
+          2.5,
+          "#f7fcff"
+        ],
+        [
+          3.5,
+          "#789bc2"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.7,
+        3.2,
+        "#5875a7"
+      ],
+      "highlight": "#ffffff",
+      "texture": "gloss"
+    },
+    "lane-one": {
+      "description": "粉红圆角粗笔和奶白边",
+      "fill": [
+        "#d02e60",
+        "#a8184d"
+      ],
+      "outline": [
+        [
+          2.8,
+          "#fff3d9"
+        ],
+        [
+          4.2,
+          "#df7d98"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#913953"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "signal": {
+      "description": "斜切几何骨架和粉红细线",
+      "fill": [
+        "#ff95ad",
+        "#f15279"
+      ],
+      "outline": [
+        [
+          1.3,
+          "#ff9db7"
+        ],
+        [
+          2.8,
+          "#4d233f"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#71324f"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "wire"
+    },
+    "merry-happy": {
+      "description": "细长花体和金箔刻线",
+      "fill": [
+        "#ffedb4",
+        "#cda76c",
+        "#fff4c8"
+      ],
+      "outline": [
+        [
+          0.8,
+          "#584716"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#382915"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "summer-nights": {
+      "description": "粗斜手写、沙金颗粒",
+      "fill": [
+        "#f5d583",
+        "#b88745",
+        "#ffe1a2"
+      ],
+      "outline": [
+        [
+          0.9,
+          "#3b2410"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#4d2d16"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "year-of-yes": {
+      "description": "高反差长连笔、暖金墨",
+      "fill": [
+        "#fff0bb",
+        "#c39656",
+        "#fff2bf"
+      ],
+      "outline": [
+        [
+          0.6,
+          "#59381b"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#46250e"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "fancy-you": {
+      "description": "宽几何轮廓、亮粉细线",
+      "fill": [
+        "#ec427b",
+        "#a82156"
+      ],
+      "outline": [
+        [
+          1.4,
+          "#fff2e5"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#7e304c"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "wire"
+    },
+    "feel-special": {
+      "description": "细长衬线、磨砂金箔",
+      "fill": [
+        "#f7df89",
+        "#b47f3f",
+        "#ffe7a0"
+      ],
+      "outline": [
+        [
+          0.65,
+          "#876333"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#3d2b11"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "more-and-more": {
+      "description": "尖端衬线与旧金色",
+      "fill": [
+        "#f6e0a9",
+        "#aa713e",
+        "#edc894"
+      ],
+      "outline": [
+        [
+          0.75,
+          "#7e5032"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#3c2210"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "cry-for-me": {
+      "description": "尖衬线血红磨纹",
+      "fill": [
+        "#c94c68",
+        "#7b1833",
+        "#ea6883"
+      ],
+      "outline": [
+        [
+          0.7,
+          "#6c2035"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#3a0915"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "between": {
+      "description": "剪贴大衬线、套印不齐与双色纸纹",
+      "fill": [
+        "#d15173",
+        "#b93655"
+      ],
+      "outline": [
+        [
+          0.9,
+          "#ebac6d"
+        ],
+        [
+          2.1,
+          "#261d23"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#3d3036"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain",
+      "alt": [
+        "#76b9cb",
+        "#348097"
+      ],
+      "altFace": "page-two"
+    },
+    "ready-to-be": {
+      "description": "宽斜衬线、冷银金属",
+      "fill": [
+        "#e5e8f7",
+        "#7f91bc",
+        "#cdd4e9"
+      ],
+      "outline": [
+        [
+          0.85,
+          "#607195"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#19263e"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "zone": {
+      "description": "宽字几何直笔和描边框",
+      "fill": [
+        "#c4e4db",
+        "#7aab9e"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#d1e7dc"
+        ],
+        [
+          1.85,
+          "#142623"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#152723"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "wire"
+    },
+    "i-got-you": {
+      "description": "飘带细衬线、浅金边",
+      "fill": [
+        "#7c6b3f",
+        "#8b7a49",
+        "#6e5e3f"
+      ],
+      "outline": [
+        [
+          0.8,
+          "#e7d8aa"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#b4a587"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "strategy": {
+      "description": "超宽重体、深红挤压底影",
+      "fill": [
+        "#ed4a44",
+        "#a01823"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#7d1024"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#5b0f22"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "ready-to-be-live": {
+      "description": "大斜笔画和淡紫金属亮面",
+      "fill": [
+        "#f9e8ff",
+        "#a87ada",
+        "#efe0fd"
+      ],
+      "outline": [
+        [
+          0.9,
+          "#8653a2"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#402164"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "enemy": {
+      "description": "粗方笔、朱红印刷颗粒",
+      "fill": [
+        "#fa5d47",
+        "#c42021"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#8c2118"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#591719"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "ten": {
+      "description": "跳跃胖字、橙金复古粗边",
+      "fill": [
+        "#ffd473",
+        "#ec8f36"
+      ],
+      "outline": [
+        [
+          1.5,
+          "#ffeab1"
+        ],
+        [
+          3.0,
+          "#532e1b"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#6c351e"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "itzy-icy": {
+      "description": "超厚横线与冷蓝冰面",
+      "fill": [
+        "#f4ffff",
+        "#d4ebfb",
+        "#abc5ea"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#51769f"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#486b9b"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "itzy-crazy-in-love": {
+      "description": "夸张马克笔、橙红和酸紫喷墨",
+      "fill": [
+        "#fa774c",
+        "#e23e45"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#7e242b"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#45213f"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain",
+      "alt": [
+        "#f3aaee",
+        "#b780dc"
+      ]
+    },
+    "itzy-checkmate": {
+      "description": "窄衬线对比斜手写、青蓝与酸黄",
+      "fill": [
+        "#7be5d4",
+        "#1587a7"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#2a4779"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#353059"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss",
+      "alt": [
+        "#f5f77d",
+        "#caab35"
+      ],
+      "altFace": "itzy-me"
+    },
+    "itzy-kill-my-doubt": {
+      "description": "狭长粗笔、蓝红套色",
+      "fill": [
+        "#ef4b59",
+        "#c32241"
+      ],
+      "outline": [
+        [
+          1.5,
+          "#2c1e56"
+        ],
+        [
+          2.6,
+          "#73a0cc"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#241b48"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "itzy-gold": {
+      "description": "横宽镂空调性、玫瑰银",
+      "fill": [
+        "#ffe9f5",
+        "#b44476",
+        "#faa5c2"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#bc4f7c"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#813c59"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "itzy-tunnel-vision": {
+      "description": "窄柱体、石灰颗粒和磨边",
+      "fill": [
+        "#ebede8",
+        "#9c9c9a"
+      ],
+      "outline": [
+        [
+          1.05,
+          "#545350"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#252423"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "blackpink-pink-venom": {
+      "description": "细衬线与玫红冷金属面",
+      "fill": [
+        "#fac0cd",
+        "#bb627f",
+        "#f7a1be"
+      ],
+      "outline": [
+        [
+          0.7,
+          "#692540"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#4e1730"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "blackpink-jump": {
+      "description": "宽斜线、粉色镜面和拉伸阴影",
+      "fill": [
+        "#fce6eb",
+        "#b44a6e",
+        "#fff6fa"
+      ],
+      "outline": [
+        [
+          1.3,
+          "#552441"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#2d1324"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "blackpink-deadline": {
+      "description": "疏朗尖衬线和玫色斑驳",
+      "fill": [
+        "#fbe6e9",
+        "#a5516d",
+        "#fac6d9"
+      ],
+      "outline": [
+        [
+          0.8,
+          "#6d2843"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#3f0f25"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "seventeen-17-carat": {
+      "description": "切角几何字、宝蓝银面",
+      "fill": [
+        "#1e387f",
+        "#13285e",
+        "#4361a4"
+      ],
+      "outline": [
+        [
+          0.8,
+          "#12214e"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#565d78"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "seventeen-teen-age": {
+      "description": "硬窄粗笔、磨损粉蓝印花",
+      "fill": [
+        "#efc2d2",
+        "#c67e9f"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#322a3b"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#413249"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain",
+      "alt": [
+        "#c2d5f1",
+        "#7d9bcf"
+      ]
+    },
+    "seventeen-face-the-sun": {
+      "description": "尖细衬线、浅压印对比墨黑",
+      "fill": [
+        "#4e4b4b",
+        "#2e2c2d",
+        "#4c4a49"
+      ],
+      "outline": [
+        [
+          0.55,
+          "#77716d"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#b8b5b2"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "seventeen-happy-burstday": {
+      "description": "叠重衬线、白墨碎片质地",
+      "fill": [
+        "#fffef5",
+        "#e0dfd6"
+      ],
+      "outline": [
+        [
+          1.0,
+          "#1b1a1b"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#373235"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "grain"
+    },
+    "ilife-hoshiiro-traveler-video": {
+      "description": "纤细斜笔和星金描边",
+      "fill": [
+        "#fff2b7",
+        "#d4a85a",
+        "#fff8bd"
+      ],
+      "outline": [
+        [
+          0.75,
+          "#795322"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#5d401c"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "ilife-kimi-sen": {
+      "description": "圆头斜笔、桃粉白边",
+      "fill": [
+        "#f77ebf",
+        "#d74691"
+      ],
+      "outline": [
+        [
+          2.7,
+          "#fff6f6"
+        ],
+        [
+          4.0,
+          "#a74b91"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#704477"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "ilife-critical-pretty": {
+      "description": "甜粉蓬松笔画和奶油描边",
+      "fill": [
+        "#f7bed9",
+        "#dd71a0"
+      ],
+      "outline": [
+        [
+          2.9,
+          "#fff4e0"
+        ],
+        [
+          4.2,
+          "#865674"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#83536d"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "ilife-my-hero": {
+      "description": "紫罗兰细花体和珍珠描边",
+      "fill": [
+        "#ccb4e6",
+        "#9275b7",
+        "#dbc9f0"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#fff5fe"
+        ],
+        [
+          2.4,
+          "#9776b2"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#745690"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "izna-sass": {
+      "description": "多角形窄粗体、冷银拉丝",
+      "fill": [
+        "#f5f6fe",
+        "#9fa8bc",
+        "#e1e3ef"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#464d61"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#202534"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "izna-beep": {
+      "description": "无字封面的心形边角、半透明莓红",
+      "fill": [
+        "#ff91bf",
+        "#f04478",
+        "#e92a67"
+      ],
+      "outline": [
+        [
+          2.3,
+          "#ffc8d9"
+        ],
+        [
+          3.1,
+          "#9f245b"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        3.2,
+        2.5,
+        "#972857"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    },
+    "izna-not-just-pretty": {
+      "description": "尖衬线和飘逸细连笔、双层红黑",
+      "fill": [
+        "#1b0b0a",
+        "#160807"
+      ],
+      "outline": [
+        [
+          0.65,
+          "#44130d"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#75240f"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal",
+      "alt": [
+        "#34201b",
+        "#170b08"
+      ],
+      "altFace": "izna-fancon"
+    },
+    "izna-fancon": {
+      "description": "弧线薄粗对照、暖金浮雕",
+      "fill": [
+        "#ffedb6",
+        "#af8552",
+        "#f4d7a0"
+      ],
+      "outline": [
+        [
+          1.1,
+          "#694735"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#5d3c36"
+      ],
+      "highlight": "#fff7e8",
+      "texture": "metal"
+    },
+    "izna-set-the-tempo": {
+      "description": "珍珠白连笔、玫紫下影",
+      "fill": [
+        "#fffdf9",
+        "#fce1ee"
+      ],
+      "outline": [
+        [
+          1.35,
+          "#af4273"
+        ]
+      ],
+      "shadow": [
+        1.4,
+        1.8,
+        0.6,
+        "#8d2b66"
+      ],
+      "highlight": "#fff4f2",
+      "texture": "gloss"
+    }
+  },
+  "flat": {
+    "story-begins": "#a1225a",
+    "page-two": "#086772",
+    "lane-two": "#1a0803",
+    "twice-jp": "#243562",
+    "twicetagram": "#154f7c",
+    "what-is-love": "#821645",
+    "wake-me-up": "#181818",
+    "yes-or-yes": "#aa1019",
+    "happy-happy": "#181710",
+    "breakthrough": "#f8f8f8",
+    "fanfare": "#181715",
+    "twice-three": "#181818",
+    "eyes-wide-open": "#303030",
+    "better": "#f8f8f9",
+    "kura-kura": "#171517",
+    "taste-of-love": "#173c87",
+    "perfect-world": "#f9f8f8",
+    "formula": "#141516",
+    "doughnut": "#171617",
+    "twice-four": "#204853",
+    "im-nayeon": "#141617",
+    "celebrate": "#f8f9f9",
+    "moonlight": "#000000",
+    "hare-hare": "#171717",
+    "with-you-th": "#fff0cc",
+    "na": "#181615",
+    "dive": "#000000",
+    "aboutzu": "#f9f9f9",
+    "twice-five": "#a73b06",
+    "this-is-for": "#171616",
+    "lil-fantasy": "#161616",
+    "itzy-different": "#000000",
+    "itzy-me": "#ffb259",
+    "itzy-not-shy": "#f8f8f8",
+    "itzy-guess-who": "#f7e9ff",
+    "itzy-cheshire": "#181718",
+    "itzy-born-to-be": "#e8655c",
+    "itzy-girls-will-be-girls": "#0c0e0e",
+    "itzy-motto": "#205b66",
+    "blackpink-square-one": "#191014",
+    "blackpink-square-two": "#f4a7b9",
+    "blackpink-as-if-its-your-last": "#171012",
+    "blackpink-square-up": "#361d2a",
+    "blackpink-kill-this-love": "#61243e",
+    "blackpink-how-you-like-that": "#f9f9f9",
+    "blackpink-the-album": "#f9a1b6",
+    "seventeen-boys-be": "#703444",
+    "seventeen-love-letter": "#8a3a57",
+    "seventeen-love-letter-repackage": "#161818",
+    "seventeen-going-seventeen": "#28241a",
+    "seventeen-al1": "#30241e",
+    "seventeen-directors-cut": "#384444",
+    "seventeen-you-make-my-day": "#302947",
+    "seventeen-you-made-my-dawn": "#2b365a",
+    "seventeen-an-ode": "#272536",
+    "seventeen-heng-garae": "#e9ac63",
+    "seventeen-semicolon": "#f6e9d9",
+    "seventeen-your-choice": "#181818",
+    "seventeen-attacca": "#fff1eb",
+    "seventeen-sector-17": "#155e30",
+    "seventeen-seventeenth-heaven": "#f9fafc",
+    "seventeen-fml": "#3b3b3b",
+    "seventeen-17-is-right-here": "#fafbfb",
+    "seventeen-spill-the-feels": "#f8f8f8",
+    "ilife-first-live": "#f8f8f8",
+    "ilife-debut": "#f8f8f8",
+    "ilife-love-code": "#f8f9f9",
+    "ilife-loml": "#f9f9f9",
+    "ilife-one-life": "#f8f8f8",
+    "ilife-to-be-alive": "#f9f9f9",
+    "ilife-brave-groove": "#181718",
+    "ilife-aijo-get-more-dissonance": "#f9f9f8",
+    "izna-n-a": "#231918",
+    "izna-sign": "#020101",
+    "izna-psycho": "#161414",
+    "izna-love-all": "#f9faf9",
+    "izna-tour": "#f9fafb"
+  }
+}

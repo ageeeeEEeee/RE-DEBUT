@@ -9,12 +9,28 @@
 .cover[data-date-cover="story-begins"] { --cover-date-face: "REDEBUT Cover Date story-begins"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date story-begins Color';
+  src: url('./color-typefaces/twice/story-begins.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="story-begins"] { --cover-date-face: "REDEBUT Cover Date story-begins Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date page-two';
   src: url('./typefaces/twice/page-two.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="page-two"] { --cover-date-face: "REDEBUT Cover Date page-two"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date page-two Color';
+  src: url('./color-typefaces/twice/page-two.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="page-two"] { --cover-date-face: "REDEBUT Cover Date page-two Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date lane-one';
@@ -33,6 +49,14 @@
 .cover[data-date-cover="lane-two"] { --cover-date-face: "REDEBUT Cover Date lane-two"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date lane-two Color';
+  src: url('./color-typefaces/twice/lane-two.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="lane-two"] { --cover-date-face: "REDEBUT Cover Date lane-two Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date signal';
   src: url('./typefaces/twice/signal.woff2') format('woff2');
   font-display: swap;
@@ -49,12 +73,28 @@
 .cover[data-date-cover="twice-jp"] { --cover-date-face: "REDEBUT Cover Date twice-jp"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date twice-jp Color';
+  src: url('./color-typefaces/twice/twice-jp.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="twice-jp"] { --cover-date-face: "REDEBUT Cover Date twice-jp Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date twicetagram';
   src: url('./typefaces/twice/twicetagram.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="twicetagram"] { --cover-date-face: "REDEBUT Cover Date twicetagram"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date twicetagram Color';
+  src: url('./color-typefaces/twice/twicetagram.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="twicetagram"] { --cover-date-face: "REDEBUT Cover Date twicetagram Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date merry-happy';
@@ -73,12 +113,28 @@
 .cover[data-date-cover="what-is-love"] { --cover-date-face: "REDEBUT Cover Date what-is-love"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date what-is-love Color';
+  src: url('./color-typefaces/twice/what-is-love.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="what-is-love"] { --cover-date-face: "REDEBUT Cover Date what-is-love Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date wake-me-up';
   src: url('./typefaces/twice/wake-me-up.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="wake-me-up"] { --cover-date-face: "REDEBUT Cover Date wake-me-up"; --cover-date-leading: 1.146; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date wake-me-up Color';
+  src: url('./color-typefaces/twice/wake-me-up.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="wake-me-up"] { --cover-date-face: "REDEBUT Cover Date wake-me-up Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date summer-nights';
@@ -95,6 +151,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="yes-or-yes"] { --cover-date-face: "REDEBUT Cover Date yes-or-yes"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date yes-or-yes Color';
+  src: url('./color-typefaces/twice/yes-or-yes.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="yes-or-yes"] { --cover-date-face: "REDEBUT Cover Date yes-or-yes Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date year-of-yes';
@@ -121,12 +185,28 @@
 .cover[data-date-cover="happy-happy"] { --cover-date-face: "REDEBUT Cover Date happy-happy"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date happy-happy Color';
+  src: url('./color-typefaces/twice/happy-happy.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="happy-happy"] { --cover-date-face: "REDEBUT Cover Date happy-happy Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date breakthrough';
   src: url('./typefaces/twice/breakthrough.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="breakthrough"] { --cover-date-face: "REDEBUT Cover Date breakthrough"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date breakthrough Color';
+  src: url('./color-typefaces/twice/breakthrough.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="breakthrough"] { --cover-date-face: "REDEBUT Cover Date breakthrough Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date feel-special';
@@ -153,12 +233,28 @@
 .cover[data-date-cover="fanfare"] { --cover-date-face: "REDEBUT Cover Date fanfare"; --cover-date-leading: 1.147; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date fanfare Color';
+  src: url('./color-typefaces/twice/fanfare.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="fanfare"] { --cover-date-face: "REDEBUT Cover Date fanfare Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date twice-three';
   src: url('./typefaces/twice/twice-three.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="twice-three"] { --cover-date-face: "REDEBUT Cover Date twice-three"; --cover-date-leading: 1.618; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date twice-three Color';
+  src: url('./color-typefaces/twice/twice-three.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="twice-three"] { --cover-date-face: "REDEBUT Cover Date twice-three Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date eyes-wide-open';
@@ -169,12 +265,28 @@
 .cover[data-date-cover="eyes-wide-open"] { --cover-date-face: "REDEBUT Cover Date eyes-wide-open"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date eyes-wide-open Color';
+  src: url('./color-typefaces/twice/eyes-wide-open.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="eyes-wide-open"] { --cover-date-face: "REDEBUT Cover Date eyes-wide-open Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date better';
   src: url('./typefaces/twice/better.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="better"] { --cover-date-face: "REDEBUT Cover Date better"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date better Color';
+  src: url('./color-typefaces/twice/better.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="better"] { --cover-date-face: "REDEBUT Cover Date better Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date cry-for-me';
@@ -193,6 +305,14 @@
 .cover[data-date-cover="kura-kura"] { --cover-date-face: "REDEBUT Cover Date kura-kura"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date kura-kura Color';
+  src: url('./color-typefaces/twice/kura-kura.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="kura-kura"] { --cover-date-face: "REDEBUT Cover Date kura-kura Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date taste-of-love';
   src: url('./typefaces/twice/taste-of-love.woff2') format('woff2');
   font-display: swap;
@@ -201,12 +321,28 @@
 .cover[data-date-cover="taste-of-love"] { --cover-date-face: "REDEBUT Cover Date taste-of-love"; --cover-date-leading: 1.191; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date taste-of-love Color';
+  src: url('./color-typefaces/twice/taste-of-love.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="taste-of-love"] { --cover-date-face: "REDEBUT Cover Date taste-of-love Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date perfect-world';
   src: url('./typefaces/twice/perfect-world.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="perfect-world"] { --cover-date-face: "REDEBUT Cover Date perfect-world"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date perfect-world Color';
+  src: url('./color-typefaces/twice/perfect-world.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="perfect-world"] { --cover-date-face: "REDEBUT Cover Date perfect-world Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date the-feels';
@@ -225,12 +361,28 @@
 .cover[data-date-cover="formula"] { --cover-date-face: "REDEBUT Cover Date formula"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date formula Color';
+  src: url('./color-typefaces/twice/formula.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="formula"] { --cover-date-face: "REDEBUT Cover Date formula Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date doughnut';
   src: url('./typefaces/twice/doughnut.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="doughnut"] { --cover-date-face: "REDEBUT Cover Date doughnut"; --cover-date-leading: 1.618; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date doughnut Color';
+  src: url('./color-typefaces/twice/doughnut.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="doughnut"] { --cover-date-face: "REDEBUT Cover Date doughnut Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date twice-four';
@@ -241,6 +393,14 @@
 .cover[data-date-cover="twice-four"] { --cover-date-face: "REDEBUT Cover Date twice-four"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date twice-four Color';
+  src: url('./color-typefaces/twice/twice-four.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="twice-four"] { --cover-date-face: "REDEBUT Cover Date twice-four Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date im-nayeon';
   src: url('./typefaces/twice/im-nayeon.woff2') format('woff2');
   font-display: swap;
@@ -249,12 +409,28 @@
 .cover[data-date-cover="im-nayeon"] { --cover-date-face: "REDEBUT Cover Date im-nayeon"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date im-nayeon Color';
+  src: url('./color-typefaces/twice/im-nayeon.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="im-nayeon"] { --cover-date-face: "REDEBUT Cover Date im-nayeon Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date celebrate';
   src: url('./typefaces/twice/celebrate.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="celebrate"] { --cover-date-face: "REDEBUT Cover Date celebrate"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date celebrate Color';
+  src: url('./color-typefaces/twice/celebrate.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="celebrate"] { --cover-date-face: "REDEBUT Cover Date celebrate Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date between';
@@ -273,6 +449,14 @@
 .cover[data-date-cover="moonlight"] { --cover-date-face: "REDEBUT Cover Date moonlight"; --cover-date-leading: 1.618; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date moonlight Color';
+  src: url('./color-typefaces/twice/moonlight.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="moonlight"] { --cover-date-face: "REDEBUT Cover Date moonlight Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date ready-to-be';
   src: url('./typefaces/twice/ready-to-be.woff2') format('woff2');
   font-display: swap;
@@ -287,6 +471,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="hare-hare"] { --cover-date-face: "REDEBUT Cover Date hare-hare"; --cover-date-leading: 1.618; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date hare-hare Color';
+  src: url('./color-typefaces/twice/hare-hare.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="hare-hare"] { --cover-date-face: "REDEBUT Cover Date hare-hare Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date zone';
@@ -313,12 +505,28 @@
 .cover[data-date-cover="with-you-th"] { --cover-date-face: "REDEBUT Cover Date with-you-th"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date with-you-th Color';
+  src: url('./color-typefaces/twice/with-you-th.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="with-you-th"] { --cover-date-face: "REDEBUT Cover Date with-you-th Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date na';
   src: url('./typefaces/twice/na.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="na"] { --cover-date-face: "REDEBUT Cover Date na"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date na Color';
+  src: url('./color-typefaces/twice/na.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="na"] { --cover-date-face: "REDEBUT Cover Date na Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date dive';
@@ -329,12 +537,28 @@
 .cover[data-date-cover="dive"] { --cover-date-face: "REDEBUT Cover Date dive"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date dive Color';
+  src: url('./color-typefaces/twice/dive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="dive"] { --cover-date-face: "REDEBUT Cover Date dive Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date aboutzu';
   src: url('./typefaces/twice/aboutzu.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="aboutzu"] { --cover-date-face: "REDEBUT Cover Date aboutzu"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aboutzu Color';
+  src: url('./color-typefaces/twice/aboutzu.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aboutzu"] { --cover-date-face: "REDEBUT Cover Date aboutzu Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date strategy';
@@ -361,12 +585,28 @@
 .cover[data-date-cover="twice-five"] { --cover-date-face: "REDEBUT Cover Date twice-five"; --cover-date-leading: 1.146; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date twice-five Color';
+  src: url('./color-typefaces/twice/twice-five.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="twice-five"] { --cover-date-face: "REDEBUT Cover Date twice-five Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date this-is-for';
   src: url('./typefaces/twice/this-is-for.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="this-is-for"] { --cover-date-face: "REDEBUT Cover Date this-is-for"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date this-is-for Color';
+  src: url('./color-typefaces/twice/this-is-for.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="this-is-for"] { --cover-date-face: "REDEBUT Cover Date this-is-for Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date enemy';
@@ -385,6 +625,14 @@
 .cover[data-date-cover="lil-fantasy"] { --cover-date-face: "REDEBUT Cover Date lil-fantasy"; --cover-date-leading: 1.038; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date lil-fantasy Color';
+  src: url('./color-typefaces/twice/lil-fantasy.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="lil-fantasy"] { --cover-date-face: "REDEBUT Cover Date lil-fantasy Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date ten';
   src: url('./typefaces/twice/ten.woff2') format('woff2');
   font-display: swap;
@@ -399,6 +647,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="itzy-different"] { --cover-date-face: "REDEBUT Cover Date itzy-different"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date itzy-different Color';
+  src: url('./color-typefaces/itzy/itzy-different.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-different"] { --cover-date-face: "REDEBUT Cover Date itzy-different Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date itzy-icy';
@@ -417,6 +673,14 @@
 .cover[data-date-cover="itzy-me"] { --cover-date-face: "REDEBUT Cover Date itzy-me"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date itzy-me Color';
+  src: url('./color-typefaces/itzy/itzy-me.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-me"] { --cover-date-face: "REDEBUT Cover Date itzy-me Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date itzy-not-shy';
   src: url('./typefaces/itzy/itzy-not-shy.woff2') format('woff2');
   font-display: swap;
@@ -425,12 +689,28 @@
 .cover[data-date-cover="itzy-not-shy"] { --cover-date-face: "REDEBUT Cover Date itzy-not-shy"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date itzy-not-shy Color';
+  src: url('./color-typefaces/itzy/itzy-not-shy.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-not-shy"] { --cover-date-face: "REDEBUT Cover Date itzy-not-shy Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date itzy-guess-who';
   src: url('./typefaces/itzy/itzy-guess-who.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="itzy-guess-who"] { --cover-date-face: "REDEBUT Cover Date itzy-guess-who"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date itzy-guess-who Color';
+  src: url('./color-typefaces/itzy/itzy-guess-who.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-guess-who"] { --cover-date-face: "REDEBUT Cover Date itzy-guess-who Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date itzy-crazy-in-love';
@@ -465,6 +745,14 @@
 .cover[data-date-cover="itzy-cheshire"] { --cover-date-face: "REDEBUT Cover Date itzy-cheshire"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date itzy-cheshire Color';
+  src: url('./color-typefaces/itzy/itzy-cheshire.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-cheshire"] { --cover-date-face: "REDEBUT Cover Date itzy-cheshire Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date itzy-kill-my-doubt';
   src: url('./typefaces/itzy/itzy-kill-my-doubt.woff2') format('woff2');
   font-display: swap;
@@ -479,6 +767,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="itzy-born-to-be"] { --cover-date-face: "REDEBUT Cover Date itzy-born-to-be"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date itzy-born-to-be Color';
+  src: url('./color-typefaces/itzy/itzy-born-to-be.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-born-to-be"] { --cover-date-face: "REDEBUT Cover Date itzy-born-to-be Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date itzy-gold';
@@ -497,6 +793,14 @@
 .cover[data-date-cover="itzy-girls-will-be-girls"] { --cover-date-face: "REDEBUT Cover Date itzy-girls-will-be-girls"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date itzy-girls-will-be-girls Color';
+  src: url('./color-typefaces/itzy/itzy-girls-will-be-girls.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-girls-will-be-girls"] { --cover-date-face: "REDEBUT Cover Date itzy-girls-will-be-girls Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date itzy-tunnel-vision';
   src: url('./typefaces/itzy/itzy-tunnel-vision.woff2') format('woff2');
   font-display: swap;
@@ -513,12 +817,28 @@
 .cover[data-date-cover="itzy-motto"] { --cover-date-face: "REDEBUT Cover Date itzy-motto"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date itzy-motto Color';
+  src: url('./color-typefaces/itzy/itzy-motto.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="itzy-motto"] { --cover-date-face: "REDEBUT Cover Date itzy-motto Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date blackpink-square-one';
   src: url('./typefaces/blackpink/blackpink-square-one.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="blackpink-square-one"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-one"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date blackpink-square-one Color';
+  src: url('./color-typefaces/blackpink/blackpink-square-one.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-square-one"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-one Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date blackpink-square-two';
@@ -529,12 +849,28 @@
 .cover[data-date-cover="blackpink-square-two"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-two"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date blackpink-square-two Color';
+  src: url('./color-typefaces/blackpink/blackpink-square-two.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-square-two"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-two Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date blackpink-as-if-its-your-last';
   src: url('./typefaces/blackpink/blackpink-as-if-its-your-last.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="blackpink-as-if-its-your-last"] { --cover-date-face: "REDEBUT Cover Date blackpink-as-if-its-your-last"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date blackpink-as-if-its-your-last Color';
+  src: url('./color-typefaces/blackpink/blackpink-as-if-its-your-last.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-as-if-its-your-last"] { --cover-date-face: "REDEBUT Cover Date blackpink-as-if-its-your-last Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date blackpink-square-up';
@@ -545,6 +881,14 @@
 .cover[data-date-cover="blackpink-square-up"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-up"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date blackpink-square-up Color';
+  src: url('./color-typefaces/blackpink/blackpink-square-up.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-square-up"] { --cover-date-face: "REDEBUT Cover Date blackpink-square-up Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date blackpink-kill-this-love';
   src: url('./typefaces/blackpink/blackpink-kill-this-love.woff2') format('woff2');
   font-display: swap;
@@ -553,12 +897,28 @@
 .cover[data-date-cover="blackpink-kill-this-love"] { --cover-date-face: "REDEBUT Cover Date blackpink-kill-this-love"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date blackpink-kill-this-love Color';
+  src: url('./color-typefaces/blackpink/blackpink-kill-this-love.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-kill-this-love"] { --cover-date-face: "REDEBUT Cover Date blackpink-kill-this-love Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date blackpink-how-you-like-that';
   src: url('./typefaces/blackpink/blackpink-how-you-like-that.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="blackpink-how-you-like-that"] { --cover-date-face: "REDEBUT Cover Date blackpink-how-you-like-that"; --cover-date-leading: 1.618; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date blackpink-how-you-like-that Color';
+  src: url('./color-typefaces/blackpink/blackpink-how-you-like-that.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-how-you-like-that"] { --cover-date-face: "REDEBUT Cover Date blackpink-how-you-like-that Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date blackpink-ice-cream';
@@ -575,6 +935,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="blackpink-the-album"] { --cover-date-face: "REDEBUT Cover Date blackpink-the-album"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date blackpink-the-album Color';
+  src: url('./color-typefaces/blackpink/blackpink-the-album.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="blackpink-the-album"] { --cover-date-face: "REDEBUT Cover Date blackpink-the-album Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date blackpink-pink-venom';
@@ -633,12 +1001,28 @@
 .cover[data-date-cover="seventeen-boys-be"] { --cover-date-face: "REDEBUT Cover Date seventeen-boys-be"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-boys-be Color';
+  src: url('./color-typefaces/seventeen/seventeen-boys-be.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-boys-be"] { --cover-date-face: "REDEBUT Cover Date seventeen-boys-be Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-love-letter';
   src: url('./typefaces/seventeen/seventeen-love-letter.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-love-letter"] { --cover-date-face: "REDEBUT Cover Date seventeen-love-letter"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-love-letter Color';
+  src: url('./color-typefaces/seventeen/seventeen-love-letter.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-love-letter"] { --cover-date-face: "REDEBUT Cover Date seventeen-love-letter Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-love-letter-repackage';
@@ -649,6 +1033,14 @@
 .cover[data-date-cover="seventeen-love-letter-repackage"] { --cover-date-face: "REDEBUT Cover Date seventeen-love-letter-repackage"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-love-letter-repackage Color';
+  src: url('./color-typefaces/seventeen/seventeen-love-letter-repackage.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-love-letter-repackage"] { --cover-date-face: "REDEBUT Cover Date seventeen-love-letter-repackage Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-going-seventeen';
   src: url('./typefaces/seventeen/seventeen-going-seventeen.woff2') format('woff2');
   font-display: swap;
@@ -657,12 +1049,28 @@
 .cover[data-date-cover="seventeen-going-seventeen"] { --cover-date-face: "REDEBUT Cover Date seventeen-going-seventeen"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-going-seventeen Color';
+  src: url('./color-typefaces/seventeen/seventeen-going-seventeen.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-going-seventeen"] { --cover-date-face: "REDEBUT Cover Date seventeen-going-seventeen Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-al1';
   src: url('./typefaces/seventeen/seventeen-al1.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-al1"] { --cover-date-face: "REDEBUT Cover Date seventeen-al1"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-al1 Color';
+  src: url('./color-typefaces/seventeen/seventeen-al1.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-al1"] { --cover-date-face: "REDEBUT Cover Date seventeen-al1 Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-teen-age';
@@ -681,12 +1089,28 @@
 .cover[data-date-cover="seventeen-directors-cut"] { --cover-date-face: "REDEBUT Cover Date seventeen-directors-cut"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-directors-cut Color';
+  src: url('./color-typefaces/seventeen/seventeen-directors-cut.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-directors-cut"] { --cover-date-face: "REDEBUT Cover Date seventeen-directors-cut Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-you-make-my-day';
   src: url('./typefaces/seventeen/seventeen-you-make-my-day.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-you-make-my-day"] { --cover-date-face: "REDEBUT Cover Date seventeen-you-make-my-day"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-you-make-my-day Color';
+  src: url('./color-typefaces/seventeen/seventeen-you-make-my-day.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-you-make-my-day"] { --cover-date-face: "REDEBUT Cover Date seventeen-you-make-my-day Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-you-made-my-dawn';
@@ -697,12 +1121,28 @@
 .cover[data-date-cover="seventeen-you-made-my-dawn"] { --cover-date-face: "REDEBUT Cover Date seventeen-you-made-my-dawn"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-you-made-my-dawn Color';
+  src: url('./color-typefaces/seventeen/seventeen-you-made-my-dawn.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-you-made-my-dawn"] { --cover-date-face: "REDEBUT Cover Date seventeen-you-made-my-dawn Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-an-ode';
   src: url('./typefaces/seventeen/seventeen-an-ode.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-an-ode"] { --cover-date-face: "REDEBUT Cover Date seventeen-an-ode"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-an-ode Color';
+  src: url('./color-typefaces/seventeen/seventeen-an-ode.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-an-ode"] { --cover-date-face: "REDEBUT Cover Date seventeen-an-ode Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-heng-garae';
@@ -713,12 +1153,28 @@
 .cover[data-date-cover="seventeen-heng-garae"] { --cover-date-face: "REDEBUT Cover Date seventeen-heng-garae"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-heng-garae Color';
+  src: url('./color-typefaces/seventeen/seventeen-heng-garae.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-heng-garae"] { --cover-date-face: "REDEBUT Cover Date seventeen-heng-garae Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-semicolon';
   src: url('./typefaces/seventeen/seventeen-semicolon.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-semicolon"] { --cover-date-face: "REDEBUT Cover Date seventeen-semicolon"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-semicolon Color';
+  src: url('./color-typefaces/seventeen/seventeen-semicolon.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-semicolon"] { --cover-date-face: "REDEBUT Cover Date seventeen-semicolon Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-your-choice';
@@ -729,12 +1185,28 @@
 .cover[data-date-cover="seventeen-your-choice"] { --cover-date-face: "REDEBUT Cover Date seventeen-your-choice"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-your-choice Color';
+  src: url('./color-typefaces/seventeen/seventeen-your-choice.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-your-choice"] { --cover-date-face: "REDEBUT Cover Date seventeen-your-choice Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-attacca';
   src: url('./typefaces/seventeen/seventeen-attacca.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-attacca"] { --cover-date-face: "REDEBUT Cover Date seventeen-attacca"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-attacca Color';
+  src: url('./color-typefaces/seventeen/seventeen-attacca.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-attacca"] { --cover-date-face: "REDEBUT Cover Date seventeen-attacca Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-face-the-sun';
@@ -753,12 +1225,28 @@
 .cover[data-date-cover="seventeen-sector-17"] { --cover-date-face: "REDEBUT Cover Date seventeen-sector-17"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-sector-17 Color';
+  src: url('./color-typefaces/seventeen/seventeen-sector-17.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-sector-17"] { --cover-date-face: "REDEBUT Cover Date seventeen-sector-17 Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-seventeenth-heaven';
   src: url('./typefaces/seventeen/seventeen-seventeenth-heaven.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-seventeenth-heaven"] { --cover-date-face: "REDEBUT Cover Date seventeen-seventeenth-heaven"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-seventeenth-heaven Color';
+  src: url('./color-typefaces/seventeen/seventeen-seventeenth-heaven.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-seventeenth-heaven"] { --cover-date-face: "REDEBUT Cover Date seventeen-seventeenth-heaven Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-fml';
@@ -769,6 +1257,14 @@
 .cover[data-date-cover="seventeen-fml"] { --cover-date-face: "REDEBUT Cover Date seventeen-fml"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-fml Color';
+  src: url('./color-typefaces/seventeen/seventeen-fml.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-fml"] { --cover-date-face: "REDEBUT Cover Date seventeen-fml Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-17-is-right-here';
   src: url('./typefaces/seventeen/seventeen-17-is-right-here.woff2') format('woff2');
   font-display: swap;
@@ -777,12 +1273,28 @@
 .cover[data-date-cover="seventeen-17-is-right-here"] { --cover-date-face: "REDEBUT Cover Date seventeen-17-is-right-here"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date seventeen-17-is-right-here Color';
+  src: url('./color-typefaces/seventeen/seventeen-17-is-right-here.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-17-is-right-here"] { --cover-date-face: "REDEBUT Cover Date seventeen-17-is-right-here Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date seventeen-spill-the-feels';
   src: url('./typefaces/seventeen/seventeen-spill-the-feels.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="seventeen-spill-the-feels"] { --cover-date-face: "REDEBUT Cover Date seventeen-spill-the-feels"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date seventeen-spill-the-feels Color';
+  src: url('./color-typefaces/seventeen/seventeen-spill-the-feels.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="seventeen-spill-the-feels"] { --cover-date-face: "REDEBUT Cover Date seventeen-spill-the-feels Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date seventeen-happy-burstday';
@@ -809,12 +1321,28 @@
 .cover[data-date-cover="ilife-first-live"] { --cover-date-face: "REDEBUT Cover Date ilife-first-live"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date ilife-first-live Color';
+  src: url('./color-typefaces/ilife/ilife-first-live.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-first-live"] { --cover-date-face: "REDEBUT Cover Date ilife-first-live Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date ilife-debut';
   src: url('./typefaces/ilife/ilife-debut.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="ilife-debut"] { --cover-date-face: "REDEBUT Cover Date ilife-debut"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ilife-debut Color';
+  src: url('./color-typefaces/ilife/ilife-debut.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-debut"] { --cover-date-face: "REDEBUT Cover Date ilife-debut Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date ilife-mugen-daisuki';
@@ -873,6 +1401,14 @@
 .cover[data-date-cover="ilife-love-code"] { --cover-date-face: "REDEBUT Cover Date ilife-love-code"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date ilife-love-code Color';
+  src: url('./color-typefaces/ilife/ilife-love-code.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-love-code"] { --cover-date-face: "REDEBUT Cover Date ilife-love-code Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date ilife-nobishiro-glitter';
   src: url('./typefaces/ilife/ilife-nobishiro-glitter.woff2') format('woff2');
   font-display: swap;
@@ -895,6 +1431,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="ilife-loml"] { --cover-date-face: "REDEBUT Cover Date ilife-loml"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ilife-loml Color';
+  src: url('./color-typefaces/ilife/ilife-loml.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-loml"] { --cover-date-face: "REDEBUT Cover Date ilife-loml Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date ilife-extra-pack';
@@ -921,12 +1465,28 @@
 .cover[data-date-cover="ilife-one-life"] { --cover-date-face: "REDEBUT Cover Date ilife-one-life"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date ilife-one-life Color';
+  src: url('./color-typefaces/ilife/ilife-one-life.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-one-life"] { --cover-date-face: "REDEBUT Cover Date ilife-one-life Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date ilife-to-be-alive';
   src: url('./typefaces/ilife/ilife-to-be-alive.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="ilife-to-be-alive"] { --cover-date-face: "REDEBUT Cover Date ilife-to-be-alive"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ilife-to-be-alive Color';
+  src: url('./color-typefaces/ilife/ilife-to-be-alive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-to-be-alive"] { --cover-date-face: "REDEBUT Cover Date ilife-to-be-alive Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date ilife-meromera';
@@ -943,6 +1503,14 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="ilife-brave-groove"] { --cover-date-face: "REDEBUT Cover Date ilife-brave-groove"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ilife-brave-groove Color';
+  src: url('./color-typefaces/ilife/ilife-brave-groove.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-brave-groove"] { --cover-date-face: "REDEBUT Cover Date ilife-brave-groove Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date ilife-my-hero';
@@ -985,6 +1553,14 @@
 .cover[data-date-cover="ilife-aijo-get-more-dissonance"] { --cover-date-face: "REDEBUT Cover Date ilife-aijo-get-more-dissonance"; --cover-date-leading: 1.620; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date ilife-aijo-get-more-dissonance Color';
+  src: url('./color-typefaces/ilife/ilife-aijo-get-more-dissonance.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ilife-aijo-get-more-dissonance"] { --cover-date-face: "REDEBUT Cover Date ilife-aijo-get-more-dissonance Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date izna-n-a';
   src: url('./typefaces/izna/izna-n-a.woff2') format('woff2');
   font-display: swap;
@@ -993,12 +1569,28 @@
 .cover[data-date-cover="izna-n-a"] { --cover-date-face: "REDEBUT Cover Date izna-n-a"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date izna-n-a Color';
+  src: url('./color-typefaces/izna/izna-n-a.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="izna-n-a"] { --cover-date-face: "REDEBUT Cover Date izna-n-a Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date izna-sign';
   src: url('./typefaces/izna/izna-sign.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="izna-sign"] { --cover-date-face: "REDEBUT Cover Date izna-sign"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date izna-sign Color';
+  src: url('./color-typefaces/izna/izna-sign.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="izna-sign"] { --cover-date-face: "REDEBUT Cover Date izna-sign Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date izna-sass';
@@ -1022,7 +1614,7 @@
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
-.cover[data-date-cover="izna-not-just-pretty"] { --cover-date-face: "REDEBUT Cover Date izna-not-just-pretty"; --cover-date-leading: 1.038; }
+.cover[data-date-cover="izna-not-just-pretty"] { --cover-date-face: "REDEBUT Cover Date izna-not-just-pretty"; --cover-date-leading: 0.940; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date izna-fancon';
@@ -1041,12 +1633,28 @@
 .cover[data-date-cover="izna-psycho"] { --cover-date-face: "REDEBUT Cover Date izna-psycho"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date izna-psycho Color';
+  src: url('./color-typefaces/izna/izna-psycho.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="izna-psycho"] { --cover-date-face: "REDEBUT Cover Date izna-psycho Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date izna-love-all';
   src: url('./typefaces/izna/izna-love-all.woff2') format('woff2');
   font-display: swap;
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="izna-love-all"] { --cover-date-face: "REDEBUT Cover Date izna-love-all"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date izna-love-all Color';
+  src: url('./color-typefaces/izna/izna-love-all.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="izna-love-all"] { --cover-date-face: "REDEBUT Cover Date izna-love-all Color"; }
 
 @font-face {
   font-family: 'REDEBUT Cover Date izna-set-the-tempo';
@@ -1071,3 +1679,11 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover[data-date-cover="izna-tour"] { --cover-date-face: "REDEBUT Cover Date izna-tour"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date izna-tour Color';
+  src: url('./color-typefaces/izna/izna-tour.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="izna-tour"] { --cover-date-face: "REDEBUT Cover Date izna-tour Color"; }

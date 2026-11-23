@@ -23,6 +23,8 @@ from fontTools.svgLib.path import parse_path
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont
 
+from build_date_finishes import build_finishes
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/assets/fonts/cover-dates'
 DIGITS = '0123456789.'
@@ -221,6 +223,7 @@ def specimen(font, path, background, ink):
 def build(cache):
     profiles = read_json(ASSETS / 'covers.json')
     sources = read_json(ASSETS / 'sources.json')
+    flat_finishes = read_json(ASSETS / 'finishes.json')['flat']
     design_file = (ROOT / 'src/data/cover-designs.ts').read_text(encoding='utf-8')
     designs = dict((id, (bg, ink)) for id, bg, ink in re.findall(r"'([\w-]+)': \['(#[\da-f]+)', '(#[\da-f]+)'", design_file))
     assert profiles.keys() == designs.keys()
@@ -252,10 +255,22 @@ def build(cache):
             "}\n"
             f'.cover[data-date-cover="{id}"] {{ --cover-date-face: "{family}"; --cover-date-leading: {leading:.3f}; }}'
         )
+        if id in flat_finishes:
+            color_family = family + ' Color'
+            css.append(
+                "@font-face {\n"
+                f"  font-family: '{color_family}';\n"
+                f"  src: url('./color-typefaces/{relative}.woff2') format('woff2');\n"
+                "  font-display: swap;\n"
+                "  unicode-range: U+002E, U+0030-0039;\n"
+                "}\n"
+                f'.cover--original[data-date-cover="{id}"] {{ --cover-date-face: "{color_family}"; }}'
+            )
     (ASSETS / 'faces.css').write_text('\n\n'.join(css) + '\n', encoding='utf-8')
     rows = (json.dumps(id) + ':' + json.dumps(value, separators=(',', ':')) for id, value in widget.items())
     (ASSETS / 'widget-outlines.json').write_text('{\n' + ',\n'.join(rows) + '\n}\n', encoding='utf-8')
     print(f'Built {len(profiles)} cover typefaces and specimens.')
+    build_finishes()
 
 
 if __name__ == '__main__':

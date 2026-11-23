@@ -1,0 +1,267 @@
+"""Produce the shared color-glyph atlases, specimens and downloadable sbix fonts."""
+from io import BytesIO
+import json
+from math import ceil
+from pathlib import Path
+from random import Random
+import re
+
+from fontTools.colorLib.builder import buildCOLR, buildCPAL
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables.sbixGlyph import Glyph
+from fontTools.ttLib.tables.sbixStrike import Strike
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'src/assets/fonts/cover-dates'
+GLYPHS = '0123456789.'
+PPEM = 120
+SUPERSAMPLE = 2
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def put_color(canvas, color, mask):
+    layer = Image.new('RGBA', canvas.size, color)
+    layer.putalpha(mask)
+    canvas.alpha_composite(layer)
+
+
+def gradient(size, colors, top, bottom):
+    width, height = size
+    stripe = Image.new('RGB', (1, height))
+    rgb = [ImageColor.getrgb(color) for color in colors]
+    pixels = stripe.load()
+    for y in range(height):
+        scale = max(0, min(len(rgb) - 1, (y - top) / max(1, bottom - top) * (len(rgb) - 1)))
+        left = min(len(rgb) - 2, int(scale))
+        mix = scale - left
+        pixels[0, y] = tuple(round(a + (b - a) * mix) for a, b in zip(rgb[left], rgb[left + 1]))
+    return stripe.resize((width, height)).convert('RGBA')
+
+
+def paint_texture(layer, kind, seed):
+    width, height = layer.size
+    detail = Image.new('RGBA', layer.size)
+    draw = ImageDraw.Draw(detail)
+    rng = Random(seed)
+    if kind == 'checker':
+        tile = 14
+        for y in range(-tile, height, tile):
+            for x in range(-tile, width, tile):
+                if (x // tile + y // tile) % 2 == 0:
+                    draw.polygon([(x, y + 4), (x + 7, y), (x + 14, y + 4), (x + 7, y + 9)], fill=(255, 255, 237, 85))
+    if kind in {'glitter', 'checker'}:
+        for index in range(max(12, width * height // (510 if kind == 'glitter' else 920))):
+            x, y = rng.randrange(width), rng.randrange(height)
+            radius = rng.choices([1, 2, 3], [6, 6, 1])[0]
+            draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=(255, 248, 243, rng.randrange(65, 175)))
+            if index % 21 == 0:
+                draw.polygon([(x, y - 7), (x + 2, y - 2), (x + 7, y), (x + 2, y + 2),
+                              (x, y + 7), (x - 2, y + 2), (x - 7, y), (x - 2, y - 2)], fill=(255, 253, 238, 222))
+    if kind == 'grain':
+        for _ in range(width * height // 92):
+            x, y = rng.randrange(width), rng.randrange(height)
+            tone = rng.choice((30, 230))
+            alpha = rng.randrange(45, 115)
+            draw.line((x, y, x + rng.randrange(1, 5), y), fill=(tone, tone, tone, alpha))
+    layer.alpha_composite(detail)
+
+
+def paint_glyph(char, face, metrics, recipe, colors):
+    bounds, advance, pad, baseline, height = metrics
+    left, top, right, bottom = bounds
+    x = pad - min(0, left)
+    width = max(right, advance) - min(0, left) + pad * 2
+    canvas = Image.new('RGBA', (width, height))
+
+    def mask(radius=0, dx=0, dy=0):
+        stencil = Image.new('L', canvas.size)
+        ImageDraw.Draw(stencil).text((x + dx, baseline + dy), char, font=face, anchor='ls',
+                                     fill=255, stroke_width=radius, stroke_fill=255)
+        return stencil
+
+    factor = SUPERSAMPLE
+    dx, dy, radius, shadow = recipe['shadow']
+    # Paint contact shadow and successively thinner outlines before the ink.
+    put_color(canvas, shadow, mask(round(radius * factor), round(dx * factor), round(dy * factor)))
+    for radius, color in reversed(recipe['outline']):
+        put_color(canvas, color, mask(round(radius * factor)))
+    full_body = mask()
+    body = full_body
+    if recipe['texture'] == 'wire' and char != '.':
+        inner = full_body
+        for dx, dy in [(-3, 0), (3, 0), (0, -3), (0, 3)]:
+            inner = ImageChops.darker(inner, mask(dx=dx, dy=dy))
+        body = ImageChops.subtract(full_body, inner)
+        put_color(canvas, colors[-1], inner.point(lambda value: value // 5))
+    fill = gradient(canvas.size, colors, baseline + top, baseline + bottom)
+    paint_texture(fill, recipe['texture'], ord(char))
+    fill.putalpha(body)
+    canvas.alpha_composite(fill)
+
+    # A narrow, translucent upper-left edge imitates the printed or molded rim.
+    rim = ImageChops.subtract(body, mask(dx=1 if recipe['texture'] == 'metal' else 2, dy=2))
+    rim = rim.point(lambda value: round(value * (.57 if recipe['texture'] == 'metal' else .67)))
+    put_color(canvas, recipe['highlight'], rim)
+    return canvas.resize((round(width / factor), round(height / factor)), Image.Resampling.LANCZOS)
+
+
+def render_glyphs(fonts, recipe):
+    faces = []
+    for font in fonts:
+        data = BytesIO()
+        font.flavor = None
+        font.save(data)
+        face = ImageFont.truetype(BytesIO(data.getvalue()), PPEM * SUPERSAMPLE)
+        faces.append((face, {char: face.getbbox(char, anchor='ls') for char in GLYPHS}))
+    min_y = min(box[1] for _, bounds in faces for box in bounds.values())
+    max_y = max(box[3] for _, bounds in faces for box in bounds.values())
+    dx, dy, shadow_radius, _ = recipe['shadow']
+    outer_radius = max(radius for radius, _ in recipe['outline'])
+    pad = ceil(max(outer_radius, max(abs(dx), abs(dy)) + shadow_radius) + 1) * SUPERSAMPLE
+    baseline = pad - min_y
+    height = max_y - min_y + 2 * pad
+    variants = []
+    for (face, bounds), colors in zip(faces, [recipe['fill'], recipe.get('alt')]):
+        layer = {}
+        for char in GLYPHS:
+            metrics = (bounds[char], ceil(face.getlength(char)), pad, baseline, height)
+            layer[char] = paint_glyph(char, face, metrics, recipe, colors)
+        variants.append(layer)
+    return variants, round(baseline / SUPERSAMPLE)
+
+
+def save_png(image, file):
+    image.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(file, format='PNG', optimize=True)
+
+
+def save_atlas(variants, path, em):
+    if em != PPEM:
+        variants = [{char: glyph.resize((round(glyph.width * em / PPEM), round(glyph.height * em / PPEM)),
+                                         Image.Resampling.LANCZOS) for char, glyph in layer.items()}
+                    for layer in variants]
+    cell_width = max(glyph.width for layer in variants for glyph in layer.values()) + 2
+    cell_height = variants[0]['0'].height
+    group_rows = ceil(len(GLYPHS) / 4)
+    sheet = Image.new('RGBA', (cell_width * 4, (cell_height + 2) * group_rows * len(variants)))
+    glyphs = []
+    for variant, images in enumerate(variants):
+        row = {}
+        for index, (char, glyph) in enumerate(images.items()):
+            x = index % 4 * cell_width + 1
+            y = (index // 4 + group_rows * variant) * (cell_height + 2) + 1
+            sheet.paste(glyph, (x, y))
+            row[char] = [x, y, glyph.width]
+        glyphs.append(row)
+    save_png(sheet, path)
+    return {'em': em, 'width': sheet.width, 'height': sheet.height,
+            'glyphHeight': cell_height, 'palettes': glyphs}
+
+
+def set_color_name(font, name):
+    family = 'REDEBUT Cover Color ' + name
+    for name_id, value in ((1, family), (3, family + ' 1.0'), (4, family), (6, 'REDEBUTColor-' + name)):
+        for platform in ((3, 1, 1033), (1, 0, 0)):
+            font['name'].setName(value, name_id, *platform)
+
+
+def save_flat_font(font, color, path):
+    rgb = tuple(value / 255 for value in ImageColor.getrgb(color))
+    font['CPAL'] = buildCPAL([[(*rgb, 1)]])
+    font['COLR'] = buildCOLR({name: [(name, 0)] for name in font.getBestCmap().values()}, version=0)
+    set_color_name(font, path.stem)
+    font.flavor = 'woff2'
+    font.save(path)
+
+
+def save_color_font(font, glyphs, baseline, path):
+    # Raster strikes preserve gradients and print details. The outline table
+    # provides glyphs for readers that display only monochrome TrueType outlines.
+    strike = Strike(ppem=PPEM, resolution=72)
+    for char, image in glyphs.items():
+        name = font.getBestCmap()[ord(char)]
+        outline = font['glyf'][name]
+        image_data = BytesIO()
+        save_png(image, image_data)
+        strike.glyphs[name] = Glyph(glyphName=name, graphicType='png ', imageData=image_data.getvalue(),
+                                    originOffsetX=-round(outline.xMin * PPEM / 1000),
+                                    originOffsetY=baseline - image.height - round(outline.yMin * PPEM / 1000))
+        font['hmtx'][name] = (round(image.width * 1000 / PPEM), outline.xMin)
+    sbix = newTable('sbix')
+    sbix.strikes[PPEM] = strike
+    font['sbix'] = sbix
+    set_color_name(font, path.stem)
+    font.flavor = 'woff2'
+    font.save(path)
+
+
+def save_specimen(variants, path, background):
+    sample = Image.new('RGB', (980, 355), background)
+    labels = ('1', '2', '3', '4', '5', '6', '7', '8', '9', '10')
+    layers = [variants[0]] * 5 + [variants[-1]] * 5
+    bounds = [(sum(layer[char].width for char in label), layer['0'].height) for label, layer in zip(labels, layers)]
+    scale = min(1.63, 176 / max(width for width, _ in bounds), 147 / bounds[0][1])
+    for index, label in enumerate(labels):
+        images = layers[index]
+        strip = Image.new('RGBA', bounds[index])
+        x = 0
+        for char in label:
+            image = images[char]
+            strip.paste(image, (x, 0))
+            x += image.width
+        strip = strip.resize(tuple(round(value * scale) for value in strip.size), Image.Resampling.LANCZOS)
+        left = 98 + (index % 5) * 196 - strip.width // 2
+        top = 88 + (index // 5) * 178 - strip.height // 2
+        sample.paste(strip, (left, top), strip)
+    sample.save(path, optimize=True)
+
+
+def build_finishes():
+    profiles = read_json(ASSETS / 'covers.json')
+    config = read_json(ASSETS / 'finishes.json')
+    designs = (ROOT / 'src/data/cover-designs.ts').read_text(encoding='utf-8')
+    backgrounds = dict(re.findall(r"'([\w-]+)': \['(#[\da-f]+)'", designs))
+    atlases = {}
+    widget_atlases = {}
+    atlas_dir = ASSETS / 'painted'
+    widget_dir = ASSETS / 'painted-widget'
+    atlas_dir.mkdir(exist_ok=True)
+    widget_dir.mkdir(exist_ok=True)
+
+    def open_face(id):
+        return TTFont(ASSETS / 'typefaces' / profiles[id]['group'] / f'{id}.woff2', recalcTimestamp=False)
+
+    def color_path(id):
+        path = ASSETS / 'color-typefaces' / profiles[id]['group'] / f'{id}.woff2'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return path
+
+    for id, color in config['flat'].items():
+        with open_face(id) as font:
+            save_flat_font(font, color, color_path(id))
+    for id, recipe in config['covers'].items():
+        with open_face(id) as font:
+            with open_face(recipe.get('altFace', id)) as other:
+                faces = [font, other] if 'alt' in recipe else [font]
+                variants, baseline = render_glyphs(faces, recipe)
+                atlases[id] = save_atlas(variants, atlas_dir / f'{id}.png', PPEM)
+                widget_atlases[id] = save_atlas(variants, widget_dir / f'{id}.png', 68)
+                for asset_id in [id, *(alias for alias, target in config['aliases'].items() if target == id)]:
+                    path = color_path(asset_id)
+                    relative = Path(profiles[asset_id]['group']) / f'{asset_id}.png'
+                    save_specimen(variants, ASSETS / 'specimens' / relative, backgrounds[asset_id])
+                    save_color_font(font, variants[0], baseline, path)
+                    if 'alt' in recipe:
+                        save_color_font(other, variants[1], baseline, path.with_stem(path.stem + '-alternate'))
+    for file, data in [('painted-glyphs.json', atlases), ('painted-widget-glyphs.json', widget_atlases)]:
+        manifest = {'aliases': config['aliases'], 'atlases': data}
+        (ASSETS / file).write_text(json.dumps(manifest, separators=(',', ':')) + '\n', encoding='utf-8')
+    print(f'Built color typefaces for {len(profiles)} covers, with layered finishes for {len(atlases) + len(config["aliases"])}.')
+
+
+
+if __name__ == '__main__':
+    build_finishes()

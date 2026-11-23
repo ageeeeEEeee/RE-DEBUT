@@ -23,6 +23,7 @@ test('each illustrated catalog record has one cover transcription, numeric font,
     assert.ok(profile.coverText?.trim() || profile.motif?.trim(), record.id);
     const relative = profile.group + '/' + record.id;
     assert.equal(readAsset('typefaces/' + relative + '.woff2').subarray(0, 4).toString(), 'wOF2', record.id);
+    assert.equal(readAsset('color-typefaces/' + relative + '.woff2').subarray(0, 4).toString(), 'wOF2', record.id);
     assert.equal(readAsset('specimens/' + relative + '.png').subarray(1, 4).toString(), 'PNG', record.id);
     const [top, bottom, glyphs] = outlines[record.id];
     assert.ok(top > bottom, record.id);
@@ -30,6 +31,27 @@ test('each illustrated catalog record has one cover transcription, numeric font,
     for (const [advance, commands] of Object.values(glyphs)) {
       assert.ok(advance > 0, record.id);
       assert.match(commands, /^m[\w-]+z$/, record.id);
+    }
+  }
+});
+
+test('all layered finishes have valid matching glyph sheets for web and widget', () => {
+  type Atlas = { width: number; height: number; glyphHeight: number; palettes: Record<string, number[]>[] };
+  type AtlasIndex = { aliases: Record<string, string>; atlases: Record<string, Atlas> };
+  for (const [manifest, directory] of [['painted-glyphs.json', 'painted'], ['painted-widget-glyphs.json', 'painted-widget']]) {
+    const index: AtlasIndex = JSON.parse(readAsset(manifest).toString('utf8'));
+    for (const target of Object.values(index.aliases)) assert.ok(index.atlases[target], target);
+    for (const [id, atlas] of Object.entries(index.atlases)) {
+      const image = readAsset(directory + '/' + id + '.png');
+      assert.equal(image.readUInt32BE(16), atlas.width, id);
+      assert.equal(image.readUInt32BE(20), atlas.height, id);
+      for (const palette of atlas.palettes) {
+        assert.deepEqual(Object.keys(palette).sort(), glyphCharacters, id);
+        for (const [x, y, width] of Object.values(palette)) {
+          assert.ok(x > 0 && width > 0 && x + width < atlas.width, id);
+          assert.ok(y > 0 && y + atlas.glyphHeight < atlas.height, id);
+        }
+      }
     }
   }
 });

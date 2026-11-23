@@ -8,6 +8,8 @@ import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCat
 import { artworkPalettes } from '../data/artwork-palettes';
 import { coverDesigns, coverPatterns, defaultCoverDesign, type CoverDesign, type CoverPattern } from '../data/cover-designs';
 import { bundledCover, coverPatternAsset } from '../data/cover-assets';
+import { paintedDate } from '../data/painted-dates';
+import PaintedDateLine from './PaintedDateLine';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
@@ -178,14 +180,18 @@ function JourneyPage({ artist, saved, current, today, artwork, start, update, re
     </section>
   </>;
   const journey = saved.journey;
+  const paint = artwork && paintedDate(artwork.id);
   const change = (options: Parameters<typeof changeJourney>[2]) => update(changeJourney(journey, Date.now(), options));
   const suggested = groupCatalog(artist.id).find(item => item.date < current.from && !saved.marks[item.id]?.watched);
   return <>
     <Cover artwork={artwork} badge={<>
       <GroupMark groupId={artist.id}/> <span lang="en">{artist.name}</span> <span>·</span> 历史旅程
     </>}>
-      <h1 className="date-heading" aria-label={dateLabel(current.date)}>
-        <time dateTime={current.date}>{artwork ? <>
+      <h1 className={paint ? 'date-heading date-heading--painted' : 'date-heading'} aria-label={dateLabel(current.date)}>
+        <time dateTime={current.date}>{paint ? <>
+          <PaintedDateLine value={current.date.slice(0, 4)} paint={paint} divider={artwork?.design[3] === 'inline'}/>
+          <PaintedDateLine value={dateLabel(current.date.slice(5))} paint={paint} alternate/>
+        </> : artwork ? <>
           <span>{current.date.slice(0, 4)}</span><span>{dateLabel(current.date.slice(5))}</span>
         </> : dateLabel(current.date)}</time>
       </h1>

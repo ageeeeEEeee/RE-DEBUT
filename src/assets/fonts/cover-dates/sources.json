@@ -155,6 +155,10 @@
     "590": {
       "file": "Cinzel[wght].ttf",
       "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    },
+    "450": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
     }
   },
   "cormorantgaramond": {
@@ -213,6 +217,10 @@
   },
   "fraunces": {
     "950": {
+      "file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf"
+    },
+    "1000": {
       "file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
       "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf"
     }

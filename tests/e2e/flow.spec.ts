@@ -320,7 +320,7 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date itzy-born-to-be/);
   const [loaded, yearRight, monthRight] = await date.evaluate(async heading => {
     await document.fonts.ready;
-    const font = [...document.fonts].find(face => face.family === 'REDEBUT Cover Date itzy-born-to-be');
+    const font = [...document.fonts].find(face => face.family === 'REDEBUT Cover Date itzy-born-to-be Color');
     const lines = [...heading.querySelectorAll('time span')];
     return [font?.status === 'loaded', ...lines.map(line => line.getBoundingClientRect().right)] as const;
   });
@@ -343,9 +343,11 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(cover).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(date).toHaveCSS('color', 'rgb(230, 159, 177)');
   await expect(cover).toHaveAttribute('data-date-layout', 'inline');
-  await expect(date.locator('time span').first()).toHaveCSS('display', 'block');
+  await expect(date.locator('time')).toHaveCSS('display', 'inline-grid');
+  await expect(date.locator('.painted-date-divider')).toBeHidden();
   await page.setViewportSize({ width: 1224, height: 780 });
-  await expect(date.locator('time span').first()).toHaveCSS('display', 'inline');
+  await expect(date.locator('time')).toHaveCSS('display', 'inline-flex');
+  await expect(date.locator('.painted-date-divider')).toBeVisible();
 
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await page.getByRole('searchbox').fill('THE ALBUM');
@@ -354,6 +356,18 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(original).toHaveAttribute('src', /blackpink-album-thealbum\.jpg$/);
   await expect(cover).toHaveCSS('background-color', 'rgb(21, 10, 14)');
   await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date blackpink-the-album/);
+
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await page.getByRole('searchbox').fill('Ice Cream');
+  await page.getByRole('group', { name: 'Ice Cream (with Selena Gomez)的旅程操作' })
+    .getByRole('button', { name: '跳到这一天' }).click();
+  await expect(date).toHaveAccessibleName('2020.08.28');
+  await expect(date.locator('.painted-date-line')).toHaveCount(2);
+  await expect(date.locator('.painted-date-line i').first()).toHaveCSS('background-image', /blackpink-ice-cream/);
+  const coloredLines = await date.locator('.painted-date-line').evaluateAll(lines =>
+    lines.map(line => getComputedStyle(line.querySelector('i')!).backgroundPosition)
+  );
+  expect(coloredLines[0]).not.toBe(coloredLines[1]);
 
   await groups.selectOption('ilife');
   await expect(date).toHaveAccessibleName('2020.07.19');
@@ -414,7 +428,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date with-you-th/);
   await expect(date).toHaveAccessibleName('2024.02.23');
   await expect.poll(() => date.evaluate(() => {
-    return [...document.fonts].some(face => face.family === 'REDEBUT Cover Date with-you-th' && face.status === 'loaded');
+    return [...document.fonts].some(face => face.family === 'REDEBUT Cover Date with-you-th Color' && face.status === 'loaded');
   })).toBe(true);
 
   await jumpTo('SIGNAL');
