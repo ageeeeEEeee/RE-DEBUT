@@ -104,7 +104,7 @@ async function renderWidget(state, now, wide) {
     dateRow.addSpacer();
   }
   const dateLabel = (pinned?.date ?? summary.date).replace(/-/g, '.');
-  const face = record && coverDateImage(record.id, dateLabel, (coverDesigns[record.id] ?? defaultCoverDesign)[3], wide, ink);
+  const face = record && coverDateImage(record.id, dateLabel, (coverDesigns[record.id] ?? defaultCoverDesign)[3], wide, ink, Boolean(poster?.ink));
   if (face) {
     const image = dateRow.addImage(face.image);
     image.imageSize = face.size;

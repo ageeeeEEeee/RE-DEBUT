@@ -6,6 +6,12 @@
 
 《BORN TO BE》和《With YOU-th》的数字由样张重绘或描摹。《Handle with Care》《Set the Tempo》和《TEN: The Story Goes On》直接使用各自数字样张的彩色原稿和轮廓，另有配套的日期小数点。[字形源文件](lettering)按项目 MIT 授权。其余字体从开源字形出发，按封面标题的笔画风格调整，属于为日期制作的演绎。它们沿用各自的 [上游授权与版权声明](licenses)，可在 [字体来源](sources.json)里找到固定版本。发布的网页和 Scriptable 脚本也附上字体授权。
 
+## 封面原稿校准
+
+已有的三套彩色重绘之外，每张封面都有一套单独校准的日期数字和 1–10 样张。取样按已核对的标题区域，记录印刷墨色、笔画宽度、倾斜和纹理起伏。确实印有可辨识数字的《BETWEEN 1&2》《Al1》《SECTOR 17》保留对应数字的描摹轮廓。其他数字按标题的笔画与排版补绘。
+
+[取样区域](lettering/reference-regions.json) · [校准数据](lettering/reference-fit.json) · [印刷数字描摹](lettering/reference-digit-outlines.json)
+
 ## 彩色字形
 
 字体库中的每条档案另有彩色 WOFF2。逐张复核标题的宽窄、笔画粗细、转角、倾斜和装饰。[封面处理配置](finishes.json)记录单色用墨，或描边、错位阴影、金属渐变、颗粒和格纹。双色标题的年份和月日分别使用相应配色。涉及两种字形的标题也分别保留笔画轮廓。
@@ -14,7 +20,7 @@
 
 ## 重新生成
 
-安装 Python、FontTools、Brotli 和 Pillow，然后运行 `python scripts/build-cover-date-fonts.py`。脚本从已固定的地址缓存源字体。普通网页构建直接使用本目录中已生成的文件。
+安装 Python、FontTools、Brotli 和 Pillow，然后运行 `python scripts/build-cover-date-fonts.py`。脚本从已固定的地址缓存源字体。普通网页构建直接使用本目录中已生成的文件。需要重新取样时，将原封面按档案 ID 命名放进同一目录，安装 NumPy、SciPy 和 VTracer，再运行 `python scripts/sample-cover-lettering.py --artwork <封面目录>`。
 
 ## TWICE
 

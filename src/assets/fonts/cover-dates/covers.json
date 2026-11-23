@@ -14,10 +14,10 @@
     "title": "PAGE TWO",
     "coverText": "PAGETWO / 02",
     "source": "outfit",
-    "weight": 760,
-    "width": 0.94,
+    "weight": 620,
+    "width": 1.02,
     "tilt": 0,
-    "spacing": 50
+    "spacing": 51
   },
   "lane-one": {
     "group": "twice",
@@ -294,11 +294,11 @@
     "group": "twice",
     "title": "#TWICE4",
     "coverText": "#TWICE4",
-    "source": "bodonimoda",
-    "weight": 490,
-    "width": 1.01,
+    "source": "outfit",
+    "weight": 240,
+    "width": 0.98,
     "tilt": 0,
-    "spacing": 52
+    "spacing": 64
   },
   "im-nayeon": {
     "group": "twice",
@@ -1013,20 +1013,20 @@
     "title": "iLiFE! 首场无观众公演",
     "coverText": "プレデビューLIVE / 19:30start",
     "source": "archivo",
-    "weight": 905,
-    "width": 1.06,
-    "tilt": 4,
-    "spacing": 42
+    "weight": 790,
+    "width": 1.03,
+    "tilt": 5,
+    "spacing": 39
   },
   "ilife-debut": {
     "group": "ilife",
     "title": "iLiFE! 舞台出道",
     "coverText": "プレデビューLIVE / 19:30start",
     "source": "archivo",
-    "weight": 905,
-    "width": 1.06,
-    "tilt": 4,
-    "spacing": 42
+    "weight": 790,
+    "width": 1.03,
+    "tilt": 5,
+    "spacing": 39
   },
   "ilife-mugen-daisuki": {
     "group": "ilife",

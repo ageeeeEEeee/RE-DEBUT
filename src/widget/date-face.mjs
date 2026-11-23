@@ -39,7 +39,7 @@ function cropColoredGlyph(atlas, texture, char, alternate) {
   return crop.getImage();
 }
 
-export function coverDateImage(id, date, layout, wide, ink) {
+export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
   const face = faces[id];
   if (!face) return;
   const [top, bottom, glyphs] = face;
@@ -74,7 +74,7 @@ export function coverDateImage(id, date, layout, wide, ink) {
   context.opaque = false;
   context.size = new Size(Math.ceil(width * pixelScale), Math.ceil(height * pixelScale));
 
-  context.setFillColor(new Color(ink));
+  context.setFillColor(new Color((hasCover && painted.inks[id]) || ink));
   let y = 0;
   for (const { size, offset, width: lineWidth, glyphs: lineGlyphs } of lines) {
     let x = offset;

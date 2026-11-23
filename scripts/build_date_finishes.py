@@ -46,7 +46,7 @@ def gradient(size, colors, top, bottom):
     return stripe.resize((width, height)).convert('RGBA')
 
 
-def paint_texture(layer, kind, seed):
+def paint_texture(layer, kind, seed, intensity):
     width, height = layer.size
     detail = Image.new('RGBA', layer.size)
     draw = ImageDraw.Draw(detail)
@@ -71,6 +71,8 @@ def paint_texture(layer, kind, seed):
             tone = rng.choice((30, 230))
             alpha = rng.randrange(45, 115)
             draw.line((x, y, x + rng.randrange(1, 5), y), fill=(tone, tone, tone, alpha))
+    if intensity != 1:
+        detail.putalpha(detail.getchannel('A').point(lambda opacity: min(255, round(opacity * intensity))))
     layer.alpha_composite(detail)
 
 
@@ -102,7 +104,7 @@ def paint_glyph(char, face, metrics, recipe, colors):
         body = ImageChops.subtract(full_body, inner)
         put_color(canvas, colors[-1], inner.point(lambda value: value // 5))
     fill = gradient(canvas.size, colors, baseline + top, baseline + bottom)
-    paint_texture(fill, recipe['texture'], ord(char))
+    paint_texture(fill, recipe['texture'], ord(char), recipe.get('textureStrength', 1))
     fill.putalpha(body)
     canvas.alpha_composite(fill)
 
@@ -186,6 +188,40 @@ LINEAR = tuple(linear_channel(i) for i in range(256))
 def luminance(rgb):
     r, g, b = rgb[:3]
     return .2126 * LINEAR[r] + .7152 * LINEAR[g] + .0722 * LINEAR[b]
+
+
+def mix_color(left, right, ratio):
+    before, after = ImageColor.getrgb(left), ImageColor.getrgb(right)
+    return '#' + bytes(round(a + (b - a) * ratio) for a, b in zip(before, after)).hex()
+
+
+def date_ink(original, surface, reference):
+    background = luminance(ImageColor.getrgb(surface))
+    for index in range(11):
+        color = mix_color(reference, original, index / 10)
+        level = luminance(ImageColor.getrgb(color))
+        contrast = (max(level, background) + .05) / (min(level, background) + .05)
+        if contrast >= 4.5:
+            return color
+    return original
+
+
+def sampled_finish(recipe, reference):
+    if not reference:
+        return recipe
+    ink = reference['ink']
+    sample = ImageColor.getrgb(ink)
+    # Retain distinct palette stops. Move only nearby pigments toward the actual ink.
+    def adjust(color):
+        rgb = ImageColor.getrgb(color)
+        distance = sum((a - b) ** 2 for a, b in zip(rgb, sample)) ** .5
+        return mix_color(color, ink, max(0, .27 * (1 - distance / 122)))
+
+    result = {**recipe, 'fill': [adjust(color) for color in recipe['fill']]}
+    result['textureStrength'] = min(1.55, max(.65, .65 + reference['grain'] / 50))
+    if 'alt' in recipe:
+        result['alt'] = [adjust(color) for color in recipe['alt']]
+    return result
 
 
 def legibility_shadow(variants, background, em):
@@ -327,6 +363,7 @@ def save_specimen(variants, path, background):
 def build_finishes():
     profiles = read_json(ASSETS / 'covers.json')
     config = read_json(ASSETS / 'finishes.json')
+    measured = read_json(ASSETS / 'lettering/reference-fit.json')
     designs = (ROOT / 'src/data/cover-designs.ts').read_text(encoding='utf-8')
     backgrounds = dict(re.findall(r"'([\w-]+)': \['(#[\da-f]+)'", designs))
     atlases = {}
@@ -344,10 +381,31 @@ def build_finishes():
         path.parent.mkdir(parents=True, exist_ok=True)
         return path
 
+    inks = {}
     for id, color in config['flat'].items():
+        profile = profiles[id]
+        shade = date_ink(color, backgrounds[id], measured[id]['ink']) if profile['source'] not in {'born', 'lettered'} else color
+        inks[id] = shade
         with open_face(id) as font:
-            save_flat_font(font, color, color_path(id))
+            save_flat_font(font, shade, color_path(id))
+            font.flavor = None
+            font_bytes = BytesIO()
+            font.save(font_bytes)
+            from_specimen = ImageFont.truetype(BytesIO(font_bytes.getvalue()), PPEM)
+            face_region = {char: from_specimen.getbbox(char, anchor='ls') for char in GLYPHS}
+            baseline = 2 - min(bounds[1] for bounds in face_region.values())
+            height = baseline + max(bounds[3] for bounds in face_region.values()) + 2
+            layer = {}
+            for char, (left, _, right, _) in face_region.items():
+                x = 2 - min(0, left)
+                width = x + max(right, ceil(from_specimen.getlength(char))) + 2
+                cell = Image.new('RGBA', (width, height))
+                ImageDraw.Draw(cell).text((x, baseline), char, font=from_specimen, anchor='ls', fill=shade, embedded_color=True)
+                layer[char] = cell
+            relative = Path(profile['group']) / f'{id}.png'
+            save_specimen([layer], ASSETS / 'specimens' / relative, backgrounds[id])
     for id, recipe in config['covers'].items():
+        recipe = sampled_finish(recipe, measured.get(id))
         with open_face(id) as font:
             with open_face(recipe.get('altFace', id)) as other:
                 faces = [font, other] if 'alt' in recipe else [font]
@@ -372,7 +430,7 @@ def build_finishes():
                     if 'alt' in recipe:
                         save_color_font(other, variants[1], baseline, path.with_stem(path.stem + '-alternate'))
     for file, data in [('painted-glyphs.json', atlases), ('painted-widget-glyphs.json', widget_atlases)]:
-        manifest = {'aliases': config['aliases'], 'atlases': data}
+        manifest = {'aliases': config['aliases'], 'atlases': data, 'inks': inks}
         (ASSETS / file).write_text(json.dumps(manifest, separators=(',', ':')) + '\n', encoding='utf-8')
     print(f'Built color typefaces for {len(profiles)} covers, with layered finishes for {len(atlases) + len(config["aliases"])}.')
 

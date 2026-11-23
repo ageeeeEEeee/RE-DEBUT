@@ -136,7 +136,33 @@ def bounds_of(recording, transform=(1, 0, 0, 1, 0, 0)):
     return pen.bounds
 
 
-def build_face(id, profile, sources, cache):
+def source_entry(sources, profile):
+    available = sources[profile['source']]
+    italic = bool(profile.get('italic'))
+    matching = (key for key in available if key.endswith('i') == italic)
+    # A variable font uses the measured weight even if the cached file is keyed by a nearby weight.
+    nearest = min(matching, key=lambda key: abs(int(key.rstrip('i')) - profile['weight']))
+    return available[nearest]
+
+
+def cover_fit(profile, reference):
+    if not reference or profile['source'] in {'born', 'lettered', 'color-lettering'}:
+        return profile
+    result = {**profile, 'width': profile['width'] * reference['width'], 'tilt': profile['tilt'] + reference['tilt']}
+    result['weight'] = profile['weight'] + reference['weight']
+    return result
+
+
+def printed_digit(spec):
+    outline = RecordingPen()
+    size = 700 / spec['height']
+    for path, x, y in spec['paths']:
+        parse_path(path, TransformPen(outline, (size, 0, 0, -size, (x - 2) * size, (spec['height'] + 2 - y) * size)))
+    return outline
+
+
+def build_face(id, profile, sources, cache, reference=None, traced=None):
+    profile = cover_fit(profile, reference)
     source = profile['source']
     is_original = source in {'born', 'lettered', 'color-lettering'}
     if is_original:
@@ -149,8 +175,7 @@ def build_face(id, profile, sources, cache):
         license_url = 'https://github.com/ageeeeEEeee/RE-DEBUT/blob/main/LICENSE'
         substitute_italic = False
     else:
-        key = str(profile['weight']) + ('i' if profile.get('italic') else '')
-        entry = sources[source][key]
+        entry = source_entry(sources, profile)
         recordings, copyright_notice = read_source_numerals(profile, entry, cache)
         apache = '/apache/' in entry['url']
         license_name = 'Apache License 2.0' if apache else 'SIL Open Font License 1.1'
@@ -167,8 +192,13 @@ def build_face(id, profile, sources, cache):
     glyphs = {'.notdef': TTGlyphPen(None).glyph()}
     metrics = {'.notdef': (650, 0)}
     for char in DIGITS:
-        recording = recordings[char]
-        left, _, right, _ = bounds_of(recording, transform)
+        if traced and char in traced:
+            recording = printed_digit(traced[char])
+            matrix = (1, 0, 0, 1, 0, 0)
+        else:
+            recording = recordings[char]
+            matrix = transform
+        left, _, right, _ = bounds_of(recording, matrix)
         pen = TTGlyphPen(None)
         if source == 'born':
             shift = 0
@@ -176,7 +206,7 @@ def build_face(id, profile, sources, cache):
         else:
             shift = spacing / 2 - left
             advance = round(right - left + spacing)
-        recording.replay(TransformPen(Cu2QuPen(pen, 0.9), (*transform[:4], shift, transform[5])))
+        recording.replay(TransformPen(Cu2QuPen(pen, 0.9), (*matrix[:4], shift, matrix[5])))
         name = FONT_NAMES[char]
         glyphs[name] = pen.glyph()
         glyphs[name].recalcBounds(glyphs)
@@ -242,6 +272,8 @@ def build(cache):
     profiles = read_json(ASSETS / 'covers.json')
     sources = read_json(ASSETS / 'sources.json')
     flat_finishes = read_json(ASSETS / 'finishes.json')['flat']
+    measurements = read_json(ASSETS / 'lettering/reference-fit.json')
+    printed = read_json(ASSETS / 'lettering/reference-digit-outlines.json')
     design_file = (ROOT / 'src/data/cover-designs.ts').read_text(encoding='utf-8')
     designs = dict((id, (bg, ink)) for id, bg, ink in re.findall(r"'([\w-]+)': \['(#[\da-f]+)', '(#[\da-f]+)'", design_file))
     assert profiles.keys() == designs.keys()
@@ -254,7 +286,7 @@ def build(cache):
         for file in (font_path, sample_path):
             file.parent.mkdir(parents=True, exist_ok=True)
 
-        font, widget[id] = build_face(id, profile, sources, cache)
+        font, widget[id] = build_face(id, profile, sources, cache, measurements.get(id), printed.get(id))
         ttf = BytesIO()
         font.save(ttf)
         background, ink = designs[id]
