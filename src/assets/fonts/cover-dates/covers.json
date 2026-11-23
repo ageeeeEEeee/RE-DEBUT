@@ -1,0 +1,1356 @@
+{
+  "story-begins": {
+    "group": "twice",
+    "title": "THE STORY BEGINS",
+    "coverText": "THE STORY BEGINS / TWICE",
+    "source": "lobster",
+    "weight": 400,
+    "width": 1.05,
+    "tilt": 0,
+    "spacing": 26
+  },
+  "page-two": {
+    "group": "twice",
+    "title": "PAGE TWO",
+    "coverText": "PAGETWO / 02",
+    "source": "outfit",
+    "weight": 760,
+    "width": 0.94,
+    "tilt": 0,
+    "spacing": 50
+  },
+  "lane-one": {
+    "group": "twice",
+    "title": "TWICEcoaster : LANE 1",
+    "coverText": "TWICEcoaster / LANE 1",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 1.12,
+    "tilt": -3,
+    "spacing": 42
+  },
+  "lane-two": {
+    "group": "twice",
+    "title": "TWICEcoaster : LANE 2",
+    "coverText": "TWICEcoaster : LANE 2",
+    "source": "barlowcondensed",
+    "weight": 610,
+    "width": 0.82,
+    "tilt": 0,
+    "spacing": 62
+  },
+  "signal": {
+    "group": "twice",
+    "title": "SIGNAL",
+    "coverText": "SIGNAL",
+    "source": "orbitron",
+    "weight": 570,
+    "width": 1.02,
+    "tilt": 0,
+    "spacing": 52
+  },
+  "twice-jp": {
+    "group": "twice",
+    "title": "#TWICE",
+    "coverText": "#TWICE",
+    "source": "outfit",
+    "weight": 680,
+    "width": 1.06,
+    "tilt": 0,
+    "spacing": 53
+  },
+  "twicetagram": {
+    "group": "twice",
+    "title": "twicetagram",
+    "coverText": "Twicetagram",
+    "source": "yellowtail",
+    "weight": 400,
+    "width": 1.04,
+    "tilt": 5,
+    "spacing": 41
+  },
+  "merry-happy": {
+    "group": "twice",
+    "title": "Merry & Happy",
+    "coverText": "Merry & Happy",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 1.04,
+    "tilt": 0,
+    "spacing": 58
+  },
+  "what-is-love": {
+    "group": "twice",
+    "title": "What is Love?",
+    "coverText": "What is Love?",
+    "source": "fredoka",
+    "weight": 720,
+    "width": 1.04,
+    "tilt": -2,
+    "spacing": 29
+  },
+  "wake-me-up": {
+    "group": "twice",
+    "title": "Wake Me Up",
+    "coverText": "Wake Me Up",
+    "source": "playfairdisplay",
+    "weight": 750,
+    "width": 0.97,
+    "tilt": 0,
+    "spacing": 46
+  },
+  "summer-nights": {
+    "group": "twice",
+    "title": "Summer Nights",
+    "coverText": "Summer Nights",
+    "source": "lobster",
+    "weight": 400,
+    "width": 0.98,
+    "tilt": 8,
+    "spacing": 33
+  },
+  "yes-or-yes": {
+    "group": "twice",
+    "title": "YES or YES",
+    "coverText": "Yes or Yes!",
+    "source": "kaushanscript",
+    "weight": 400,
+    "width": 1.03,
+    "tilt": 8,
+    "spacing": 35
+  },
+  "year-of-yes": {
+    "group": "twice",
+    "title": "The year of \"YES\"",
+    "coverText": "The year of \"Yes\"",
+    "source": "pinyonscript",
+    "weight": 400,
+    "width": 1.04,
+    "tilt": 0,
+    "spacing": 52
+  },
+  "fancy-you": {
+    "group": "twice",
+    "title": "FANCY YOU",
+    "coverText": "FANCY / YOU",
+    "source": "josefinsans",
+    "weight": 480,
+    "width": 1.16,
+    "tilt": 0,
+    "spacing": 58
+  },
+  "happy-happy": {
+    "group": "twice",
+    "title": "HAPPY HAPPY",
+    "coverText": "Happy Happy",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.01,
+    "tilt": 8,
+    "spacing": 43
+  },
+  "breakthrough": {
+    "group": "twice",
+    "title": "Breakthrough",
+    "coverText": "Breakthrough",
+    "source": "allura",
+    "weight": 400,
+    "width": 0.98,
+    "tilt": 13,
+    "spacing": 61
+  },
+  "feel-special": {
+    "group": "twice",
+    "title": "Feel Special",
+    "coverText": "Feel Special",
+    "source": "bodonimoda",
+    "weight": 680,
+    "width": 0.9,
+    "tilt": -1,
+    "spacing": 24
+  },
+  "more-and-more": {
+    "group": "twice",
+    "title": "MORE & MORE",
+    "coverText": "MORE & MORE",
+    "source": "cinzel",
+    "weight": 680,
+    "width": 1.02,
+    "tilt": 0,
+    "spacing": 37
+  },
+  "fanfare": {
+    "group": "twice",
+    "title": "Fanfare",
+    "coverText": "Fanfare",
+    "source": "playfairdisplay",
+    "weight": 650,
+    "width": 0.84,
+    "tilt": 0,
+    "spacing": 32
+  },
+  "twice-three": {
+    "group": "twice",
+    "title": "#TWICE3",
+    "coverText": "#TWICE3",
+    "source": "cormorantgaramond",
+    "weight": 620,
+    "width": 0.81,
+    "tilt": 0,
+    "spacing": 38
+  },
+  "eyes-wide-open": {
+    "group": "twice",
+    "title": "Eyes wide open",
+    "coverText": "Eyes wide open",
+    "source": "bodonimoda",
+    "weight": 660,
+    "width": 0.76,
+    "tilt": 0,
+    "spacing": 34
+  },
+  "better": {
+    "group": "twice",
+    "title": "BETTER",
+    "coverText": "BETTER",
+    "source": "barlowcondensed",
+    "weight": 760,
+    "width": 0.97,
+    "tilt": 0,
+    "spacing": 55
+  },
+  "cry-for-me": {
+    "group": "twice",
+    "title": "CRY FOR ME",
+    "coverText": "CRY FOR ME",
+    "source": "bodonimoda",
+    "weight": 760,
+    "width": 0.91,
+    "tilt": 0,
+    "spacing": 30
+  },
+  "kura-kura": {
+    "group": "twice",
+    "title": "Kura Kura",
+    "coverText": "Kura Kura",
+    "source": "lobster",
+    "weight": 400,
+    "width": 0.91,
+    "tilt": 9,
+    "spacing": 31
+  },
+  "taste-of-love": {
+    "group": "twice",
+    "title": "Taste of Love",
+    "coverText": "Taste of Love",
+    "source": "playfairdisplay",
+    "weight": 740,
+    "italic": true,
+    "width": 1.13,
+    "tilt": 1,
+    "spacing": 45
+  },
+  "perfect-world": {
+    "group": "twice",
+    "title": "Perfect World",
+    "coverText": "Perfect World",
+    "source": "ebgaramond",
+    "weight": 710,
+    "width": 1.0,
+    "tilt": 0,
+    "spacing": 33
+  },
+  "the-feels": {
+    "group": "twice",
+    "title": "The Feels",
+    "coverText": "The Feels",
+    "source": "lobster",
+    "weight": 400,
+    "width": 1.11,
+    "tilt": 2,
+    "spacing": 53
+  },
+  "formula": {
+    "group": "twice",
+    "title": "Formula of Love: O+T=<3",
+    "coverText": "Formula of Love: O+T=<3",
+    "source": "caveat",
+    "weight": 690,
+    "width": 0.98,
+    "tilt": -2,
+    "spacing": 29
+  },
+  "doughnut": {
+    "group": "twice",
+    "title": "Doughnut",
+    "coverText": "Doughnut",
+    "source": "cormorantgaramond",
+    "weight": 460,
+    "width": 1.09,
+    "tilt": 0,
+    "spacing": 54
+  },
+  "twice-four": {
+    "group": "twice",
+    "title": "#TWICE4",
+    "coverText": "#TWICE4",
+    "source": "bodonimoda",
+    "weight": 490,
+    "width": 1.01,
+    "tilt": 0,
+    "spacing": 52
+  },
+  "im-nayeon": {
+    "group": "twice",
+    "title": "IM NAYEON",
+    "coverText": "IM NAYEON",
+    "source": "bodonimoda",
+    "weight": 550,
+    "width": 0.82,
+    "tilt": -4,
+    "spacing": 34
+  },
+  "celebrate": {
+    "group": "twice",
+    "title": "Celebrate",
+    "coverText": "Celebrate",
+    "source": "bodonimoda",
+    "weight": 400,
+    "width": 1.15,
+    "tilt": 0,
+    "spacing": 49
+  },
+  "between": {
+    "group": "twice",
+    "title": "BETWEEN 1&2",
+    "coverText": "BETWEEN 1&2",
+    "source": "robotoslab",
+    "weight": 900,
+    "width": 0.91,
+    "tilt": -3,
+    "spacing": 53
+  },
+  "moonlight": {
+    "group": "twice",
+    "title": "MOONLIGHT SUNRISE",
+    "coverText": "Moonlight Sunrise",
+    "source": "cormorantgaramond",
+    "weight": 500,
+    "width": 1.06,
+    "tilt": 0,
+    "spacing": 49
+  },
+  "ready-to-be": {
+    "group": "twice",
+    "title": "READY TO BE",
+    "coverText": "READY TO BE",
+    "source": "bodonimoda",
+    "weight": 610,
+    "italic": true,
+    "width": 0.98,
+    "tilt": 4,
+    "spacing": 43
+  },
+  "hare-hare": {
+    "group": "twice",
+    "title": "Hare Hare",
+    "coverText": "Hare Hare",
+    "source": "cormorantgaramond",
+    "weight": 540,
+    "width": 1.0,
+    "tilt": 0,
+    "spacing": 37
+  },
+  "zone": {
+    "group": "twice",
+    "title": "ZONE",
+    "coverText": "ZYO'S ZONE",
+    "source": "orbitron",
+    "weight": 860,
+    "width": 0.93,
+    "tilt": 0,
+    "spacing": 23
+  },
+  "i-got-you": {
+    "group": "twice",
+    "title": "I GOT YOU",
+    "coverText": "I GOT YOU",
+    "source": "bodonimoda",
+    "weight": 450,
+    "italic": true,
+    "width": 1.06,
+    "tilt": 2,
+    "spacing": 39
+  },
+  "with-you-th": {
+    "group": "twice",
+    "title": "With YOU-th",
+    "coverText": "With YOU-th",
+    "source": "lettered",
+    "weight": 400,
+    "width": 1.0,
+    "tilt": 0,
+    "spacing": 55
+  },
+  "na": {
+    "group": "twice",
+    "title": "NA",
+    "coverText": "NAYEON / Na",
+    "source": "archivo",
+    "weight": 890,
+    "width": 1.09,
+    "tilt": 0,
+    "spacing": 24
+  },
+  "dive": {
+    "group": "twice",
+    "title": "DIVE",
+    "coverText": "DIVE",
+    "source": "bodonimoda",
+    "weight": 490,
+    "width": 1.3,
+    "tilt": 0,
+    "spacing": 52
+  },
+  "aboutzu": {
+    "group": "twice",
+    "title": "abouTZU",
+    "coverText": "abouTZU",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.13,
+    "tilt": 15,
+    "spacing": 32
+  },
+  "strategy": {
+    "group": "twice",
+    "title": "STRATEGY",
+    "coverText": "Strategy",
+    "source": "archivo",
+    "weight": 1000,
+    "width": 1.29,
+    "tilt": 3,
+    "spacing": 23
+  },
+  "ready-to-be-live": {
+    "group": "twice",
+    "title": "READY TO BE in JAPAN SPECIAL",
+    "coverText": "READY TO BE / SPECIAL",
+    "source": "bodonimoda",
+    "weight": 540,
+    "italic": true,
+    "width": 1.02,
+    "tilt": 5,
+    "spacing": 34
+  },
+  "twice-five": {
+    "group": "twice",
+    "title": "#TWICE5",
+    "coverText": "#TWICE5",
+    "source": "playfairdisplay",
+    "weight": 760,
+    "width": 0.92,
+    "tilt": 0,
+    "spacing": 36
+  },
+  "this-is-for": {
+    "group": "twice",
+    "title": "THIS IS FOR",
+    "coverText": "THIS IS FOR",
+    "source": "robotoslab",
+    "weight": 900,
+    "width": 0.94,
+    "tilt": -4,
+    "spacing": 42
+  },
+  "enemy": {
+    "group": "twice",
+    "title": "ENEMY",
+    "coverText": "ENEMY",
+    "source": "archivo",
+    "weight": 1000,
+    "width": 1.13,
+    "tilt": 0,
+    "spacing": 30
+  },
+  "lil-fantasy": {
+    "group": "twice",
+    "title": "LIL FANTASY vol.1",
+    "coverText": "Lil Fantasy",
+    "source": "pinyonscript",
+    "weight": 400,
+    "width": 0.97,
+    "tilt": 2,
+    "spacing": 51
+  },
+  "ten": {
+    "group": "twice",
+    "title": "TEN: The Story Goes On",
+    "coverText": "THE STORY GOES ON",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 0.91,
+    "tilt": 3,
+    "spacing": 38
+  },
+  "itzy-different": {
+    "group": "itzy",
+    "title": "IT’z Different",
+    "coverText": "IT'Z DIFFERENT / itzy",
+    "source": "teko",
+    "weight": 480,
+    "width": 0.82,
+    "tilt": 1,
+    "spacing": 45
+  },
+  "itzy-icy": {
+    "group": "itzy",
+    "title": "IT'z ICY",
+    "coverText": "IT'Z ICY",
+    "source": "archivo",
+    "weight": 960,
+    "width": 1.06,
+    "tilt": 0,
+    "spacing": 30
+  },
+  "itzy-me": {
+    "group": "itzy",
+    "title": "IT'z ME",
+    "coverText": "IT'Z ME",
+    "source": "kaushanscript",
+    "weight": 400,
+    "width": 1.06,
+    "tilt": 12,
+    "spacing": 37
+  },
+  "itzy-not-shy": {
+    "group": "itzy",
+    "title": "Not Shy",
+    "coverText": "NOT SHY",
+    "source": "cinzel",
+    "weight": 690,
+    "width": 0.93,
+    "tilt": 0,
+    "spacing": 24
+  },
+  "itzy-guess-who": {
+    "group": "itzy",
+    "title": "GUESS WHO",
+    "coverText": "GUE?? WHO",
+    "source": "bodonimoda",
+    "weight": 410,
+    "width": 0.96,
+    "tilt": 0,
+    "spacing": 24
+  },
+  "itzy-crazy-in-love": {
+    "group": "itzy",
+    "title": "CRAZY IN LOVE",
+    "coverText": "CRAZY IN LOVE / LOCO",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 0.9,
+    "tilt": 8,
+    "spacing": 52
+  },
+  "itzy-checkmate": {
+    "group": "itzy",
+    "title": "CHECKMATE",
+    "coverText": "CHECKMATE / SNEAKERS",
+    "source": "bodonimoda",
+    "weight": 710,
+    "width": 0.84,
+    "tilt": -6,
+    "spacing": 32
+  },
+  "itzy-boys-like-you": {
+    "group": "itzy",
+    "title": "Boys Like You",
+    "coverText": "Boys Like You",
+    "source": "titanone",
+    "weight": 400,
+    "width": 1.11,
+    "tilt": 0,
+    "spacing": 32
+  },
+  "itzy-cheshire": {
+    "group": "itzy",
+    "title": "CHESHIRE",
+    "coverText": "CHESHIRE",
+    "source": "cinzel",
+    "weight": 650,
+    "width": 1.17,
+    "tilt": 0,
+    "spacing": 48
+  },
+  "itzy-kill-my-doubt": {
+    "group": "itzy",
+    "title": "KILL MY DOUBT",
+    "coverText": "KILL MY DOUBT",
+    "source": "oswald",
+    "weight": 700,
+    "width": 0.83,
+    "tilt": 0,
+    "spacing": 23
+  },
+  "itzy-born-to-be": {
+    "group": "itzy",
+    "title": "BORN TO BE",
+    "coverText": "BORN TO BE",
+    "source": "born",
+    "weight": 900,
+    "width": 1.0,
+    "tilt": 0,
+    "spacing": 0
+  },
+  "itzy-gold": {
+    "group": "itzy",
+    "title": "GOLD",
+    "coverText": "GOLD",
+    "source": "unbounded",
+    "weight": 880,
+    "width": 1.03,
+    "tilt": -3,
+    "spacing": 23
+  },
+  "itzy-girls-will-be-girls": {
+    "group": "itzy",
+    "title": "Girls Will Be Girls",
+    "coverText": "Girls Will Be Girls",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 0.89,
+    "tilt": 9,
+    "spacing": 41
+  },
+  "itzy-tunnel-vision": {
+    "group": "itzy",
+    "title": "TUNNEL VISION",
+    "coverText": "TUNNELVISION",
+    "source": "anton",
+    "weight": 400,
+    "width": 0.76,
+    "tilt": 0,
+    "spacing": 28
+  },
+  "itzy-motto": {
+    "group": "itzy",
+    "title": "Motto",
+    "coverText": "MOTTO",
+    "source": "montserrat",
+    "weight": 790,
+    "italic": true,
+    "width": 1.04,
+    "tilt": 2,
+    "spacing": 41
+  },
+  "blackpink-square-one": {
+    "group": "blackpink",
+    "title": "SQUARE ONE",
+    "coverText": "SQUARE ONE / BLACKPINK",
+    "source": "montserrat",
+    "weight": 680,
+    "width": 0.86,
+    "tilt": 0,
+    "spacing": 59
+  },
+  "blackpink-square-two": {
+    "group": "blackpink",
+    "title": "SQUARE TWO",
+    "coverText": "SQUARE TWO / BLACKPINK",
+    "source": "montserrat",
+    "weight": 740,
+    "width": 0.91,
+    "tilt": 0,
+    "spacing": 59
+  },
+  "blackpink-as-if-its-your-last": {
+    "group": "blackpink",
+    "title": "AS IF IT’S YOUR LAST",
+    "coverText": "BLACKPINK",
+    "source": "montserrat",
+    "weight": 680,
+    "width": 1.08,
+    "tilt": 0,
+    "spacing": 75
+  },
+  "blackpink-square-up": {
+    "group": "blackpink",
+    "title": "SQUARE UP",
+    "coverText": "BLACKPINK",
+    "source": "outfit",
+    "weight": 720,
+    "width": 0.91,
+    "tilt": 0,
+    "spacing": 61
+  },
+  "blackpink-kill-this-love": {
+    "group": "blackpink",
+    "title": "KILL THIS LOVE",
+    "coverText": "BLACKPINK",
+    "source": "outfit",
+    "weight": 640,
+    "width": 1.06,
+    "tilt": 0,
+    "spacing": 52
+  },
+  "blackpink-how-you-like-that": {
+    "group": "blackpink",
+    "title": "How You Like That",
+    "coverText": "How you like that",
+    "source": "cormorantgaramond",
+    "weight": 710,
+    "width": 0.72,
+    "tilt": 0,
+    "spacing": 21
+  },
+  "blackpink-ice-cream": {
+    "group": "blackpink",
+    "title": "Ice Cream (with Selena Gomez)",
+    "coverText": "ICE Cream",
+    "source": "fraunces",
+    "weight": 950,
+    "width": 1.05,
+    "tilt": 0,
+    "spacing": 31
+  },
+  "blackpink-the-album": {
+    "group": "blackpink",
+    "title": "THE ALBUM",
+    "coverText": "BLACKPINK",
+    "source": "montserrat",
+    "weight": 740,
+    "width": 1.01,
+    "tilt": 0,
+    "spacing": 59
+  },
+  "blackpink-pink-venom": {
+    "group": "blackpink",
+    "title": "Pink Venom",
+    "coverText": "PINK VENOM",
+    "source": "cinzel",
+    "weight": 650,
+    "width": 1.04,
+    "tilt": 0,
+    "spacing": 53
+  },
+  "blackpink-born-pink": {
+    "group": "blackpink",
+    "title": "BORN PINK",
+    "coverText": "BORN PINK",
+    "source": "cinzel",
+    "weight": 540,
+    "width": 1.1,
+    "tilt": 0,
+    "spacing": 72
+  },
+  "blackpink-jump": {
+    "group": "blackpink",
+    "title": "JUMP",
+    "coverText": "JUMP",
+    "source": "barlowcondensed",
+    "weight": 880,
+    "italic": true,
+    "width": 0.86,
+    "tilt": 12,
+    "spacing": 26
+  },
+  "blackpink-deadline": {
+    "group": "blackpink",
+    "title": "DEADLINE",
+    "coverText": "DEADLINE",
+    "source": "ebgaramond",
+    "weight": 770,
+    "width": 1.07,
+    "tilt": 0,
+    "spacing": 82
+  },
+  "seventeen-debut": {
+    "group": "seventeen",
+    "title": "SEVENTEEN 正式出道",
+    "coverText": "17 CARAT",
+    "source": "orbitron",
+    "weight": 560,
+    "width": 1.1,
+    "tilt": 1,
+    "spacing": 39
+  },
+  "seventeen-17-carat": {
+    "group": "seventeen",
+    "title": "17 CARAT",
+    "coverText": "17 CARAT",
+    "source": "orbitron",
+    "weight": 560,
+    "width": 1.1,
+    "tilt": 1,
+    "spacing": 39
+  },
+  "seventeen-boys-be": {
+    "group": "seventeen",
+    "title": "BOYS BE",
+    "coverText": "BOYS BE",
+    "source": "outfit",
+    "weight": 530,
+    "width": 0.91,
+    "tilt": 0,
+    "spacing": 73
+  },
+  "seventeen-love-letter": {
+    "group": "seventeen",
+    "title": "LOVE&LETTER",
+    "coverText": "Seventeen / LOVE",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.04,
+    "tilt": 7,
+    "spacing": 50
+  },
+  "seventeen-love-letter-repackage": {
+    "group": "seventeen",
+    "title": "Love & Letter (Repackage)",
+    "coverText": "Seventeen",
+    "source": "yellowtail",
+    "weight": 400,
+    "width": 1.09,
+    "tilt": 1,
+    "spacing": 44
+  },
+  "seventeen-going-seventeen": {
+    "group": "seventeen",
+    "title": "Going Seventeen",
+    "coverText": "Going Seventeen",
+    "source": "ebgaramond",
+    "weight": 820,
+    "width": 0.97,
+    "tilt": 0,
+    "spacing": 27
+  },
+  "seventeen-al1": {
+    "group": "seventeen",
+    "title": "Al1",
+    "coverText": "Alone / 01",
+    "source": "archivo",
+    "weight": 950,
+    "width": 1.03,
+    "tilt": 0,
+    "spacing": 32
+  },
+  "seventeen-teen-age": {
+    "group": "seventeen",
+    "title": "TEEN, AGE",
+    "coverText": "TEEN, AGE",
+    "source": "anton",
+    "weight": 400,
+    "width": 0.88,
+    "tilt": -2,
+    "spacing": 46
+  },
+  "seventeen-directors-cut": {
+    "group": "seventeen",
+    "title": "DIRECTOR'S CUT",
+    "coverText": "Sunset",
+    "source": "montserrat",
+    "weight": 640,
+    "width": 1.01,
+    "tilt": -3,
+    "spacing": 40
+  },
+  "seventeen-you-make-my-day": {
+    "group": "seventeen",
+    "title": "YOU MAKE MY DAY",
+    "coverText": null,
+    "motif": "缎带几何与钻石折线",
+    "source": "outfit",
+    "weight": 650,
+    "width": 0.96,
+    "tilt": -4,
+    "spacing": 47
+  },
+  "seventeen-you-made-my-dawn": {
+    "group": "seventeen",
+    "title": "YOU MADE MY DAWN",
+    "coverText": null,
+    "motif": "立体盒面上的三角形与折线",
+    "source": "orbitron",
+    "weight": 710,
+    "width": 0.94,
+    "tilt": 0,
+    "spacing": 56
+  },
+  "seventeen-an-ode": {
+    "group": "seventeen",
+    "title": "An Ode",
+    "coverText": "An Ode",
+    "source": "ebgaramond",
+    "weight": 560,
+    "width": 1.09,
+    "tilt": 0,
+    "spacing": 34
+  },
+  "seventeen-heng-garae": {
+    "group": "seventeen",
+    "title": "Heng:garae",
+    "coverText": "헹가래",
+    "source": "caveat",
+    "weight": 450,
+    "width": 1.05,
+    "tilt": -7,
+    "spacing": 45
+  },
+  "seventeen-semicolon": {
+    "group": "seventeen",
+    "title": "; [Semicolon]",
+    "coverText": "Semicolon",
+    "source": "fredoka",
+    "weight": 490,
+    "width": 1.06,
+    "tilt": 0,
+    "spacing": 47
+  },
+  "seventeen-your-choice": {
+    "group": "seventeen",
+    "title": "Your Choice",
+    "coverText": "Your Choice",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 0.94,
+    "tilt": 4,
+    "spacing": 49
+  },
+  "seventeen-attacca": {
+    "group": "seventeen",
+    "title": "Attacca",
+    "coverText": "Attacca",
+    "source": "bodonimoda",
+    "weight": 510,
+    "width": 1.03,
+    "tilt": 4,
+    "spacing": 54
+  },
+  "seventeen-face-the-sun": {
+    "group": "seventeen",
+    "title": "Face the Sun",
+    "coverText": "Face the Sun",
+    "source": "bodonimoda",
+    "weight": 580,
+    "width": 0.83,
+    "tilt": -4,
+    "spacing": 28
+  },
+  "seventeen-sector-17": {
+    "group": "seventeen",
+    "title": "SECTOR 17",
+    "coverText": "Sector 17",
+    "source": "cinzel",
+    "weight": 590,
+    "width": 0.97,
+    "tilt": 1,
+    "spacing": 36
+  },
+  "seventeen-seventeenth-heaven": {
+    "group": "seventeen",
+    "title": "SEVENTEENTH HEAVEN",
+    "coverText": "SEVENTEENTH HEAVEN",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 0.86,
+    "tilt": 5,
+    "spacing": 48
+  },
+  "seventeen-fml": {
+    "group": "seventeen",
+    "title": "FML",
+    "coverText": "F M L",
+    "source": "ibmplexmono",
+    "weight": 640,
+    "width": 0.93,
+    "tilt": 0,
+    "spacing": 66
+  },
+  "seventeen-17-is-right-here": {
+    "group": "seventeen",
+    "title": "17 IS RIGHT HERE",
+    "coverText": "17 IS RIGHT HERE",
+    "source": "robotoslab",
+    "weight": 620,
+    "width": 0.86,
+    "tilt": 0,
+    "spacing": 36
+  },
+  "seventeen-spill-the-feels": {
+    "group": "seventeen",
+    "title": "SPILL THE FEELS",
+    "coverText": "SPILL THE FEELS / SEVENTEEN",
+    "source": "spacegrotesk",
+    "weight": 760,
+    "width": 0.94,
+    "tilt": 0,
+    "spacing": 36
+  },
+  "seventeen-happy-burstday": {
+    "group": "seventeen",
+    "title": "HAPPY BURSTDAY",
+    "coverText": "HAPPY BURSTDAY",
+    "source": "robotoslab",
+    "weight": 900,
+    "width": 1.13,
+    "tilt": -2,
+    "spacing": 33
+  },
+  "ilife-hoshiiro-traveler-video": {
+    "group": "ilife",
+    "title": "星色トラベラー",
+    "coverText": "星色トラベラー",
+    "source": "cormorantgaramond",
+    "weight": 600,
+    "italic": true,
+    "width": 0.99,
+    "tilt": 2,
+    "spacing": 45
+  },
+  "ilife-first-live": {
+    "group": "ilife",
+    "title": "iLiFE! 首场无观众公演",
+    "coverText": "プレデビューLIVE / 19:30start",
+    "source": "archivo",
+    "weight": 905,
+    "width": 1.06,
+    "tilt": 4,
+    "spacing": 42
+  },
+  "ilife-debut": {
+    "group": "ilife",
+    "title": "iLiFE! 舞台出道",
+    "coverText": "プレデビューLIVE / 19:30start",
+    "source": "archivo",
+    "weight": 905,
+    "width": 1.06,
+    "tilt": 4,
+    "spacing": 42
+  },
+  "ilife-mugen-daisuki": {
+    "group": "ilife",
+    "title": "むげんだいすき",
+    "coverText": "むげんだいすき",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 1.03,
+    "tilt": 5,
+    "spacing": 44
+  },
+  "ilife-kimi-sen": {
+    "group": "ilife",
+    "title": "君セン!",
+    "coverText": "キミセン",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 0.98,
+    "tilt": 1,
+    "spacing": 54
+  },
+  "ilife-idol-life-starter-pack": {
+    "group": "ilife",
+    "title": "アイドルライフスターターパック",
+    "coverText": "アイドルライフスターターパック",
+    "source": "fredoka",
+    "weight": 750,
+    "width": 0.95,
+    "tilt": -3,
+    "spacing": 47
+  },
+  "ilife-ilife-starter-pack": {
+    "group": "ilife",
+    "title": "アイライフスターターパック!",
+    "coverText": "アイライフスターターパック",
+    "source": "lilitaone",
+    "weight": 400,
+    "width": 0.96,
+    "tilt": 5,
+    "spacing": 43
+  },
+  "ilife-booster-pack": {
+    "group": "ilife",
+    "title": "アイドルライフブースターパック",
+    "coverText": "アイドルライフブースターパック",
+    "source": "lilitaone",
+    "weight": 400,
+    "width": 1.1,
+    "tilt": -3,
+    "spacing": 51
+  },
+  "ilife-cyclone-life": {
+    "group": "ilife",
+    "title": "サイクロンライフ",
+    "coverText": "サイクロンライフ",
+    "source": "archivo",
+    "weight": 970,
+    "italic": true,
+    "width": 1.16,
+    "tilt": 5,
+    "spacing": 39
+  },
+  "ilife-love-code": {
+    "group": "ilife",
+    "title": "#ラブコード",
+    "coverText": "#ラブコード",
+    "source": "orbitron",
+    "weight": 720,
+    "width": 1.05,
+    "tilt": -1,
+    "spacing": 34
+  },
+  "ilife-nobishiro-glitter": {
+    "group": "ilife",
+    "title": "のびしろグリッター",
+    "coverText": "のびしろグリッター",
+    "source": "rubikbubbles",
+    "weight": 400,
+    "width": 1.02,
+    "tilt": -2,
+    "spacing": 53
+  },
+  "ilife-kiss-hug": {
+    "group": "ilife",
+    "title": "キスハグ侵略者!",
+    "coverText": "キスハグ侵略者！",
+    "source": "delagothicone",
+    "weight": 400,
+    "width": 1.09,
+    "tilt": 5,
+    "spacing": 46
+  },
+  "ilife-loml": {
+    "group": "ilife",
+    "title": "LOML",
+    "coverText": "LOML",
+    "source": "orbitron",
+    "weight": 890,
+    "width": 1.09,
+    "tilt": 0,
+    "spacing": 31
+  },
+  "ilife-extra-pack": {
+    "group": "ilife",
+    "title": "アイドルライフエクストラパック",
+    "coverText": "アイドルライフエクストラパック",
+    "source": "baloo2",
+    "weight": 860,
+    "width": 1.04,
+    "tilt": -1,
+    "spacing": 39
+  },
+  "ilife-critical-pretty": {
+    "group": "ilife",
+    "title": "くりてぃかる♡ぷりちー",
+    "coverText": "くりてぃかる♡ぷりちー",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 1.12,
+    "tilt": 3,
+    "spacing": 44
+  },
+  "ilife-one-life": {
+    "group": "ilife",
+    "title": "ONE LiFE! 日本武道馆公演",
+    "coverText": "ONE LiFE!",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 1.07,
+    "tilt": 5,
+    "spacing": 40
+  },
+  "ilife-to-be-alive": {
+    "group": "ilife",
+    "title": "To be alive",
+    "coverText": "To be alive",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.08,
+    "tilt": 12,
+    "spacing": 51
+  },
+  "ilife-meromera": {
+    "group": "ilife",
+    "title": "メロメラ",
+    "coverText": "メロメラ",
+    "source": "archivo",
+    "weight": 970,
+    "italic": true,
+    "width": 1.22,
+    "tilt": 8,
+    "spacing": 27
+  },
+  "ilife-brave-groove": {
+    "group": "ilife",
+    "title": "BRAVE GROOVE",
+    "coverText": null,
+    "motif": "青い星形とイラストの角型アクセント",
+    "source": "orbitron",
+    "weight": 690,
+    "width": 1.03,
+    "tilt": 4,
+    "spacing": 36
+  },
+  "ilife-my-hero": {
+    "group": "ilife",
+    "title": "MY HERO",
+    "coverText": "My Hero",
+    "source": "pinyonscript",
+    "weight": 400,
+    "width": 1.14,
+    "tilt": 4,
+    "spacing": 51
+  },
+  "ilife-kyawapoppindoo": {
+    "group": "ilife",
+    "title": "きゃわぽっぴんどぅー",
+    "coverText": "Kyawa☆Poppin'Doo!",
+    "source": "rubikbubbles",
+    "weight": 400,
+    "width": 1.05,
+    "tilt": 7,
+    "spacing": 60
+  },
+  "ilife-megalife-live": {
+    "group": "ilife",
+    "title": "MEGALiFE! 横滨公演",
+    "coverText": "アイドルライフメガパック",
+    "source": "titanone",
+    "weight": 400,
+    "width": 1.05,
+    "tilt": -3,
+    "spacing": 53
+  },
+  "ilife-mega-pack": {
+    "group": "ilife",
+    "title": "アイドルライフメガパック",
+    "coverText": "アイドルライフメガパック",
+    "source": "titanone",
+    "weight": 400,
+    "width": 1.05,
+    "tilt": -3,
+    "spacing": 53
+  },
+  "ilife-aijo-get-more-dissonance": {
+    "group": "ilife",
+    "title": "愛情 Get more ディソナンス",
+    "coverText": "愛情Get moreディソナンス",
+    "source": "cormorantgaramond",
+    "weight": 560,
+    "italic": true,
+    "width": 1.04,
+    "tilt": 2,
+    "spacing": 45
+  },
+  "izna-n-a": {
+    "group": "izna",
+    "title": "N/a",
+    "coverText": "N/a",
+    "source": "unbounded",
+    "weight": 950,
+    "width": 1.05,
+    "tilt": 0,
+    "spacing": 33
+  },
+  "izna-sign": {
+    "group": "izna",
+    "title": "SIGN",
+    "coverText": "SIGN",
+    "source": "bodonimoda",
+    "weight": 650,
+    "width": 1.07,
+    "tilt": -3,
+    "spacing": 40
+  },
+  "izna-sass": {
+    "group": "izna",
+    "title": "SASS (Prod. THE HUB)",
+    "coverText": "WORLD OF STREET WOMAN FIGHTER / OST",
+    "source": "barlowcondensed",
+    "weight": 770,
+    "width": 0.87,
+    "tilt": 0,
+    "spacing": 30
+  },
+  "izna-beep": {
+    "group": "izna",
+    "title": "BEEP",
+    "coverText": null,
+    "motif": "圆边心形糖果吊坠",
+    "source": "fredoka",
+    "weight": 670,
+    "width": 1.14,
+    "tilt": -1,
+    "spacing": 44
+  },
+  "izna-not-just-pretty": {
+    "group": "izna",
+    "title": "Not Just Pretty",
+    "coverText": "NOT JUST Pretty / Mamma Mia!",
+    "source": "pinyonscript",
+    "weight": 400,
+    "width": 1.02,
+    "tilt": 7,
+    "spacing": 46
+  },
+  "izna-fancon": {
+    "group": "izna",
+    "title": "izna 首场 FAN-CON《Not Just Pretty》",
+    "coverText": "Not Just Pretty",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 1.13,
+    "tilt": 4,
+    "spacing": 49
+  },
+  "izna-psycho": {
+    "group": "izna",
+    "title": "Psycho (From “Operation: True Love”)",
+    "coverText": "Psycho",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.09,
+    "tilt": 8,
+    "spacing": 43
+  },
+  "izna-love-all": {
+    "group": "izna",
+    "title": "Love All",
+    "coverText": "Love All",
+    "source": "yellowtail",
+    "weight": 400,
+    "width": 1.13,
+    "tilt": 0,
+    "spacing": 43
+  },
+  "izna-set-the-tempo": {
+    "group": "izna",
+    "title": "SET THE TEMPO",
+    "coverText": "Set The Tempo",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 1.12,
+    "tilt": 8,
+    "spacing": 44
+  },
+  "izna-handle-with-care": {
+    "group": "izna",
+    "title": "HANDLE WITH CARE",
+    "coverText": "HANDLE WITH CARE",
+    "source": "rubikbubbles",
+    "weight": 400,
+    "width": 1.09,
+    "tilt": -1,
+    "spacing": 49
+  },
+  "izna-tour": {
+    "group": "izna",
+    "title": "izna《WHO DAT GIRL?》首尔站",
+    "coverText": "WHO DAT?",
+    "source": "unbounded",
+    "weight": 920,
+    "width": 0.98,
+    "tilt": 0,
+    "spacing": 30
+  }
+}

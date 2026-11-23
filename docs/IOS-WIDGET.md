@@ -1,6 +1,6 @@
 # 在 iPhone 主屏幕安装 RE:DEBUT 小组件
 
-小号和中号都在中央显示带柔和阴影的原封面。背景沿用网页上的封面花纹或取色，日期字体使用 iPhone 上与封面接近的字形。《BORN TO BE》与网页共用专门重绘的宽体数字，中号沿用封面式两行排版，小号用一行显示。左上角显示团标和活动或发行名称，右下角显示日期。部分原封面随脚本分发，可离线显示。其他封面从档案的官方图源加载，脚本会缓存最近读取的原封面。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
+小号和中号都在中央显示带柔和阴影的原封面。背景沿用网页上的封面花纹或取色，日期与网页共用封面专属数字轮廓。中号随封面使用对应排法，小号统一为单行。左上角显示团标和活动或发行名称，右下角显示日期。部分原封面随脚本分发，可离线显示。其他封面从档案的官方图源加载，脚本会缓存最近读取的原封面。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
 
 小组件通过 Scriptable 运行，脚本自带六个团体的档案。团标取自 [TWICE](https://www.twicejapan.com/)、[SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/)、[BLACKPINK](https://shop.blackpinkmusic.com/)、[ITZY](https://www.itzyjapan.com/)、[iLiFE!](https://ilife-heroines.com/) 和 [izna](https://izna-official.jp/s/n198/) 的官方站点，归各自权利人。
 

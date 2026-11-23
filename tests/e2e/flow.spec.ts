@@ -286,7 +286,7 @@ test('izna starts at N/a and can jump to another release from its archive', asyn
   await page.getByRole('searchbox').fill('SIGN');
   await page.getByRole('group', { name: 'SIGN的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
   await expect(page.locator('.cover--original .date-heading')).toHaveAccessibleName('2025.03.31');
-  await expect(page.locator('.cover--original .date-heading')).toHaveCSS('font-family', /^Georgia/);
+  await expect(page.locator('.cover--original .date-heading')).toHaveCSS('font-family', /REDEBUT Cover Date izna-sign/);
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await page.getByRole('searchbox').fill('HANDLE WITH CARE');
   await page.getByRole('group', { name: 'HANDLE WITH CARE的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
@@ -317,10 +317,10 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(cover).toHaveCSS('background-image', 'none');
   await expect(date).toHaveCSS('color', 'rgb(232, 101, 92)');
   await expect(cover).toHaveAttribute('data-date-layout', 'trailing');
-  await expect(date).toHaveCSS('font-family', /^"Born Date"/);
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date itzy-born-to-be/);
   const [loaded, yearRight, monthRight] = await date.evaluate(async heading => {
     await document.fonts.ready;
-    const font = [...document.fonts].find(face => face.family === 'Born Date');
+    const font = [...document.fonts].find(face => face.family === 'REDEBUT Cover Date itzy-born-to-be');
     const lines = [...heading.querySelectorAll('time span')];
     return [font?.status === 'loaded', ...lines.map(line => line.getBoundingClientRect().right)] as const;
   });
@@ -353,7 +353,7 @@ test('lettering, solid-background objects, and photos display the original cover
     .getByRole('button', { name: '跳到这一天' }).click();
   await expect(original).toHaveAttribute('src', /blackpink-album-thealbum\.jpg$/);
   await expect(cover).toHaveCSS('background-color', 'rgb(21, 10, 14)');
-  await expect(date).toHaveCSS('font-family', /^Georgia/);
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date blackpink-the-album/);
 
   await groups.selectOption('ilife');
   await expect(date).toHaveAccessibleName('2020.07.19');
@@ -377,7 +377,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(cover).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(cover).toHaveCSS('background-image', 'none');
   await expect(date).toHaveCSS('color', 'rgb(161, 34, 90)');
-  await expect(date).toHaveCSS('font-family', /^Courgette/);
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date story-begins/);
 
   const jumpTo = async (title: string) => {
     await page.getByRole('link', { name: '档案馆', exact: true }).click();
@@ -390,7 +390,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(date).toHaveAccessibleName('2017.12.11');
   await expect(cover).toHaveCSS('background-color', 'rgb(2, 121, 83)');
   await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
-  await expect(date).toHaveCSS('font-family', /^Courgette/);
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date merry-happy/);
   expect(await cover.evaluate(async panel => {
     await document.fonts.ready;
     const coverLeft = panel.querySelector('.cover-original')!.getBoundingClientRect().left;
@@ -407,11 +407,20 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(cover).toHaveAttribute('data-pattern', 'field');
   await expect(cover).toHaveCSS('background-color', 'rgb(241, 215, 188)');
   await expect(date).toHaveCSS('color', 'rgb(107, 36, 56)');
-  await expect(date).toHaveCSS('font-family', /^"Barlow Condensed Date"/);
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date between/);
+
+  await jumpTo('With YOU-th');
+  await expect(cover).toHaveAttribute('data-date-cover', 'with-you-th');
+  await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date with-you-th/);
+  await expect(date).toHaveAccessibleName('2024.02.23');
+  await expect.poll(() => date.evaluate(() => {
+    return [...document.fonts].some(face => face.family === 'REDEBUT Cover Date with-you-th' && face.status === 'loaded');
+  })).toBe(true);
 
   await jumpTo('SIGNAL');
   await expect(page.getByRole('heading', { name: '2017.05.15' })).toBeVisible();
   await expect(page.locator('.cover-visual')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '2017.05.15' })).toHaveCSS('font-family', /REDEBUT Cover Date signal/);
 });
 
 test('the history artwork and theme follow the date, with defaults for failed or empty days', async ({ page }) => {

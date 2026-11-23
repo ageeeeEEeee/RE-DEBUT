@@ -90,8 +90,8 @@ export async function widgetPoster(record, wide) {
   if (record?.artwork) {
     const image = await loadCover(record.artwork);
     if (image) {
-      const [background, ink, dateStyle] = coverDesigns[record.id] ?? defaultCoverDesign;
-      return { image: centeredCover(record, image, background, wide), ink, dateStyle };
+      const [background, ink] = coverDesigns[record.id] ?? defaultCoverDesign;
+      return { image: centeredCover(record, image, background, wide), ink };
     }
   }
   const image = wide && decodeAsset(defaultArtwork);

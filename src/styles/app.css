@@ -1,19 +1,3 @@
-@font-face {
-  font-family: 'Barlow Condensed Date';
-  src: url('../assets/fonts/barlow-condensed-date.woff2') format('woff2');
-  unicode-range: U+002E, U+0030-0039;
-  font-weight: 800;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Born Date';
-  src: url('../assets/fonts/born-date.woff2') format('woff2');
-  unicode-range: U+002E, U+0030-0039;
-  font-weight: 900;
-  font-display: swap;
-}
-
 :root {
   font-family: var(--body-font);
   color-scheme: light;
@@ -169,66 +153,33 @@ footer svg { color: var(--accent); }
 }
 .cover--original .cover-content p,
 .cover--original .cover-content p .muted { color: var(--cover-ink); }
-.cover--original .date-heading {
+.cover[data-date-cover] .date-heading {
+  font-family: var(--cover-date-face, var(--body-font));
   font-size: clamp(4.2rem, 8vw, 6.1rem);
-  font-weight: 750;
-  line-height: .94;
-  letter-spacing: -.055em;
+  font-weight: 400;
+  line-height: var(--cover-date-leading, .94);
+  letter-spacing: 0;
   margin-block: 15px 18px;
 }
-.cover--original .date-heading time { display: inline-grid; }
-.cover--original .date-heading span { display: block; }
-.cover--original .date-heading span + span { margin-top: .08em; }
-.cover--original[data-date-layout="staggered"] .date-heading span + span { margin-inline-start: .21em; }
-.cover--original[data-date-layout="centered"] .date-heading time { justify-items: center; }
-.cover--original[data-date-layout="trailing"] .date-heading time { justify-items: end; }
-.cover--original[data-date-layout="trailing"] .date-heading span + span { font-size: .76em; margin-top: .14em; }
-.cover--original[data-date-layout="caption"] .date-heading span:first-child { font-size: .68em; letter-spacing: .015em; }
-.cover--original[data-date-style="condensed"] .date-heading {
-  font-family: 'Barlow Condensed Date', Impact, var(--body-font);
-  font-weight: 800;
-  letter-spacing: -.025em;
-}
-.cover--original:is([data-date-style="serif"], [data-date-style="serif-italic"]) .date-heading {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 700;
-}
-.cover--original[data-date-style="serif-italic"] .date-heading { font-style: italic; }
-.cover--original[data-date-style="script"] .date-heading {
-  font-family: var(--handwriting);
-  font-weight: 400;
-  letter-spacing: -.045em;
-}
-.cover--original[data-date-style="rounded"] .date-heading {
-  font-family: ui-rounded, 'Arial Rounded MT Bold', var(--body-font);
-  font-weight: 800;
-}
-.cover--original[data-date-style="mono"] .date-heading {
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  font-size: clamp(3.8rem, 7vw, 5.5rem);
-}
-.cover--original[data-date-style="geometric"] .date-heading {
-  font-family: 'Century Gothic', 'Avenir Next', var(--body-font);
-  font-weight: 660;
-  letter-spacing: -.04em;
-}
-.cover--original[data-date-style="fine-serif"] .date-heading {
-  font-family: 'Bodoni 72', Didot, 'Times New Roman', serif;
-  font-weight: 500;
-  letter-spacing: -.025em;
-}
-.cover--original[data-date-style="extended"] .date-heading {
-  font-family: 'Born Date', 'Arial Black', var(--body-font);
+.cover[data-date-cover] .date-heading time { display: inline-grid; }
+.cover[data-date-cover] .date-heading span { display: block; }
+.cover[data-date-cover] .date-heading span + span { margin-top: .08em; }
+.cover[data-date-cover][data-date-layout="staggered"] .date-heading span + span { margin-inline-start: .21em; }
+.cover[data-date-cover][data-date-layout="centered"] .date-heading time { justify-items: center; }
+.cover[data-date-cover][data-date-layout="trailing"] .date-heading time { justify-items: end; }
+.cover[data-date-cover][data-date-layout="trailing"] .date-heading span + span { font-size: .76em; margin-top: .14em; }
+.cover[data-date-cover][data-date-layout="caption"] .date-heading span:first-child { font-size: .68em; letter-spacing: .015em; }
+.cover[data-date-cover][data-date-style="mono"] .date-heading { font-size: clamp(3.8rem, 7vw, 5.5rem); }
+.cover[data-date-cover][data-date-style="extended"] .date-heading {
   font-size: clamp(3.35rem, 7.8vw, 6.1rem);
-  font-weight: 900;
   line-height: .8;
   letter-spacing: 0;
 }
 @media (min-width: 970px) {
-  .cover--original[data-date-layout="inline"] .date-heading { font-size: clamp(2.4rem, 4.7vw, 4.1rem); }
-  .cover--original[data-date-layout="inline"] .date-heading time,
-  .cover--original[data-date-layout="inline"] .date-heading span { display: inline; }
-  .cover--original[data-date-layout="inline"] .date-heading span:first-child::after { content: '.'; }
+  .cover[data-date-cover][data-date-layout="inline"] .date-heading { font-size: clamp(2.4rem, 4.7vw, 4.1rem); }
+  .cover[data-date-cover][data-date-layout="inline"] .date-heading time,
+  .cover[data-date-cover][data-date-layout="inline"] .date-heading span { display: inline; }
+  .cover[data-date-cover][data-date-layout="inline"] .date-heading span:first-child::after { content: '.'; }
 }
 .kicker { display: flex; align-items: center; gap: 8px; color: var(--accent-dark); font-size: .94rem; font-weight: 650; margin-bottom: 15px; }
 .cover .kicker { width: fit-content; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 72%); }
@@ -419,9 +370,9 @@ select { appearance: none; padding-right: 31px; background-image: linear-gradien
   .cover--original { min-height: clamp(305px, 84vw, 380px); grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
   .cover--original > .kicker { grid-column: 1 / -1; }
   .cover-original { grid-row: 2; max-height: 210px; }
-  .cover--original .date-heading { font-size: clamp(2.2rem, 10.5vw, 4.4rem); margin-block: 15px; }
-  .cover--original[data-date-style="mono"] .date-heading { font-size: clamp(1.95rem, 9.3vw, 3.9rem); }
-  .cover--original[data-date-style="extended"] .date-heading { font-size: clamp(1.7rem, 8.5vw, 3.65rem); }
+  .cover[data-date-cover] .date-heading { font-size: clamp(2.2rem, 10.5vw, 4.4rem); margin-block: 15px; }
+  .cover[data-date-cover][data-date-style="mono"] .date-heading { font-size: clamp(1.95rem, 9.3vw, 3.9rem); }
+  .cover[data-date-cover][data-date-style="extended"] .date-heading { font-size: clamp(1.7rem, 8.5vw, 3.65rem); }
   .cover--original[data-pattern="tile"] { background-size: calc(var(--cover-tile-size) * .7) auto; }
   .cover p { max-width: 32ch; }
   .cover-content > .kicker { margin-bottom: 11px; }

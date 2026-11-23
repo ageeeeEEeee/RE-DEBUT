@@ -15,6 +15,7 @@ import GroupMark from './GroupMark';
 import { readTheme, normalizeTheme, themeKey, type ThemeId } from '../styles/themes';
 import '../styles/theme.css';
 import '../styles/app.css';
+import '../assets/fonts/cover-dates/faces.css';
 import '../styles/cjk.css';
 
 const defaultZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -31,25 +32,26 @@ function Badge({ children }: { children: ReactNode }) {
 }
 
 type JourneyArtwork = {
-  source: string;
+  id: string;
+  source?: string;
   design: CoverDesign;
   pattern?: CoverPattern;
   patternSource?: string;
 };
 
 function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode }) {
-  const colors = artwork && {
+  const colors: CSSProperties | undefined = artwork?.source ? {
     '--cover-background': artwork.design[0],
     '--cover-ink': artwork.design[1],
     backgroundImage: artwork.patternSource ? `url("${artwork.patternSource}")` : undefined,
     '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined
-  } as CSSProperties;
-  return <section className={'cover' + (artwork ? ' cover--original' : '') + (badge ? ' cover--journey' : '')} style={colors}
-    data-date-style={artwork?.design[2]} data-date-layout={artwork?.design[3]} data-pattern={artwork?.pattern?.mode}>
-    {!artwork && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
+  } as CSSProperties : undefined;
+  return <section className={'cover' + (artwork?.source ? ' cover--original' : '') + (badge ? ' cover--journey' : '')} style={colors}
+    data-date-cover={artwork?.id} data-date-style={artwork?.design[2]} data-date-layout={artwork?.design[3]} data-pattern={artwork?.pattern?.mode}>
+    {!artwork?.source && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}</div>
-    {artwork && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"/>}
+    {artwork?.source && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"/>}
   </section>;
 }
 
@@ -85,9 +87,10 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
       root.style.removeProperty('--history-saturation');
     };
   }, [palette]);
-  if (!source || !item) return undefined;
+  if (!item?.artwork) return undefined;
   return {
-    source,
+    id: item.id,
+    source: source || undefined,
     design: coverDesigns[item.id] ?? defaultCoverDesign,
     pattern: coverPatterns[item.id],
     patternSource: coverPatternAsset(item.id),

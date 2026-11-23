@@ -1,0 +1,438 @@
+{
+  "allura": {
+    "400": {
+      "file": "Allura-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/allura/Allura-Regular.ttf"
+    }
+  },
+  "anton": {
+    "400": {
+      "file": "Anton-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/anton/Anton-Regular.ttf"
+    }
+  },
+  "archivo": {
+    "890": {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+    },
+    "1000": {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+    },
+    "960": {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+    },
+    "950": {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+    },
+    "905": {
+      "file": "Archivo[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo%5Bwdth%2Cwght%5D.ttf"
+    },
+    "970i": {
+      "file": "Archivo-Italic[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/archivo/Archivo-Italic%5Bwdth%2Cwght%5D.ttf"
+    }
+  },
+  "baloo2": {
+    "860": {
+      "file": "Baloo2[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/baloo2/Baloo2%5Bwght%5D.ttf"
+    }
+  },
+  "barlowcondensed": {
+    "610": {
+      "file": "BarlowCondensed-SemiBold.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf"
+    },
+    "760": {
+      "file": "BarlowCondensed-ExtraBold.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/barlowcondensed/BarlowCondensed-ExtraBold.ttf"
+    },
+    "770": {
+      "file": "BarlowCondensed-ExtraBold.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/barlowcondensed/BarlowCondensed-ExtraBold.ttf"
+    },
+    "880i": {
+      "file": "BarlowCondensed-BlackItalic.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/barlowcondensed/BarlowCondensed-BlackItalic.ttf"
+    }
+  },
+  "bodonimoda": {
+    "680": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "660": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "760": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "490": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "550": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "400": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "410": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "710": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "510": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "580": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "650": {
+      "file": "BodoniModa[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa%5Bopsz%2Cwght%5D.ttf"
+    },
+    "610i": {
+      "file": "BodoniModa-Italic[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf"
+    },
+    "450i": {
+      "file": "BodoniModa-Italic[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf"
+    },
+    "540i": {
+      "file": "BodoniModa-Italic[opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/bodonimoda/BodoniModa-Italic%5Bopsz%2Cwght%5D.ttf"
+    }
+  },
+  "caveat": {
+    "690": {
+      "file": "Caveat[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/caveat/Caveat%5Bwght%5D.ttf"
+    },
+    "450": {
+      "file": "Caveat[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/caveat/Caveat%5Bwght%5D.ttf"
+    }
+  },
+  "cherrybombone": {
+    "400": {
+      "file": "CherryBombOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cherrybombone/CherryBombOne-Regular.ttf"
+    }
+  },
+  "cinzel": {
+    "680": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    },
+    "690": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    },
+    "650": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    },
+    "540": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    },
+    "590": {
+      "file": "Cinzel[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cinzel/Cinzel%5Bwght%5D.ttf"
+    }
+  },
+  "cormorantgaramond": {
+    "620": {
+      "file": "CormorantGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+    },
+    "460": {
+      "file": "CormorantGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+    },
+    "500": {
+      "file": "CormorantGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+    },
+    "540": {
+      "file": "CormorantGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+    },
+    "710": {
+      "file": "CormorantGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"
+    },
+    "600i": {
+      "file": "CormorantGaramond-Italic[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+    },
+    "560i": {
+      "file": "CormorantGaramond-Italic[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/cormorantgaramond/CormorantGaramond-Italic%5Bwght%5D.ttf"
+    }
+  },
+  "delagothicone": {
+    "400": {
+      "file": "DelaGothicOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/delagothicone/DelaGothicOne-Regular.ttf"
+    }
+  },
+  "ebgaramond": {
+    "710": {
+      "file": "EBGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+    },
+    "770": {
+      "file": "EBGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+    },
+    "820": {
+      "file": "EBGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+    },
+    "560": {
+      "file": "EBGaramond[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/ebgaramond/EBGaramond%5Bwght%5D.ttf"
+    }
+  },
+  "fraunces": {
+    "950": {
+      "file": "Fraunces[SOFT,WONK,opsz,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf"
+    }
+  },
+  "fredoka": {
+    "720": {
+      "file": "Fredoka[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
+    },
+    "490": {
+      "file": "Fredoka[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
+    },
+    "750": {
+      "file": "Fredoka[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
+    },
+    "670": {
+      "file": "Fredoka[wdth,wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/fredoka/Fredoka%5Bwdth%2Cwght%5D.ttf"
+    }
+  },
+  "greatvibes": {
+    "400": {
+      "file": "GreatVibes-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/greatvibes/GreatVibes-Regular.ttf"
+    }
+  },
+  "ibmplexmono": {
+    "640": {
+      "file": "IBMPlexMono-SemiBold.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/ibmplexmono/IBMPlexMono-SemiBold.ttf"
+    }
+  },
+  "josefinsans": {
+    "480": {
+      "file": "JosefinSans[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/josefinsans/JosefinSans%5Bwght%5D.ttf"
+    }
+  },
+  "kaushanscript": {
+    "400": {
+      "file": "KaushanScript-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/kaushanscript/KaushanScript-Regular.ttf"
+    }
+  },
+  "lilitaone": {
+    "400": {
+      "file": "LilitaOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/lilitaone/LilitaOne-Regular.ttf"
+    }
+  },
+  "lobster": {
+    "400": {
+      "file": "Lobster-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/lobster/Lobster-Regular.ttf"
+    }
+  },
+  "montserrat": {
+    "680": {
+      "file": "Montserrat[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+    },
+    "740": {
+      "file": "Montserrat[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+    },
+    "640": {
+      "file": "Montserrat[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
+    },
+    "790i": {
+      "file": "Montserrat-Italic[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/montserrat/Montserrat-Italic%5Bwght%5D.ttf"
+    }
+  },
+  "orbitron": {
+    "570": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "860": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "560": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "710": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "720": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "890": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    },
+    "690": {
+      "file": "Orbitron[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/orbitron/Orbitron%5Bwght%5D.ttf"
+    }
+  },
+  "oswald": {
+    "700": {
+      "file": "Oswald[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/oswald/Oswald%5Bwght%5D.ttf"
+    }
+  },
+  "outfit": {
+    "760": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    },
+    "680": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    },
+    "720": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    },
+    "640": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    },
+    "530": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    },
+    "650": {
+      "file": "Outfit[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/outfit/Outfit%5Bwght%5D.ttf"
+    }
+  },
+  "permanentmarker": {
+    "400": {
+      "file": "PermanentMarker-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/apache/permanentmarker/PermanentMarker-Regular.ttf"
+    }
+  },
+  "pinyonscript": {
+    "400": {
+      "file": "PinyonScript-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/pinyonscript/PinyonScript-Regular.ttf"
+    }
+  },
+  "playfairdisplay": {
+    "750": {
+      "file": "PlayfairDisplay[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+    },
+    "650": {
+      "file": "PlayfairDisplay[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+    },
+    "760": {
+      "file": "PlayfairDisplay[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+    },
+    "740i": {
+      "file": "PlayfairDisplay-Italic[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/playfairdisplay/PlayfairDisplay-Italic%5Bwght%5D.ttf"
+    }
+  },
+  "robotoslab": {
+    "900": {
+      "file": "RobotoSlab[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/apache/robotoslab/RobotoSlab%5Bwght%5D.ttf"
+    },
+    "620": {
+      "file": "RobotoSlab[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/apache/robotoslab/RobotoSlab%5Bwght%5D.ttf"
+    }
+  },
+  "rubikbubbles": {
+    "400": {
+      "file": "RubikBubbles-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/rubikbubbles/RubikBubbles-Regular.ttf"
+    }
+  },
+  "spacegrotesk": {
+    "760": {
+      "file": "SpaceGrotesk[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf"
+    }
+  },
+  "teko": {
+    "480": {
+      "file": "Teko[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/teko/Teko%5Bwght%5D.ttf"
+    }
+  },
+  "titanone": {
+    "400": {
+      "file": "TitanOne-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/titanone/TitanOne-Regular.ttf"
+    }
+  },
+  "unbounded": {
+    "880": {
+      "file": "Unbounded[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/unbounded/Unbounded%5Bwght%5D.ttf"
+    },
+    "950": {
+      "file": "Unbounded[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/unbounded/Unbounded%5Bwght%5D.ttf"
+    },
+    "920": {
+      "file": "Unbounded[wght].ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/ofl/unbounded/Unbounded%5Bwght%5D.ttf"
+    }
+  },
+  "yellowtail": {
+    "400": {
+      "file": "Yellowtail-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/06bfe0d62a98375cb09c942fa18e68bd32cff057/apache/yellowtail/Yellowtail-Regular.ttf"
+    }
+  }
+}

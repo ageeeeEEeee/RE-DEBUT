@@ -95,7 +95,7 @@ export const coverDesigns: Readonly<Partial<Record<string, CoverDesign>>> = {
   'ilife-cyclone-life': ['#fcfbfc', '#181818', 'rounded', 'centered'],
   'itzy-born-to-be': ['#1e0d0c', '#e8655c', 'extended', 'trailing'],
   'i-got-you': ['#fafdfe', '#181818', 'fine-serif', 'flush'],
-  'with-you-th': ['#e94d39', '#171010', 'script', 'staggered'],
+  'with-you-th': ['#b64532', '#fff0cc', 'script', 'staggered'],
   'ilife-love-code': ['#121e36', '#f8f9f9', 'sans', 'flush'],
   'ilife-nobishiro-glitter': ['#ffe7f3', '#5d4387', 'rounded', 'centered'],
   'seventeen-17-is-right-here': ['#5c5f5f', '#fafbfb', 'serif', 'trailing'],

@@ -25,6 +25,13 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   class Size {
     constructor(readonly width: number, readonly height: number) {}
   }
+  class MockPath {
+    moves: { x: number; y: number }[] = [];
+    move(point: { x: number; y: number }) { this.moves.push(point); }
+    addLine() {}
+    addQuadCurve() {}
+    closeSubpath() {}
+  }
   type Artwork = { format: string; size: Size };
   class DrawContext {
     image?: Artwork;
@@ -32,11 +39,14 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     opaque = true;
     fills: Color[] = [];
     draws: Rect[] = [];
+    paths: MockPath[] = [];
     color = new Color('#000000');
     drawImageInRect(image: Artwork, rect: Rect) { this.image = image; this.rect = rect; this.draws.push(rect); }
+    addPath(path: MockPath) { this.paths.push(path); }
+    fillPath() { this.fills.push(this.color); }
     setFillColor(color: Color) { this.color = color; }
     fillRect() { this.fills.push(this.color); }
-    getImage() { return { image: this.image, rect: this.rect, fills: this.fills, draws: this.draws, opaque: this.opaque }; }
+    getImage() { return { image: this.image, rect: this.rect, fills: this.fills, draws: this.draws, paths: this.paths, opaque: this.opaque }; }
   }
   class TableRow {
     title = '';
@@ -124,7 +134,8 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
         format: bytes[0] === 0xff && bytes[1] === 0xd8 ? 'jpeg' : 'png',
         size: new Size(240, 240)
       }) },
-      Point: class {},
+      Point: class { constructor(readonly x: number, readonly y: number) {} },
+      Path: MockPath,
       LinearGradient: class {},
       Request: class { async loadImage() { throw new Error('Offline'); } },
       URLScheme: { forRunningScript: () => settingsUrl },
@@ -134,7 +145,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   };
 
   const small = await run('small', '预览小号');
-  expect(small.labels.at(-1)).toMatchObject({ value: '2015.10.20', font: { name: 'SnellRoundhand-Bold' } });
+  expect(small.images[1]?.source).toMatchObject({ paths: expect.arrayContaining([expect.any(MockPath)]), opaque: false });
   expect(small.shown?.backgroundImage).toMatchObject({
     image: { format: 'jpeg' }, rect: { x: 79, y: 61, width: 158 }, fills: [{ hex: '#ffffff' }]
   });
@@ -142,7 +153,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const start = journey('seventeen', '2015-05-26');
   files.set(statePath, JSON.stringify({ journey: start, webAddress }));
   const medium = await run('medium', '预览中号');
-  expect(medium.labels.at(-1)).toMatchObject({ value: '2015.05.26', textColor: { hex: '#0d1f79' } });
+  expect(medium.images[1]?.source).toMatchObject({ fills: expect.arrayContaining([{ hex: '#0d1f79' }]), opaque: false });
   expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 244, y: 56, width: 188 }, fills: [{ hex: '#a1a2a9' }] });
   expect(medium.shown?.url).toBe(webAddress);
   expect(medium.images[0]?.url).toBe(settingsUrl);
@@ -150,14 +161,14 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   await run('medium', '选择档案记录');
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: { seventeen: 'seventeen-face-the-sun' } });
   const pinned = await run('medium');
-  expect(pinned.labels.map(entry => entry.value)).toEqual(['Face the Sun', '档案记录', '2022.05.27']);
+  expect(pinned.labels.map(entry => entry.value)).toEqual(['Face the Sun', '档案记录']);
   expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#eaeaea' }] });
-  expect(pinned.labels.at(-1)?.font?.name).toBe('Georgia-Bold');
+  expect(pinned.images[1]?.source).toMatchObject({ opaque: false, fills: expect.arrayContaining([{ hex: '#020202' }]) });
 
   await run('medium', '跟随历史旅程');
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: {} });
   const restored = await run('medium');
-  expect(restored.labels.at(-1)?.value).toBe('2015.05.26');
+  expect(restored.images[1]?.source).toEqual(medium.images[1]?.source);
 
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-20') }));
   const solid = await run('medium');
@@ -166,12 +177,12 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect((await run('medium')).shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2024-11-25') }));
   const izna = await run('medium');
-  expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停', '2024.11.25']);
+  expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停']);
   expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
-  expect(izna.images).toHaveLength(1);
+  expect(izna.images).toHaveLength(2);
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
   const patterned = await run('small');
-  expect(patterned.labels.at(-1)?.font?.name).toBe('rounded');
+  expect(patterned.images[1]?.source).toMatchObject({ opaque: false, fills: expect.arrayContaining([{ hex: '#1d3e68' }]) });
   expect(patterned.shown?.backgroundImage).toMatchObject({
     fills: [{ hex: '#c3d9ee' }],
     draws: expect.arrayContaining([{ x: 48, y: 0, width: 48, height: 48 }])
@@ -179,16 +190,17 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   files.set(statePath, JSON.stringify({ journey: journey('itzy', '2024-01-08') }));
   const bornSmall = (await run('small')).images[1];
   const bornMedium = (await run('medium')).images[1];
-  expect(bornSmall).toMatchObject({ imageSize: { width: 122 }, tintColor: { hex: '#e8655c' }, source: { opaque: false } });
-  expect(bornMedium).toMatchObject({ imageSize: { width: 94 }, tintColor: { hex: '#e8655c' }, source: { opaque: false } });
-  if ('draws' in bornSmall.source && 'draws' in bornMedium.source) {
-    expect(bornSmall.source.draws).toHaveLength(10);
-    expect(bornSmall.source.draws.every(rect => rect.y === 0)).toBe(true);
-    expect(bornMedium.source.draws).toHaveLength(9);
-    expect(bornMedium.source.draws.filter(rect => rect.y > 0)).toHaveLength(5);
-  } else {
-    throw new Error('Expected custom date images drawn by Scriptable');
+  expect(bornSmall).toMatchObject({ imageSize: { width: 123 }, source: { opaque: false } });
+  expect(bornMedium.imageSize?.height).toBeCloseTo(30);
+  for (const [image, count] of [[bornSmall, 10], [bornMedium, 9]] as const) {
+    if (!('paths' in image.source)) throw new Error('Expected native Scriptable paths for the date glyphs');
+    expect(image.source.paths).toHaveLength(count);
+    expect(image.source.paths.every(path => path.moves.length > 0)).toBe(true);
+    expect(image.source.fills).toEqual(Array.from({ length: count }, () => ({ hex: '#e8655c' })));
   }
+  files.set(statePath, JSON.stringify({ journey: journey('twice', '2024-02-23') }));
+  const withYouth = await run('medium');
+  expect(withYouth.images[1]?.source).toMatchObject({ fills: expect.arrayContaining([{ hex: '#fff0cc' }]), opaque: false });
 
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-21') }));
   const empty = await run('small');
