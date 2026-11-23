@@ -100,10 +100,12 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
 }
 
 function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {
-  const [failed, setFailed] = useState('');
-  if (!item.artwork || failed === item.artwork) return null;
-  return <img className={className} src={item.artwork} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async"
-    referrerPolicy="no-referrer" onError={() => setFailed(item.artwork ?? '')}/>;
+  const [failed, setFailed] = useState<string[]>([]);
+  if (!item.artwork) return null;
+  const source = failed.includes(item.artwork) ? bundledCover(item.artwork) : item.artwork;
+  if (!source || failed.includes(source)) return null;
+  return <img className={className} src={source} alt="" loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async"
+    referrerPolicy="no-referrer" onError={() => setFailed(previous => [...previous, source])}/>;
 }
 
 type RecordJourneyAction = 'start' | 'jump';

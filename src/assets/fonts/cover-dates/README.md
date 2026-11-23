@@ -187,3 +187,59 @@
 | SET THE TEMPO | Set The Tempo | [看样张](specimens/izna/izna-set-the-tempo.png) | [WOFF2](typefaces/izna/izna-set-the-tempo.woff2) · [彩色](color-typefaces/izna/izna-set-the-tempo.woff2) |
 | HANDLE WITH CARE | HANDLE WITH CARE | [看样张](specimens/izna/izna-handle-with-care.png) | [WOFF2](typefaces/izna/izna-handle-with-care.woff2) · [彩色](color-typefaces/izna/izna-handle-with-care.woff2) |
 | izna《WHO DAT GIRL?》首尔站 | WHO DAT? | [看样张](specimens/izna/izna-tour.png) | [WOFF2](typefaces/izna/izna-tour.woff2) · [彩色](color-typefaces/izna/izna-tour.woff2) |
+
+## IVE
+
+| 档案 | 封面主体文字或图案 | 1–10 | 字体 |
+| --- | --- | --- | --- |
+| ELEVEN | ELEVEN / IVE | [看样张](specimens/ive/ive-eleven.png) | [WOFF2](typefaces/ive/ive-eleven.woff2) · [彩色](color-typefaces/ive/ive-eleven.woff2) |
+| LOVE DIVE | LOVE / DIVE | [看样张](specimens/ive/ive-love-dive.png) | [WOFF2](typefaces/ive/ive-love-dive.woff2) · [彩色](color-typefaces/ive/ive-love-dive.woff2) |
+| After LIKE | After LIKE | [看样张](specimens/ive/ive-after-like.png) | [WOFF2](typefaces/ive/ive-after-like.woff2) · [彩色](color-typefaces/ive/ive-after-like.woff2) |
+| ELEVEN -Japanese ver.- | IVE / ELEVEN | [看样张](specimens/ive/ive-eleven-jp.png) | [WOFF2](typefaces/ive/ive-eleven-jp.woff2) · [彩色](color-typefaces/ive/ive-eleven-jp.woff2) |
+| LOVE DIVE -Japanese ver.- | LOVE DIVE | [看样张](specimens/ive/ive-love-dive-jp.png) | [WOFF2](typefaces/ive/ive-love-dive-jp.woff2) · [彩色](color-typefaces/ive/ive-love-dive-jp.woff2) |
+| I've IVE | IVE / I’VE / I HAVE | [看样张](specimens/ive/ive-ive-ive.png) | [WOFF2](typefaces/ive/ive-ive-ive.woff2) · [彩色](color-typefaces/ive/ive-ive-ive.woff2) |
+| WAVE | WAVE | [看样张](specimens/ive/ive-wave.png) | [WOFF2](typefaces/ive/ive-wave.woff2) · [彩色](color-typefaces/ive/ive-wave.woff2) |
+| I WANT | IVE I WANT | [看样张](specimens/ive/ive-i-want.png) | [WOFF2](typefaces/ive/ive-i-want.woff2) · [彩色](color-typefaces/ive/ive-i-want.woff2) |
+| I’VE MINE | I’VE MINE | [看样张](specimens/ive/ive-ive-mine.png) | [WOFF2](typefaces/ive/ive-ive-mine.woff2) · [彩色](color-typefaces/ive/ive-ive-mine.woff2) |
+| IVE《SHOW WHAT I HAVE》横滨站 | SHOW WHAT I HAVE | [看样张](specimens/ive/ive-show-what-i-have.png) | [WOFF2](typefaces/ive/ive-show-what-i-have.woff2) · [彩色](color-typefaces/ive/ive-show-what-i-have.woff2) |
+| All Night (feat. Saweetie) | ALL Night | [看样张](specimens/ive/ive-all-night.png) | [WOFF2](typefaces/ive/ive-all-night.woff2) · [彩色](color-typefaces/ive/ive-all-night.woff2) |
+| Will | Will | [看样张](specimens/ive/ive-will.png) | [WOFF2](typefaces/ive/ive-will.woff2) · [彩色](color-typefaces/ive/ive-will.woff2) |
+| IVE SWITCH | IVE / SWITCH | [看样张](specimens/ive/ive-ive-switch.png) | [WOFF2](typefaces/ive/ive-ive-switch.woff2) · [彩色](color-typefaces/ive/ive-ive-switch.woff2) |
+| ALIVE | ALIVE | [看样张](specimens/ive/ive-alive.png) | [WOFF2](typefaces/ive/ive-alive.woff2) · [彩色](color-typefaces/ive/ive-alive.woff2) |
+| IVE EMPATHY | IVE Empathy | [看样张](specimens/ive/ive-ive-empathy.png) | [WOFF2](typefaces/ive/ive-ive-empathy.woff2) · [彩色](color-typefaces/ive/ive-ive-empathy.woff2) |
+| DARE ME | DARE ME | [看样张](specimens/ive/ive-dare-me.png) | [WOFF2](typefaces/ive/ive-dare-me.woff2) · [彩色](color-typefaces/ive/ive-dare-me.woff2) |
+| Be Alright | Be Alright | [看样张](specimens/ive/ive-be-alright.png) | [WOFF2](typefaces/ive/ive-be-alright.woff2) · [彩色](color-typefaces/ive/ive-be-alright.woff2) |
+| IVE SECRET | IVE / SECRET | [看样张](specimens/ive/ive-ive-secret.png) | [WOFF2](typefaces/ive/ive-ive-secret.woff2) · [彩色](color-typefaces/ive/ive-ive-secret.woff2) |
+| REVIVE+ | REVIVE+ | [看样张](specimens/ive/ive-revive.png) | [WOFF2](typefaces/ive/ive-revive.woff2) · [彩色](color-typefaces/ive/ive-revive.woff2) |
+| Fashion | Fashion | [看样张](specimens/ive/ive-fashion.png) | [WOFF2](typefaces/ive/ive-fashion.woff2) · [彩色](color-typefaces/ive/ive-fashion.woff2) |
+| LUCID DREAM | LUCID / DREAM | [看样张](specimens/ive/ive-lucid-dream.png) | [WOFF2](typefaces/ive/ive-lucid-dream.woff2) · [彩色](color-typefaces/ive/ive-lucid-dream.woff2) |
+| Looks Can Kill | LOOKS CAN KILL | [看样张](specimens/ive/ive-looks-can-kill.png) | [WOFF2](typefaces/ive/ive-looks-can-kill.woff2) · [彩色](color-typefaces/ive/ive-looks-can-kill.woff2) |
+
+## aespa
+
+| 档案 | 封面主体文字或图案 | 1–10 | 字体 |
+| --- | --- | --- | --- |
+| Black Mamba | BLACK MAMBA / aespa | [看样张](specimens/aespa/aespa-black-mamba.png) | [WOFF2](typefaces/aespa/aespa-black-mamba.woff2) · [彩色](color-typefaces/aespa/aespa-black-mamba.woff2) |
+| Forever | aespa | [看样张](specimens/aespa/aespa-forever.png) | [WOFF2](typefaces/aespa/aespa-forever.woff2) · [彩色](color-typefaces/aespa/aespa-forever.woff2) |
+| Next Level | NEXT LEVEL | [看样张](specimens/aespa/aespa-next-level.png) | [WOFF2](typefaces/aespa/aespa-next-level.woff2) · [彩色](color-typefaces/aespa/aespa-next-level.woff2) |
+| Savage | SAVAGE | [看样张](specimens/aespa/aespa-savage.png) | [WOFF2](typefaces/aespa/aespa-savage.woff2) · [彩色](color-typefaces/aespa/aespa-savage.woff2) |
+| Dreams Come True | DREAMS COME TRUE / aespa | [看样张](specimens/aespa/aespa-dreams-come-true.png) | [WOFF2](typefaces/aespa/aespa-dreams-come-true.woff2) · [彩色](color-typefaces/aespa/aespa-dreams-come-true.woff2) |
+| Life’s Too Short (English Ver.) | Life’s Too Short | [看样张](specimens/aespa/aespa-lifes-too-short.png) | [WOFF2](typefaces/aespa/aespa-lifes-too-short.woff2) · [彩色](color-typefaces/aespa/aespa-lifes-too-short.woff2) |
+| Girls | GIRLS | [看样张](specimens/aespa/aespa-girls.png) | [WOFF2](typefaces/aespa/aespa-girls.woff2) · [彩色](color-typefaces/aespa/aespa-girls.woff2) |
+| aespa《SYNK : HYPER LINE》大阪站 | aespa / SYNK : HYPER LINE | [看样张](specimens/aespa/aespa-hyper-line-osaka.png) | [WOFF2](typefaces/aespa/aespa-hyper-line-osaka.woff2) · [彩色](color-typefaces/aespa/aespa-hyper-line-osaka.woff2) |
+| Welcome To MY World (feat. nævis) | WELCOME | [看样张](specimens/aespa/aespa-welcome-to-my-world.png) | [WOFF2](typefaces/aespa/aespa-welcome-to-my-world.woff2) · [彩色](color-typefaces/aespa/aespa-welcome-to-my-world.woff2) |
+| MY WORLD | MY WORLD | [看样张](specimens/aespa/aespa-my-world.png) | [WOFF2](typefaces/aespa/aespa-my-world.woff2) · [彩色](color-typefaces/aespa/aespa-my-world.woff2) |
+| Better Things | aespa | [看样张](specimens/aespa/aespa-better-things.png) | [WOFF2](typefaces/aespa/aespa-better-things.woff2) · [彩色](color-typefaces/aespa/aespa-better-things.woff2) |
+| ZOOM ZOOM | ZOOM ZOOM | [看样张](specimens/aespa/aespa-zoom-zoom.png) | [WOFF2](typefaces/aespa/aespa-zoom-zoom.woff2) · [彩色](color-typefaces/aespa/aespa-zoom-zoom.woff2) |
+| Drama | DRAMA | [看样张](specimens/aespa/aespa-drama.png) | [WOFF2](typefaces/aespa/aespa-drama.woff2) · [彩色](color-typefaces/aespa/aespa-drama.woff2) |
+| SYNK : HYPER LINE in JAPAN - Special Edition | aespa / SYNK : HYPER LINE | [看样张](specimens/aespa/aespa-hyper-line-video.png) | [WOFF2](typefaces/aespa/aespa-hyper-line-video.woff2) · [彩色](color-typefaces/aespa/aespa-hyper-line-video.woff2) |
+| Supernova | 荧光粉螺旋轨道 | [看样张](specimens/aespa/aespa-supernova.png) | [WOFF2](typefaces/aespa/aespa-supernova.woff2) · [彩色](color-typefaces/aespa/aespa-supernova.woff2) |
+| Armageddon | 草地上反复交错的螺旋符号 | [看样张](specimens/aespa/aespa-armageddon.png) | [WOFF2](typefaces/aespa/aespa-armageddon.woff2) · [彩色](color-typefaces/aespa/aespa-armageddon.woff2) |
+| Hot Mess | HOT MESS / aespa | [看样张](specimens/aespa/aespa-hot-mess.png) | [WOFF2](typefaces/aespa/aespa-hot-mess.woff2) · [彩色](color-typefaces/aespa/aespa-hot-mess.woff2) |
+| Whiplash | Whiplash | [看样张](specimens/aespa/aespa-whiplash.png) | [WOFF2](typefaces/aespa/aespa-whiplash.woff2) · [彩色](color-typefaces/aespa/aespa-whiplash.woff2) |
+| SYNK : PARALLEL LINE in TOKYO DOME - Special Edition | SYNK : PARALLEL LINE | [看样张](specimens/aespa/aespa-parallel-line-video.png) | [WOFF2](typefaces/aespa/aespa-parallel-line-video.woff2) · [彩色](color-typefaces/aespa/aespa-parallel-line-video.woff2) |
+| Dirty Work | aespa / DIRTY WORK | [看样张](specimens/aespa/aespa-dirty-work.png) | [WOFF2](typefaces/aespa/aespa-dirty-work.woff2) · [彩色](color-typefaces/aespa/aespa-dirty-work.woff2) |
+| Rich Man | aespa / THE 6TH MINI ALBUM / RICH MAN | [看样张](specimens/aespa/aespa-rich-man.png) | [WOFF2](typefaces/aespa/aespa-rich-man.woff2) · [彩色](color-typefaces/aespa/aespa-rich-man.woff2) |
+| ATTITUDE | ATTITUDE / aespa | [看样张](specimens/aespa/aespa-attitude.png) | [WOFF2](typefaces/aespa/aespa-attitude.woff2) · [彩色](color-typefaces/aespa/aespa-attitude.woff2) |
+| LEMONADE | 亮黄色的柠檬切片与气泡 | [看样张](specimens/aespa/aespa-lemonade.png) | [WOFF2](typefaces/aespa/aespa-lemonade.woff2) · [彩色](color-typefaces/aespa/aespa-lemonade.woff2) |
+| KISS N TELL | Kiss N Tell | [看样张](specimens/aespa/aespa-kiss-n-tell.png) | [WOFF2](typefaces/aespa/aespa-kiss-n-tell.woff2) · [彩色](color-typefaces/aespa/aespa-kiss-n-tell.woff2) |

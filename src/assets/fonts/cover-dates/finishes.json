@@ -1348,6 +1348,396 @@
       ],
       "highlight": "#fff4f2",
       "texture": "gloss"
+    },
+    "ive-eleven": {
+      "description": "暖金渐层与淡金高光",
+      "fill": [
+        "#fff3d9",
+        "#f3c17c",
+        "#ffd99a",
+        "#ffefcc"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          0.8,
+          "#fce9c5"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fff8e7"
+    },
+    "ive-love-dive": {
+      "description": "白与深蓝双墨",
+      "fill": [
+        "#fff9e9",
+        "#e9dcc3",
+        "#fff1d9"
+      ],
+      "texture": "grain",
+      "outline": [
+        [
+          1.2,
+          "#fff3d9"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fff9e9",
+      "alt": [
+        "#142741",
+        "#233a63",
+        "#172d4b"
+      ]
+    },
+    "ive-eleven-jp": {
+      "description": "细体金箔",
+      "fill": [
+        "#694923",
+        "#af7c43",
+        "#805831",
+        "#d29c50"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          0.75,
+          "#7c5430"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#eac07d"
+    },
+    "ive-i-want": {
+      "description": "白底细描边与蓝墨",
+      "fill": [
+        "#fbfdff",
+        "#e3effb"
+      ],
+      "texture": "grain",
+      "outline": [
+        [
+          2.3,
+          "#214d80"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fbfdff",
+      "alt": [
+        "#124581",
+        "#2d659a"
+      ]
+    },
+    "ive-ive-mine": {
+      "description": "果冻桃红与深玫瑰错位阴影",
+      "fill": [
+        "#fff5f7",
+        "#fcb3d5",
+        "#ffe0ef"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          1.3,
+          "#a3255d"
+        ]
+      ],
+      "shadow": [
+        3.0,
+        3.2,
+        1.5,
+        "#270e20"
+      ],
+      "highlight": "#fff8fc"
+    },
+    "ive-ive-switch": {
+      "description": "奶白浮边与紫蓝色墨",
+      "fill": [
+        "#385bbb",
+        "#654cb2",
+        "#3e3a8c"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          2.7,
+          "#fdfaff"
+        ],
+        [
+          4.4,
+          "#779bcb"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#ede9ff"
+    },
+    "ive-ive-secret": {
+      "description": "浅紫缎面高光",
+      "fill": [
+        "#ffffff",
+        "#d2d9f8",
+        "#ffffff",
+        "#ecaed8"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          0.75,
+          "#f7dcfc"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fffaff"
+    },
+    "ive-looks-can-kill": {
+      "description": "银白徽章与黑灰立体描边",
+      "fill": [
+        "#ffffff",
+        "#d0c8c9",
+        "#fffdfb",
+        "#bfbbbf"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          1.5,
+          "#75475c"
+        ],
+        [
+          3.0,
+          "#151218"
+        ]
+      ],
+      "shadow": [
+        3,
+        2,
+        1.1,
+        "#e74599"
+      ],
+      "highlight": "#ffffff"
+    },
+    "aespa-black-mamba": {
+      "description": "暗紫铬面与银紫边光",
+      "fill": [
+        "#f3e1fb",
+        "#aa91cb",
+        "#6c5592",
+        "#e2cbff",
+        "#a992d1"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          1.3,
+          "#bcb0df"
+        ]
+      ],
+      "shadow": [
+        2.2,
+        2.7,
+        1.5,
+        "#290f3e"
+      ],
+      "highlight": "#fff3ff"
+    },
+    "aespa-savage": {
+      "description": "冰蓝铬面和深蓝勾边",
+      "fill": [
+        "#f2fcff",
+        "#5d9cbf",
+        "#e6f5ff",
+        "#8fc6df"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          1.2,
+          "#bfe5f5"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#f7ffff"
+    },
+    "aespa-lifes-too-short": {
+      "description": "薰衣草糖霜和粉边",
+      "fill": [
+        "#fbebfd",
+        "#e6b6ef",
+        "#f8d2ef"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          2.6,
+          "#873d80"
+        ],
+        [
+          4.1,
+          "#fff2f7"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fff7ff"
+    },
+    "aespa-girls": {
+      "description": "冷蓝金属立面与亮银描边",
+      "fill": [
+        "#e4f7ff",
+        "#52a1d5",
+        "#144f87",
+        "#88c9f0"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          1.6,
+          "#c2e5f2"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fffaff"
+    },
+    "aespa-supernova": {
+      "description": "紫红霓虹细光晕",
+      "fill": [
+        "#ffffff",
+        "#f6b6ff",
+        "#fad6ff"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          1.8,
+          "#ab389e"
+        ]
+      ],
+      "shadow": [
+        0,
+        0,
+        3,
+        "#e43fe5"
+      ],
+      "highlight": "#fff5ff"
+    },
+    "aespa-hot-mess": {
+      "description": "糖桃色笔画与青蓝双描边",
+      "fill": [
+        "#a42578",
+        "#ff90d2",
+        "#d441aa"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          2.6,
+          "#fdefef"
+        ],
+        [
+          3.8,
+          "#287f97"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fff1f9",
+      "alt": [
+        "#1c7c9c",
+        "#66d8e7",
+        "#248397"
+      ]
+    },
+    "aespa-dirty-work": {
+      "description": "锋面金属金与印刷颗粒",
+      "fill": [
+        "#fbe5a5",
+        "#a6763d",
+        "#f7dca3",
+        "#dab07b"
+      ],
+      "texture": "metal",
+      "outline": [
+        [
+          0.9,
+          "#ddba7f"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fff7dc"
+    },
+    "aespa-kiss-n-tell": {
+      "description": "粉色丝带高光与玫瑰细描边",
+      "fill": [
+        "#a4356c",
+        "#d35c92",
+        "#9a2c62"
+      ],
+      "texture": "gloss",
+      "outline": [
+        [
+          0.9,
+          "#a24573"
+        ]
+      ],
+      "shadow": [
+        1,
+        1.7,
+        0.7,
+        "#25203355"
+      ],
+      "highlight": "#fcc2d9"
     }
   },
   "flat": {
@@ -1427,6 +1817,36 @@
     "izna-sign": "#020101",
     "izna-psycho": "#161414",
     "izna-love-all": "#f9faf9",
-    "izna-tour": "#f9fafb"
+    "izna-tour": "#f9fafb",
+    "ive-after-like": "#0c140c",
+    "ive-love-dive-jp": "#952052",
+    "ive-ive-ive": "#202023",
+    "ive-wave": "#fff3e6",
+    "ive-show-what-i-have": "#2a1654",
+    "ive-all-night": "#ff8fdf",
+    "ive-will": "#fff4ec",
+    "ive-alive": "#edfbff",
+    "ive-ive-empathy": "#a33062",
+    "ive-dare-me": "#a72c84",
+    "ive-be-alright": "#7521ae",
+    "ive-revive": "#e7f3ff",
+    "ive-fashion": "#f6acc2",
+    "ive-lucid-dream": "#356877",
+    "aespa-forever": "#623d7e",
+    "aespa-next-level": "#fff1c9",
+    "aespa-dreams-come-true": "#f9edff",
+    "aespa-hyper-line-osaka": "#e8d8fd",
+    "aespa-welcome-to-my-world": "#e8f4dc",
+    "aespa-my-world": "#15532c",
+    "aespa-better-things": "#f8ddee",
+    "aespa-zoom-zoom": "#d4fbff",
+    "aespa-drama": "#fff1ef",
+    "aespa-hyper-line-video": "#ffcbe8",
+    "aespa-armageddon": "#e2efc3",
+    "aespa-whiplash": "#ebebeb",
+    "aespa-parallel-line-video": "#b9edff",
+    "aespa-rich-man": "#fff178",
+    "aespa-attitude": "#22172f",
+    "aespa-lemonade": "#33401c"
   }
 }

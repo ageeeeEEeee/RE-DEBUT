@@ -1,6 +1,6 @@
 # RE:DEBUT
 
-面向偶像爱好者的中文历史时间机和发行档案馆。支持 TWICE、SEVENTEEN、BLACKPINK、ITZY、iLiFE! 和 izna。各团体可从出道日启程，也可直接在档案馆浏览发行和公演记录。
+面向偶像爱好者的中文历史时间机和发行档案馆。支持 TWICE、SEVENTEEN、BLACKPINK、ITZY、iLiFE!、izna、IVE 和 aespa。各团体可从出道日启程，也可直接在档案馆浏览发行和公演记录。
 
 ![RE:DEBUT 旅程首页](docs/journey.png)
 

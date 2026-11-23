@@ -2,7 +2,7 @@
 
 小号和中号都在中央显示带柔和阴影的原封面。背景沿用网页上的封面花纹或取色，日期与网页共用封面专属数字轮廓。三套重绘数字还保留原稿的彩色材质。中号随封面使用对应排法，小号统一为单行。左上角显示团标和活动或发行名称，右下角显示日期。部分原封面随脚本分发，可离线显示。其他封面从档案的官方图源加载，脚本会缓存最近读取的原封面。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
 
-小组件通过 Scriptable 运行，脚本自带六个团体的档案。团标取自 [TWICE](https://www.twicejapan.com/)、[SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/)、[BLACKPINK](https://shop.blackpinkmusic.com/)、[ITZY](https://www.itzyjapan.com/)、[iLiFE!](https://ilife-heroines.com/) 和 [izna](https://izna-official.jp/s/n198/) 的官方站点，归各自权利人。
+小组件通过 Scriptable 运行，脚本自带八个团体的档案。团标取自各团体的官方站点，归各自权利人。[TWICE](https://www.twicejapan.com/) · [SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/) · [BLACKPINK](https://shop.blackpinkmusic.com/) · [ITZY](https://www.itzyjapan.com/) · [iLiFE!](https://ilife-heroines.com/) · [izna](https://izna-official.jp/s/n198/) · [IVE](https://ive-official.jp/contents/1/DIVE/common/logo-plofile.png) · [aespa](https://aespa-official.jp/aspect/wp-content/themes/aespa/img/logo.png)
 
 ## 安装
 

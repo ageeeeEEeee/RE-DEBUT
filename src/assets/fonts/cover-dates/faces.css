@@ -1687,3 +1687,611 @@
   unicode-range: U+002E, U+0030-0039;
 }
 .cover--original[data-date-cover="izna-tour"] { --cover-date-face: "REDEBUT Cover Date izna-tour Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-eleven';
+  src: url('./typefaces/ive/ive-eleven.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-eleven"] { --cover-date-face: "REDEBUT Cover Date ive-eleven"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-love-dive';
+  src: url('./typefaces/ive/ive-love-dive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-love-dive"] { --cover-date-face: "REDEBUT Cover Date ive-love-dive"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-after-like';
+  src: url('./typefaces/ive/ive-after-like.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-after-like"] { --cover-date-face: "REDEBUT Cover Date ive-after-like"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-after-like Color';
+  src: url('./color-typefaces/ive/ive-after-like.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-after-like"] { --cover-date-face: "REDEBUT Cover Date ive-after-like Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-eleven-jp';
+  src: url('./typefaces/ive/ive-eleven-jp.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-eleven-jp"] { --cover-date-face: "REDEBUT Cover Date ive-eleven-jp"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-love-dive-jp';
+  src: url('./typefaces/ive/ive-love-dive-jp.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-love-dive-jp"] { --cover-date-face: "REDEBUT Cover Date ive-love-dive-jp"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-love-dive-jp Color';
+  src: url('./color-typefaces/ive/ive-love-dive-jp.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-love-dive-jp"] { --cover-date-face: "REDEBUT Cover Date ive-love-dive-jp Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-ive';
+  src: url('./typefaces/ive/ive-ive-ive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-ive-ive"] { --cover-date-face: "REDEBUT Cover Date ive-ive-ive"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-ive Color';
+  src: url('./color-typefaces/ive/ive-ive-ive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-ive-ive"] { --cover-date-face: "REDEBUT Cover Date ive-ive-ive Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-wave';
+  src: url('./typefaces/ive/ive-wave.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-wave"] { --cover-date-face: "REDEBUT Cover Date ive-wave"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-wave Color';
+  src: url('./color-typefaces/ive/ive-wave.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-wave"] { --cover-date-face: "REDEBUT Cover Date ive-wave Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-i-want';
+  src: url('./typefaces/ive/ive-i-want.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-i-want"] { --cover-date-face: "REDEBUT Cover Date ive-i-want"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-mine';
+  src: url('./typefaces/ive/ive-ive-mine.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-ive-mine"] { --cover-date-face: "REDEBUT Cover Date ive-ive-mine"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-show-what-i-have';
+  src: url('./typefaces/ive/ive-show-what-i-have.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-show-what-i-have"] { --cover-date-face: "REDEBUT Cover Date ive-show-what-i-have"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-show-what-i-have Color';
+  src: url('./color-typefaces/ive/ive-show-what-i-have.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-show-what-i-have"] { --cover-date-face: "REDEBUT Cover Date ive-show-what-i-have Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-all-night';
+  src: url('./typefaces/ive/ive-all-night.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-all-night"] { --cover-date-face: "REDEBUT Cover Date ive-all-night"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-all-night Color';
+  src: url('./color-typefaces/ive/ive-all-night.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-all-night"] { --cover-date-face: "REDEBUT Cover Date ive-all-night Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-will';
+  src: url('./typefaces/ive/ive-will.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-will"] { --cover-date-face: "REDEBUT Cover Date ive-will"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-will Color';
+  src: url('./color-typefaces/ive/ive-will.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-will"] { --cover-date-face: "REDEBUT Cover Date ive-will Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-switch';
+  src: url('./typefaces/ive/ive-ive-switch.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-ive-switch"] { --cover-date-face: "REDEBUT Cover Date ive-ive-switch"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-alive';
+  src: url('./typefaces/ive/ive-alive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-alive"] { --cover-date-face: "REDEBUT Cover Date ive-alive"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-alive Color';
+  src: url('./color-typefaces/ive/ive-alive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-alive"] { --cover-date-face: "REDEBUT Cover Date ive-alive Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-empathy';
+  src: url('./typefaces/ive/ive-ive-empathy.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-ive-empathy"] { --cover-date-face: "REDEBUT Cover Date ive-ive-empathy"; --cover-date-leading: 1.038; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-empathy Color';
+  src: url('./color-typefaces/ive/ive-ive-empathy.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-ive-empathy"] { --cover-date-face: "REDEBUT Cover Date ive-ive-empathy Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-dare-me';
+  src: url('./typefaces/ive/ive-dare-me.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-dare-me"] { --cover-date-face: "REDEBUT Cover Date ive-dare-me"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-dare-me Color';
+  src: url('./color-typefaces/ive/ive-dare-me.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-dare-me"] { --cover-date-face: "REDEBUT Cover Date ive-dare-me Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-be-alright';
+  src: url('./typefaces/ive/ive-be-alright.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-be-alright"] { --cover-date-face: "REDEBUT Cover Date ive-be-alright"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-be-alright Color';
+  src: url('./color-typefaces/ive/ive-be-alright.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-be-alright"] { --cover-date-face: "REDEBUT Cover Date ive-be-alright Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-ive-secret';
+  src: url('./typefaces/ive/ive-ive-secret.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-ive-secret"] { --cover-date-face: "REDEBUT Cover Date ive-ive-secret"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-revive';
+  src: url('./typefaces/ive/ive-revive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-revive"] { --cover-date-face: "REDEBUT Cover Date ive-revive"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-revive Color';
+  src: url('./color-typefaces/ive/ive-revive.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-revive"] { --cover-date-face: "REDEBUT Cover Date ive-revive Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-fashion';
+  src: url('./typefaces/ive/ive-fashion.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-fashion"] { --cover-date-face: "REDEBUT Cover Date ive-fashion"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-fashion Color';
+  src: url('./color-typefaces/ive/ive-fashion.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-fashion"] { --cover-date-face: "REDEBUT Cover Date ive-fashion Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-lucid-dream';
+  src: url('./typefaces/ive/ive-lucid-dream.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-lucid-dream"] { --cover-date-face: "REDEBUT Cover Date ive-lucid-dream"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-lucid-dream Color';
+  src: url('./color-typefaces/ive/ive-lucid-dream.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="ive-lucid-dream"] { --cover-date-face: "REDEBUT Cover Date ive-lucid-dream Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date ive-looks-can-kill';
+  src: url('./typefaces/ive/ive-looks-can-kill.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="ive-looks-can-kill"] { --cover-date-face: "REDEBUT Cover Date ive-looks-can-kill"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-black-mamba';
+  src: url('./typefaces/aespa/aespa-black-mamba.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-black-mamba"] { --cover-date-face: "REDEBUT Cover Date aespa-black-mamba"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-forever';
+  src: url('./typefaces/aespa/aespa-forever.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-forever"] { --cover-date-face: "REDEBUT Cover Date aespa-forever"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-forever Color';
+  src: url('./color-typefaces/aespa/aespa-forever.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-forever"] { --cover-date-face: "REDEBUT Cover Date aespa-forever Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-next-level';
+  src: url('./typefaces/aespa/aespa-next-level.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-next-level"] { --cover-date-face: "REDEBUT Cover Date aespa-next-level"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-next-level Color';
+  src: url('./color-typefaces/aespa/aespa-next-level.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-next-level"] { --cover-date-face: "REDEBUT Cover Date aespa-next-level Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-savage';
+  src: url('./typefaces/aespa/aespa-savage.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-savage"] { --cover-date-face: "REDEBUT Cover Date aespa-savage"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-dreams-come-true';
+  src: url('./typefaces/aespa/aespa-dreams-come-true.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-dreams-come-true"] { --cover-date-face: "REDEBUT Cover Date aespa-dreams-come-true"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-dreams-come-true Color';
+  src: url('./color-typefaces/aespa/aespa-dreams-come-true.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-dreams-come-true"] { --cover-date-face: "REDEBUT Cover Date aespa-dreams-come-true Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-lifes-too-short';
+  src: url('./typefaces/aespa/aespa-lifes-too-short.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-lifes-too-short"] { --cover-date-face: "REDEBUT Cover Date aespa-lifes-too-short"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-girls';
+  src: url('./typefaces/aespa/aespa-girls.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-girls"] { --cover-date-face: "REDEBUT Cover Date aespa-girls"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-hyper-line-osaka';
+  src: url('./typefaces/aespa/aespa-hyper-line-osaka.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-hyper-line-osaka"] { --cover-date-face: "REDEBUT Cover Date aespa-hyper-line-osaka"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-hyper-line-osaka Color';
+  src: url('./color-typefaces/aespa/aespa-hyper-line-osaka.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-hyper-line-osaka"] { --cover-date-face: "REDEBUT Cover Date aespa-hyper-line-osaka Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-welcome-to-my-world';
+  src: url('./typefaces/aespa/aespa-welcome-to-my-world.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-welcome-to-my-world"] { --cover-date-face: "REDEBUT Cover Date aespa-welcome-to-my-world"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-welcome-to-my-world Color';
+  src: url('./color-typefaces/aespa/aespa-welcome-to-my-world.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-welcome-to-my-world"] { --cover-date-face: "REDEBUT Cover Date aespa-welcome-to-my-world Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-my-world';
+  src: url('./typefaces/aespa/aespa-my-world.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-my-world"] { --cover-date-face: "REDEBUT Cover Date aespa-my-world"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-my-world Color';
+  src: url('./color-typefaces/aespa/aespa-my-world.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-my-world"] { --cover-date-face: "REDEBUT Cover Date aespa-my-world Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-better-things';
+  src: url('./typefaces/aespa/aespa-better-things.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-better-things"] { --cover-date-face: "REDEBUT Cover Date aespa-better-things"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-better-things Color';
+  src: url('./color-typefaces/aespa/aespa-better-things.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-better-things"] { --cover-date-face: "REDEBUT Cover Date aespa-better-things Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-zoom-zoom';
+  src: url('./typefaces/aespa/aespa-zoom-zoom.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-zoom-zoom"] { --cover-date-face: "REDEBUT Cover Date aespa-zoom-zoom"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-zoom-zoom Color';
+  src: url('./color-typefaces/aespa/aespa-zoom-zoom.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-zoom-zoom"] { --cover-date-face: "REDEBUT Cover Date aespa-zoom-zoom Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-drama';
+  src: url('./typefaces/aespa/aespa-drama.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-drama"] { --cover-date-face: "REDEBUT Cover Date aespa-drama"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-drama Color';
+  src: url('./color-typefaces/aespa/aespa-drama.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-drama"] { --cover-date-face: "REDEBUT Cover Date aespa-drama Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-hyper-line-video';
+  src: url('./typefaces/aespa/aespa-hyper-line-video.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-hyper-line-video"] { --cover-date-face: "REDEBUT Cover Date aespa-hyper-line-video"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-hyper-line-video Color';
+  src: url('./color-typefaces/aespa/aespa-hyper-line-video.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-hyper-line-video"] { --cover-date-face: "REDEBUT Cover Date aespa-hyper-line-video Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-supernova';
+  src: url('./typefaces/aespa/aespa-supernova.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-supernova"] { --cover-date-face: "REDEBUT Cover Date aespa-supernova"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-armageddon';
+  src: url('./typefaces/aespa/aespa-armageddon.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-armageddon"] { --cover-date-face: "REDEBUT Cover Date aespa-armageddon"; --cover-date-leading: 1.618; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-armageddon Color';
+  src: url('./color-typefaces/aespa/aespa-armageddon.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-armageddon"] { --cover-date-face: "REDEBUT Cover Date aespa-armageddon Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-hot-mess';
+  src: url('./typefaces/aespa/aespa-hot-mess.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-hot-mess"] { --cover-date-face: "REDEBUT Cover Date aespa-hot-mess"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-whiplash';
+  src: url('./typefaces/aespa/aespa-whiplash.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-whiplash"] { --cover-date-face: "REDEBUT Cover Date aespa-whiplash"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-whiplash Color';
+  src: url('./color-typefaces/aespa/aespa-whiplash.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-whiplash"] { --cover-date-face: "REDEBUT Cover Date aespa-whiplash Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-parallel-line-video';
+  src: url('./typefaces/aespa/aespa-parallel-line-video.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-parallel-line-video"] { --cover-date-face: "REDEBUT Cover Date aespa-parallel-line-video"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-parallel-line-video Color';
+  src: url('./color-typefaces/aespa/aespa-parallel-line-video.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-parallel-line-video"] { --cover-date-face: "REDEBUT Cover Date aespa-parallel-line-video Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-dirty-work';
+  src: url('./typefaces/aespa/aespa-dirty-work.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-dirty-work"] { --cover-date-face: "REDEBUT Cover Date aespa-dirty-work"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-rich-man';
+  src: url('./typefaces/aespa/aespa-rich-man.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-rich-man"] { --cover-date-face: "REDEBUT Cover Date aespa-rich-man"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-rich-man Color';
+  src: url('./color-typefaces/aespa/aespa-rich-man.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-rich-man"] { --cover-date-face: "REDEBUT Cover Date aespa-rich-man Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-attitude';
+  src: url('./typefaces/aespa/aespa-attitude.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-attitude"] { --cover-date-face: "REDEBUT Cover Date aespa-attitude"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-attitude Color';
+  src: url('./color-typefaces/aespa/aespa-attitude.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-attitude"] { --cover-date-face: "REDEBUT Cover Date aespa-attitude Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-lemonade';
+  src: url('./typefaces/aespa/aespa-lemonade.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-lemonade"] { --cover-date-face: "REDEBUT Cover Date aespa-lemonade"; --cover-date-leading: 0.940; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-lemonade Color';
+  src: url('./color-typefaces/aespa/aespa-lemonade.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-lemonade"] { --cover-date-face: "REDEBUT Cover Date aespa-lemonade Color"; }
+
+@font-face {
+  font-family: 'REDEBUT Cover Date aespa-kiss-n-tell';
+  src: url('./typefaces/aespa/aespa-kiss-n-tell.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover[data-date-cover="aespa-kiss-n-tell"] { --cover-date-face: "REDEBUT Cover Date aespa-kiss-n-tell"; --cover-date-leading: 0.940; }

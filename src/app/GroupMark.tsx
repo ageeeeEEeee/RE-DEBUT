@@ -5,8 +5,10 @@ import blackpink from '../assets/group-marks/blackpink.svg';
 import itzy from '../assets/group-marks/itzy.svg';
 import ilife from '../assets/group-marks/ilife.svg';
 import izna from '../assets/group-marks/izna.svg';
+import ive from '../assets/group-marks/ive.svg';
+import aespa from '../assets/group-marks/aespa.svg';
 
-const marks: Record<string, string> = { twice, seventeen, blackpink, itzy, ilife, izna };
+const marks: Record<string, string> = { twice, seventeen, blackpink, itzy, ilife, izna, ive, aespa };
 
 export default function GroupMark({ groupId }: { groupId: string }) {
   const mark = marks[groupId];

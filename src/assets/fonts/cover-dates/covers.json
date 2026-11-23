@@ -1352,5 +1352,469 @@
     "width": 0.98,
     "tilt": 0,
     "spacing": 30
+  },
+  "ive-eleven": {
+    "group": "ive",
+    "title": "ELEVEN",
+    "coverText": "ELEVEN / IVE",
+    "source": "bodonimoda",
+    "weight": 510,
+    "width": 0.94,
+    "tilt": 0,
+    "spacing": 62
+  },
+  "ive-love-dive": {
+    "group": "ive",
+    "title": "LOVE DIVE",
+    "coverText": "LOVE / DIVE",
+    "source": "bodonimoda",
+    "weight": 570,
+    "width": 1.11,
+    "tilt": 7,
+    "spacing": 29
+  },
+  "ive-after-like": {
+    "group": "ive",
+    "title": "After LIKE",
+    "coverText": "After LIKE",
+    "source": "bodonimoda",
+    "weight": 600,
+    "width": 1.18,
+    "tilt": 10,
+    "spacing": 32,
+    "italic": true
+  },
+  "ive-eleven-jp": {
+    "group": "ive",
+    "title": "ELEVEN -Japanese ver.-",
+    "coverText": "IVE / ELEVEN",
+    "source": "cinzel",
+    "weight": 510,
+    "width": 0.91,
+    "tilt": 0,
+    "spacing": 59
+  },
+  "ive-love-dive-jp": {
+    "group": "ive",
+    "title": "LOVE DIVE -Japanese ver.-",
+    "coverText": "LOVE DIVE",
+    "source": "bodonimoda",
+    "weight": 540,
+    "width": 1.07,
+    "tilt": 5,
+    "spacing": 34
+  },
+  "ive-ive-ive": {
+    "group": "ive",
+    "title": "I've IVE",
+    "coverText": "IVE / I’VE / I HAVE",
+    "source": "archivo",
+    "weight": 970,
+    "width": 1.08,
+    "tilt": 0,
+    "spacing": 25
+  },
+  "ive-wave": {
+    "group": "ive",
+    "title": "WAVE",
+    "coverText": "WAVE",
+    "source": "bodonimoda",
+    "weight": 530,
+    "width": 1.21,
+    "tilt": 0,
+    "spacing": 44
+  },
+  "ive-i-want": {
+    "group": "ive",
+    "title": "I WANT",
+    "coverText": "IVE I WANT",
+    "source": "archivo",
+    "weight": 880,
+    "width": 1.02,
+    "tilt": 10,
+    "spacing": 34
+  },
+  "ive-ive-mine": {
+    "group": "ive",
+    "title": "I’VE MINE",
+    "coverText": "I’VE MINE",
+    "source": "cinzel",
+    "weight": 790,
+    "width": 1.04,
+    "tilt": 2,
+    "spacing": 27
+  },
+  "ive-show-what-i-have": {
+    "group": "ive",
+    "title": "IVE《SHOW WHAT I HAVE》横滨站",
+    "coverText": "SHOW WHAT I HAVE",
+    "source": "barlowcondensed",
+    "weight": 800,
+    "width": 0.88,
+    "tilt": 0,
+    "spacing": 35
+  },
+  "ive-all-night": {
+    "group": "ive",
+    "title": "All Night (feat. Saweetie)",
+    "coverText": "ALL Night",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 1.06,
+    "tilt": 11,
+    "spacing": 20
+  },
+  "ive-will": {
+    "group": "ive",
+    "title": "Will",
+    "coverText": "Will",
+    "source": "kaushanscript",
+    "weight": 400,
+    "width": 0.92,
+    "tilt": 11,
+    "spacing": 24
+  },
+  "ive-ive-switch": {
+    "group": "ive",
+    "title": "IVE SWITCH",
+    "coverText": "IVE / SWITCH",
+    "source": "kaushanscript",
+    "weight": 400,
+    "width": 1.11,
+    "tilt": 10,
+    "spacing": 24
+  },
+  "ive-alive": {
+    "group": "ive",
+    "title": "ALIVE",
+    "coverText": "ALIVE",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 1.05,
+    "tilt": 7,
+    "spacing": 23
+  },
+  "ive-ive-empathy": {
+    "group": "ive",
+    "title": "IVE EMPATHY",
+    "coverText": "IVE Empathy",
+    "source": "pinyonscript",
+    "weight": 400,
+    "width": 1.12,
+    "tilt": 9,
+    "spacing": 26
+  },
+  "ive-dare-me": {
+    "group": "ive",
+    "title": "DARE ME",
+    "coverText": "DARE ME",
+    "source": "fraunces",
+    "weight": 900,
+    "width": 1.05,
+    "tilt": 0,
+    "spacing": 24
+  },
+  "ive-be-alright": {
+    "group": "ive",
+    "title": "Be Alright",
+    "coverText": "Be Alright",
+    "source": "cinzel",
+    "weight": 650,
+    "width": 0.87,
+    "tilt": 2,
+    "spacing": 24
+  },
+  "ive-ive-secret": {
+    "group": "ive",
+    "title": "IVE SECRET",
+    "coverText": "IVE / SECRET",
+    "source": "bodonimoda",
+    "weight": 520,
+    "width": 0.77,
+    "tilt": 0,
+    "spacing": 28
+  },
+  "ive-revive": {
+    "group": "ive",
+    "title": "REVIVE+",
+    "coverText": "REVIVE+",
+    "source": "barlowcondensed",
+    "weight": 880,
+    "width": 0.75,
+    "tilt": 0,
+    "spacing": 27
+  },
+  "ive-fashion": {
+    "group": "ive",
+    "title": "Fashion",
+    "coverText": "Fashion",
+    "source": "archivo",
+    "weight": 830,
+    "width": 1.1,
+    "tilt": 0,
+    "spacing": 19
+  },
+  "ive-lucid-dream": {
+    "group": "ive",
+    "title": "LUCID DREAM",
+    "coverText": "LUCID / DREAM",
+    "source": "fraunces",
+    "weight": 880,
+    "width": 1.03,
+    "tilt": 0,
+    "spacing": 27
+  },
+  "ive-looks-can-kill": {
+    "group": "ive",
+    "title": "Looks Can Kill",
+    "coverText": "LOOKS CAN KILL",
+    "source": "archivo",
+    "weight": 990,
+    "width": 1.16,
+    "tilt": 12,
+    "spacing": 24
+  },
+  "aespa-black-mamba": {
+    "group": "aespa",
+    "title": "Black Mamba",
+    "coverText": "BLACK MAMBA / aespa",
+    "source": "josefinsans",
+    "weight": 590,
+    "width": 1.15,
+    "tilt": 5,
+    "spacing": 44
+  },
+  "aespa-forever": {
+    "group": "aespa",
+    "title": "Forever",
+    "coverText": "aespa",
+    "source": "josefinsans",
+    "weight": 420,
+    "width": 1.07,
+    "tilt": 7,
+    "spacing": 39
+  },
+  "aespa-next-level": {
+    "group": "aespa",
+    "title": "Next Level",
+    "coverText": "NEXT LEVEL",
+    "source": "orbitron",
+    "weight": 840,
+    "width": 1.18,
+    "tilt": 12,
+    "spacing": 32
+  },
+  "aespa-savage": {
+    "group": "aespa",
+    "title": "Savage",
+    "coverText": "SAVAGE",
+    "source": "orbitron",
+    "weight": 660,
+    "width": 1.1,
+    "tilt": 11,
+    "spacing": 33
+  },
+  "aespa-dreams-come-true": {
+    "group": "aespa",
+    "title": "Dreams Come True",
+    "coverText": "DREAMS COME TRUE / aespa",
+    "source": "orbitron",
+    "weight": 700,
+    "width": 1.13,
+    "tilt": 3,
+    "spacing": 28
+  },
+  "aespa-lifes-too-short": {
+    "group": "aespa",
+    "title": "Life’s Too Short (English Ver.)",
+    "coverText": "Life’s Too Short",
+    "source": "fraunces",
+    "weight": 850,
+    "width": 1.1,
+    "tilt": 12,
+    "spacing": 20
+  },
+  "aespa-girls": {
+    "group": "aespa",
+    "title": "Girls",
+    "coverText": "GIRLS",
+    "source": "orbitron",
+    "weight": 900,
+    "width": 1.12,
+    "tilt": 10,
+    "spacing": 30
+  },
+  "aespa-hyper-line-osaka": {
+    "group": "aespa",
+    "title": "aespa《SYNK : HYPER LINE》大阪站",
+    "coverText": "aespa / SYNK : HYPER LINE",
+    "source": "josefinsans",
+    "weight": 490,
+    "width": 1.1,
+    "tilt": 2,
+    "spacing": 37
+  },
+  "aespa-welcome-to-my-world": {
+    "group": "aespa",
+    "title": "Welcome To MY World (feat. nævis)",
+    "coverText": "WELCOME",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.16,
+    "tilt": 12,
+    "spacing": 34
+  },
+  "aespa-my-world": {
+    "group": "aespa",
+    "title": "MY WORLD",
+    "coverText": "MY WORLD",
+    "source": "fraunces",
+    "weight": 920,
+    "width": 1.12,
+    "tilt": 5,
+    "spacing": 18
+  },
+  "aespa-better-things": {
+    "group": "aespa",
+    "title": "Better Things",
+    "coverText": "aespa",
+    "source": "allura",
+    "weight": 400,
+    "width": 1.04,
+    "tilt": 10,
+    "spacing": 35
+  },
+  "aespa-zoom-zoom": {
+    "group": "aespa",
+    "title": "ZOOM ZOOM",
+    "coverText": "ZOOM ZOOM",
+    "source": "orbitron",
+    "weight": 790,
+    "width": 1.26,
+    "tilt": 4,
+    "spacing": 41
+  },
+  "aespa-drama": {
+    "group": "aespa",
+    "title": "Drama",
+    "coverText": "DRAMA",
+    "source": "permanentmarker",
+    "weight": 400,
+    "width": 0.93,
+    "tilt": 14,
+    "spacing": 28
+  },
+  "aespa-hyper-line-video": {
+    "group": "aespa",
+    "title": "SYNK : HYPER LINE in JAPAN - Special Edition",
+    "coverText": "aespa / SYNK : HYPER LINE",
+    "source": "teko",
+    "weight": 700,
+    "width": 0.88,
+    "tilt": 14,
+    "spacing": 32
+  },
+  "aespa-supernova": {
+    "group": "aespa",
+    "title": "Supernova",
+    "coverText": null,
+    "source": "orbitron",
+    "weight": 630,
+    "width": 1.12,
+    "tilt": 5,
+    "spacing": 44,
+    "motif": "荧光粉螺旋轨道"
+  },
+  "aespa-armageddon": {
+    "group": "aespa",
+    "title": "Armageddon",
+    "coverText": null,
+    "source": "cormorantgaramond",
+    "weight": 640,
+    "width": 1.18,
+    "tilt": 8,
+    "spacing": 36,
+    "motif": "草地上反复交错的螺旋符号"
+  },
+  "aespa-hot-mess": {
+    "group": "aespa",
+    "title": "Hot Mess",
+    "coverText": "HOT MESS / aespa",
+    "source": "cherrybombone",
+    "weight": 400,
+    "width": 1.17,
+    "tilt": 6,
+    "spacing": 22
+  },
+  "aespa-whiplash": {
+    "group": "aespa",
+    "title": "Whiplash",
+    "coverText": "Whiplash",
+    "source": "kaushanscript",
+    "weight": 400,
+    "width": 0.93,
+    "tilt": 12,
+    "spacing": 34
+  },
+  "aespa-parallel-line-video": {
+    "group": "aespa",
+    "title": "SYNK : PARALLEL LINE in TOKYO DOME - Special Edition",
+    "coverText": "SYNK : PARALLEL LINE",
+    "source": "orbitron",
+    "weight": 680,
+    "width": 1.12,
+    "tilt": 0,
+    "spacing": 42
+  },
+  "aespa-dirty-work": {
+    "group": "aespa",
+    "title": "Dirty Work",
+    "coverText": "aespa / DIRTY WORK",
+    "source": "cinzel",
+    "weight": 860,
+    "width": 0.83,
+    "tilt": 0,
+    "spacing": 40
+  },
+  "aespa-rich-man": {
+    "group": "aespa",
+    "title": "Rich Man",
+    "coverText": "aespa / THE 6TH MINI ALBUM / RICH MAN",
+    "source": "anton",
+    "weight": 400,
+    "width": 1.09,
+    "tilt": 15,
+    "spacing": 22
+  },
+  "aespa-attitude": {
+    "group": "aespa",
+    "title": "ATTITUDE",
+    "coverText": "ATTITUDE / aespa",
+    "source": "anton",
+    "weight": 400,
+    "width": 0.88,
+    "tilt": 2,
+    "spacing": 26
+  },
+  "aespa-lemonade": {
+    "group": "aespa",
+    "title": "LEMONADE",
+    "coverText": null,
+    "source": "fredoka",
+    "weight": 675,
+    "width": 1.05,
+    "tilt": 0,
+    "spacing": 37,
+    "motif": "亮黄色的柠檬切片与气泡"
+  },
+  "aespa-kiss-n-tell": {
+    "group": "aespa",
+    "title": "KISS N TELL",
+    "coverText": "Kiss N Tell",
+    "source": "greatvibes",
+    "weight": 400,
+    "width": 1.13,
+    "tilt": 9,
+    "spacing": 28
   }
 }

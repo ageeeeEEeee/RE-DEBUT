@@ -187,7 +187,9 @@ test('desktop landing and archive pass automated WCAG contrast and semantics che
   await check();
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await expect(page.getByRole('heading', { name: '档案馆' })).toBeVisible();
-  await expect(page.locator('.record').first().locator('img')).toHaveCount(0);
+  const fallbackCover = page.locator('.record').first().locator('img');
+  await expect.poll(() => fallbackCover.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(fallbackCover).toHaveAttribute('alt', '');
   await check();
 });
 
@@ -436,6 +438,32 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(page.locator('.cover-visual')).toBeVisible();
   await expect(page.getByRole('heading', { name: '2017.05.15' })).toHaveCSS('font-family', /REDEBUT Cover Date signal/);
 });
+
+for (const [groupName, debutDate, debutCover, release, date] of [
+  ['IVE', '2021.12.01', 'ive-eleven', 'LOVE DIVE', '2022.04.05'],
+  ['aespa', '2020.11.17', 'aespa-black-mamba', 'Supernova', '2024.05.13']
+]) {
+  test(groupName + ' has an independent journey and local covers for its archive', async ({ page }) => {
+    await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+    await page.goto('./');
+    await page.getByRole('button', { name: new RegExp('^' + groupName + ' ') }).click();
+    await page.getByRole('button', { name: '开启旅程' }).click();
+    await expect(page.getByRole('heading', { name: debutDate })).toBeVisible();
+    const poster = page.locator('.cover--original');
+    await expect(poster).toHaveAttribute('data-date-cover', debutCover);
+    await expect(poster.locator('.journey-group-mark')).toBeVisible();
+    await expect.poll(() => poster.locator('.cover-original').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+    await page.getByRole('link', { name: '档案馆', exact: true }).click();
+    await page.getByRole('searchbox').fill(release);
+    await page.getByRole('group', { name: release + '的旅程操作', exact: true })
+      .getByRole('button', { name: '跳到这一天' }).click();
+    await expect(page.getByRole('heading', { name: date })).toBeVisible();
+    await page.getByRole('link', { name: '历史日历', exact: true }).click();
+    await expect(page.getByRole('link', { name: release, exact: true })).toBeVisible();
+    await expect.poll(() => page.locator('[aria-current="date"] .day-art').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  });
+}
 
 test('the history artwork and theme follow the date, with defaults for failed or empty days', async ({ page }) => {
   const at = Date.parse('2026-01-02T12:00:00Z');

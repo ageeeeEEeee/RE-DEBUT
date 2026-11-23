@@ -12,11 +12,16 @@ import blackpinkLogo from './logos/blackpink.png?inline';
 import itzyLogo from './logos/itzy.png?inline';
 import ilifeLogo from './logos/ilife.png?inline';
 import iznaLogo from './logos/izna.png?inline';
+import iveLogo from './logos/ive.png?inline';
+import aespaLogo from './logos/aespa.png?inline';
 
 const stateName = 're-debut-widget-v1.json';
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const httpsAddress = /^https:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i;
-const logos = { twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo, ilife: ilifeLogo, izna: iznaLogo };
+const logos = {
+  twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo,
+  ilife: ilifeLogo, izna: iznaLogo, ive: iveLogo, aespa: aespaLogo
+};
 const defaultInk = '#282153';
 
 function text(widget, value, font, color = defaultInk, lineLimit = 1) {

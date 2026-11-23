@@ -180,6 +180,22 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停']);
   expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
   expect(izna.images).toHaveLength(2);
+  for (const [group, date, title, pinnedId, pinnedTitle] of [
+    ['ive', '2021-12-01', 'ELEVEN', 'ive-love-dive', 'LOVE DIVE'],
+    ['aespa', '2020-11-17', 'Black Mamba', 'aespa-supernova', 'Supernova']
+  ]) {
+    const start = journey(group, date);
+    files.set(statePath, JSON.stringify({ journey: start }));
+    const debut = await run('small');
+    expect(debut.labels.map(entry => entry.value)).toEqual([title, '第 1 天 · 已暂停']);
+    expect(debut.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
+    expect(debut.images).toHaveLength(2);
+    files.set(statePath, JSON.stringify({ journey: start, pinnedRecords: { [group]: pinnedId } }));
+    const pinned = await run('medium');
+    expect(pinned.labels.map(entry => entry.value)).toEqual([pinnedTitle, '档案记录']);
+    expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
+    expect(pinned.images).toHaveLength(2);
+  }
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
   const patterned = await run('small');
   expect(patterned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
