@@ -33,51 +33,56 @@
     "group": "twice",
     "title": "TWICEcoaster : LANE 2",
     "coverText": "TWICEcoaster : LANE 2",
-    "source": "barlowcondensed",
+    "source": "colr-lettering",
     "weight": 610,
     "width": 0.82,
     "tilt": 0,
-    "spacing": 62
+    "spacing": 62,
+    "upstream": "barlowcondensed"
   },
   "signal": {
     "group": "twice",
     "title": "SIGNAL",
     "coverText": "SIGNAL",
-    "source": "orbitron",
+    "source": "colr-lettering",
     "weight": 570,
     "width": 1.02,
     "tilt": 0,
-    "spacing": 52
+    "spacing": 52,
+    "upstream": "orbitron"
   },
   "twice-jp": {
     "group": "twice",
     "title": "#TWICE",
     "coverText": "#TWICE",
-    "source": "outfit",
+    "source": "colr-lettering",
     "weight": 680,
     "width": 1.06,
     "tilt": 0,
-    "spacing": 53
+    "spacing": 53,
+    "upstream": "outfit"
   },
   "twicetagram": {
     "group": "twice",
     "title": "twicetagram",
     "coverText": "Twicetagram",
-    "source": "yellowtail",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.04,
     "tilt": 5,
-    "spacing": 41
+    "spacing": 41,
+    "upstream": "yellowtail"
   },
   "merry-happy": {
     "group": "twice",
     "title": "Merry & Happy",
     "coverText": "Merry & Happy",
-    "source": "greatvibes",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.04,
     "tilt": 0,
-    "spacing": 58
+    "spacing": 58,
+    "upstream": "greatvibes"
   },
   "what-is-love": {
     "group": "twice",
@@ -113,11 +118,12 @@
     "group": "twice",
     "title": "YES or YES",
     "coverText": "Yes or Yes!",
-    "source": "kaushanscript",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.03,
     "tilt": 8,
-    "spacing": 35
+    "spacing": 35,
+    "upstream": "kaushanscript"
   },
   "year-of-yes": {
     "group": "twice",
@@ -163,11 +169,12 @@
     "group": "twice",
     "title": "Feel Special",
     "coverText": "Feel Special",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 680,
     "width": 0.9,
     "tilt": -1,
-    "spacing": 24
+    "spacing": 24,
+    "upstream": "bodonimoda"
   },
   "more-and-more": {
     "group": "twice",
@@ -203,11 +210,12 @@
     "group": "twice",
     "title": "Eyes wide open",
     "coverText": "Eyes wide open",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 660,
     "width": 0.72,
     "tilt": 0,
-    "spacing": 34
+    "spacing": 34,
+    "upstream": "bodonimoda"
   },
   "better": {
     "group": "twice",
@@ -274,11 +282,12 @@
     "group": "twice",
     "title": "Formula of Love: O+T=<3",
     "coverText": "Formula of Love: O+T=<3",
-    "source": "caveat",
+    "source": "colr-lettering",
     "weight": 690,
     "width": 0.98,
     "tilt": -2,
-    "spacing": 29
+    "spacing": 29,
+    "upstream": "caveat"
   },
   "doughnut": {
     "group": "twice",
@@ -334,11 +343,12 @@
     "group": "twice",
     "title": "MOONLIGHT SUNRISE",
     "coverText": "Moonlight Sunrise",
-    "source": "cormorantgaramond",
+    "source": "colr-lettering",
     "weight": 500,
     "width": 1.06,
     "tilt": 0,
-    "spacing": 49
+    "spacing": 49,
+    "upstream": "cormorantgaramond"
   },
   "ready-to-be": {
     "group": "twice",
@@ -507,21 +517,23 @@
     "group": "itzy",
     "title": "IT'z ICY",
     "coverText": "IT'Z ICY",
-    "source": "archivo",
+    "source": "colr-lettering",
     "weight": 960,
     "width": 1.06,
     "tilt": 0,
-    "spacing": 30
+    "spacing": 30,
+    "upstream": "archivo"
   },
   "itzy-me": {
     "group": "itzy",
     "title": "IT'z ME",
     "coverText": "IT'Z ME",
-    "source": "kaushanscript",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.06,
     "tilt": 12,
-    "spacing": 37
+    "spacing": 37,
+    "upstream": "kaushanscript"
   },
   "itzy-not-shy": {
     "group": "itzy",
@@ -557,21 +569,23 @@
     "group": "itzy",
     "title": "CHECKMATE",
     "coverText": "CHECKMATE / SNEAKERS",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 710,
     "width": 0.78,
     "tilt": -6,
-    "spacing": 40
+    "spacing": 40,
+    "upstream": "bodonimoda"
   },
   "itzy-boys-like-you": {
     "group": "itzy",
     "title": "Boys Like You",
     "coverText": "Boys Like You",
-    "source": "titanone",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.11,
     "tilt": 0,
-    "spacing": 32
+    "spacing": 32,
+    "upstream": "titanone"
   },
   "itzy-cheshire": {
     "group": "itzy",
@@ -627,11 +641,12 @@
     "group": "itzy",
     "title": "TUNNEL VISION",
     "coverText": "TUNNELVISION",
-    "source": "anton",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 0.72,
     "tilt": 0,
-    "spacing": 36
+    "spacing": 36,
+    "upstream": "anton"
   },
   "itzy-motto": {
     "group": "itzy",
@@ -769,41 +784,45 @@
     "group": "seventeen",
     "title": "SEVENTEEN 正式出道",
     "coverText": "17 CARAT",
-    "source": "orbitron",
+    "source": "colr-lettering",
     "weight": 560,
     "width": 1.13,
     "tilt": 0,
-    "spacing": 43
+    "spacing": 43,
+    "upstream": "orbitron"
   },
   "seventeen-17-carat": {
     "group": "seventeen",
     "title": "17 CARAT",
     "coverText": "17 CARAT",
-    "source": "orbitron",
+    "source": "colr-lettering",
     "weight": 560,
     "width": 1.13,
     "tilt": 0,
-    "spacing": 43
+    "spacing": 43,
+    "upstream": "orbitron"
   },
   "seventeen-boys-be": {
     "group": "seventeen",
     "title": "BOYS BE",
     "coverText": "BOYS BE",
-    "source": "outfit",
+    "source": "colr-lettering",
     "weight": 530,
     "width": 0.91,
     "tilt": 0,
-    "spacing": 73
+    "spacing": 73,
+    "upstream": "outfit"
   },
   "seventeen-love-letter": {
     "group": "seventeen",
     "title": "LOVE&LETTER",
     "coverText": "Seventeen / LOVE",
-    "source": "allura",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.04,
     "tilt": 7,
-    "spacing": 50
+    "spacing": 50,
+    "upstream": "allura"
   },
   "seventeen-love-letter-repackage": {
     "group": "seventeen",
@@ -819,11 +838,12 @@
     "group": "seventeen",
     "title": "Going Seventeen",
     "coverText": "Going Seventeen",
-    "source": "ebgaramond",
+    "source": "colr-lettering",
     "weight": 820,
     "width": 0.97,
     "tilt": 0,
-    "spacing": 27
+    "spacing": 27,
+    "upstream": "ebgaramond"
   },
   "seventeen-al1": {
     "group": "seventeen",
@@ -860,22 +880,24 @@
     "title": "YOU MAKE MY DAY",
     "coverText": null,
     "motif": "缎带几何与钻石折线",
-    "source": "outfit",
+    "source": "colr-lettering",
     "weight": 650,
     "width": 0.96,
     "tilt": -4,
-    "spacing": 47
+    "spacing": 47,
+    "upstream": "outfit"
   },
   "seventeen-you-made-my-dawn": {
     "group": "seventeen",
     "title": "YOU MADE MY DAWN",
     "coverText": null,
     "motif": "立体盒面上的三角形与折线",
-    "source": "orbitron",
+    "source": "colr-lettering",
     "weight": 710,
     "width": 0.94,
     "tilt": 0,
-    "spacing": 56
+    "spacing": 56,
+    "upstream": "orbitron"
   },
   "seventeen-an-ode": {
     "group": "seventeen",
@@ -901,51 +923,56 @@
     "group": "seventeen",
     "title": "; [Semicolon]",
     "coverText": "Semicolon",
-    "source": "fredoka",
+    "source": "colr-lettering",
     "weight": 490,
     "width": 1.06,
     "tilt": 0,
-    "spacing": 47
+    "spacing": 47,
+    "upstream": "fredoka"
   },
   "seventeen-your-choice": {
     "group": "seventeen",
     "title": "Your Choice",
     "coverText": "Your Choice",
-    "source": "greatvibes",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 0.94,
     "tilt": 4,
-    "spacing": 49
+    "spacing": 49,
+    "upstream": "greatvibes"
   },
   "seventeen-attacca": {
     "group": "seventeen",
     "title": "Attacca",
     "coverText": "Attacca",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 510,
     "width": 1.03,
     "tilt": 4,
-    "spacing": 54
+    "spacing": 54,
+    "upstream": "bodonimoda"
   },
   "seventeen-face-the-sun": {
     "group": "seventeen",
     "title": "Face the Sun",
     "coverText": "Face the Sun",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 580,
     "width": 0.86,
     "tilt": -3,
-    "spacing": 36
+    "spacing": 36,
+    "upstream": "bodonimoda"
   },
   "seventeen-sector-17": {
     "group": "seventeen",
     "title": "SECTOR 17",
     "coverText": "Sector 17",
-    "source": "cinzel",
+    "source": "colr-lettering",
     "weight": 590,
     "width": 0.97,
     "tilt": 1,
-    "spacing": 36
+    "spacing": 36,
+    "upstream": "cinzel"
   },
   "seventeen-seventeenth-heaven": {
     "group": "seventeen",
@@ -961,11 +988,12 @@
     "group": "seventeen",
     "title": "FML",
     "coverText": "F M L",
-    "source": "ibmplexmono",
+    "source": "colr-lettering",
     "weight": 640,
     "width": 0.93,
     "tilt": 0,
-    "spacing": 66
+    "spacing": 66,
+    "upstream": "ibmplexmono"
   },
   "seventeen-17-is-right-here": {
     "group": "seventeen",
@@ -981,21 +1009,23 @@
     "group": "seventeen",
     "title": "SPILL THE FEELS",
     "coverText": "SPILL THE FEELS / SEVENTEEN",
-    "source": "spacegrotesk",
+    "source": "colr-lettering",
     "weight": 760,
     "width": 0.94,
     "tilt": 0,
-    "spacing": 36
+    "spacing": 36,
+    "upstream": "spacegrotesk"
   },
   "seventeen-happy-burstday": {
     "group": "seventeen",
     "title": "HAPPY BURSTDAY",
     "coverText": "HAPPY BURSTDAY",
-    "source": "robotoslab",
+    "source": "colr-lettering",
     "weight": 900,
     "width": 1.13,
     "tilt": -2,
-    "spacing": 33
+    "spacing": 33,
+    "upstream": "robotoslab"
   },
   "ilife-hoshiiro-traveler-video": {
     "group": "ilife",
@@ -1256,52 +1286,57 @@
     "group": "izna",
     "title": "SIGN",
     "coverText": "SIGN",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 650,
     "width": 1.07,
     "tilt": -3,
-    "spacing": 40
+    "spacing": 40,
+    "upstream": "bodonimoda"
   },
   "izna-sass": {
     "group": "izna",
     "title": "SASS (Prod. THE HUB)",
     "coverText": "WORLD OF STREET WOMAN FIGHTER / OST",
-    "source": "barlowcondensed",
+    "source": "colr-lettering",
     "weight": 770,
     "width": 0.87,
     "tilt": 0,
-    "spacing": 30
+    "spacing": 30,
+    "upstream": "barlowcondensed"
   },
   "izna-beep": {
     "group": "izna",
     "title": "BEEP",
     "coverText": null,
     "motif": "圆边心形糖果吊坠",
-    "source": "fredoka",
+    "source": "colr-lettering",
     "weight": 670,
     "width": 1.14,
     "tilt": -1,
-    "spacing": 44
+    "spacing": 44,
+    "upstream": "fredoka"
   },
   "izna-not-just-pretty": {
     "group": "izna",
     "title": "Not Just Pretty",
     "coverText": "NOT JUST Pretty / Mamma Mia!",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 650,
     "width": 1.06,
     "tilt": -4,
-    "spacing": 50
+    "spacing": 50,
+    "upstream": "bodonimoda"
   },
   "izna-fancon": {
     "group": "izna",
     "title": "izna 首场 FAN-CON《Not Just Pretty》",
     "coverText": "Not Just Pretty",
-    "source": "greatvibes",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.13,
     "tilt": 4,
-    "spacing": 49
+    "spacing": 49,
+    "upstream": "greatvibes"
   },
   "izna-psycho": {
     "group": "izna",
@@ -1357,92 +1392,101 @@
     "group": "ive",
     "title": "ELEVEN",
     "coverText": "ELEVEN / IVE",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 510,
     "width": 0.94,
     "tilt": 0,
-    "spacing": 62
+    "spacing": 62,
+    "upstream": "bodonimoda"
   },
   "ive-love-dive": {
     "group": "ive",
     "title": "LOVE DIVE",
     "coverText": "LOVE / DIVE",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 570,
     "width": 1.11,
     "tilt": 7,
-    "spacing": 29
+    "spacing": 29,
+    "upstream": "bodonimoda"
   },
   "ive-after-like": {
     "group": "ive",
     "title": "After LIKE",
     "coverText": "After LIKE",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 600,
     "width": 1.18,
     "tilt": 10,
     "spacing": 32,
-    "italic": true
+    "italic": true,
+    "upstream": "bodonimoda"
   },
   "ive-eleven-jp": {
     "group": "ive",
     "title": "ELEVEN -Japanese ver.-",
     "coverText": "IVE / ELEVEN",
-    "source": "cinzel",
+    "source": "colr-lettering",
     "weight": 510,
     "width": 0.91,
     "tilt": 0,
-    "spacing": 59
+    "spacing": 59,
+    "upstream": "cinzel"
   },
   "ive-love-dive-jp": {
     "group": "ive",
     "title": "LOVE DIVE -Japanese ver.-",
     "coverText": "LOVE DIVE",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 540,
     "width": 1.07,
     "tilt": 5,
-    "spacing": 34
+    "spacing": 34,
+    "upstream": "bodonimoda"
   },
   "ive-ive-ive": {
     "group": "ive",
     "title": "I've IVE",
     "coverText": "IVE / I’VE / I HAVE",
-    "source": "archivo",
+    "source": "colr-lettering",
     "weight": 970,
     "width": 1.08,
     "tilt": 0,
-    "spacing": 25
+    "spacing": 25,
+    "upstream": "archivo"
   },
   "ive-wave": {
     "group": "ive",
     "title": "WAVE",
     "coverText": "WAVE",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 530,
     "width": 1.21,
     "tilt": 0,
-    "spacing": 44
+    "spacing": 44,
+    "upstream": "bodonimoda"
   },
   "ive-i-want": {
     "group": "ive",
     "title": "I WANT",
     "coverText": "IVE I WANT",
-    "source": "archivo",
+    "source": "colr-lettering",
     "weight": 880,
     "width": 1.02,
     "tilt": 10,
-    "spacing": 34
+    "spacing": 34,
+    "upstream": "archivo"
   },
   "ive-ive-mine": {
     "group": "ive",
     "title": "I’VE MINE",
     "coverText": "I’VE MINE",
-    "source": "cinzel",
+    "source": "colr-lettering",
     "weight": 790,
     "width": 1.04,
     "tilt": 2,
-    "spacing": 27
+    "spacing": 27,
+    "upstream": "cinzel"
   },
   "ive-show-what-i-have": {
     "group": "ive",
@@ -1458,11 +1502,12 @@
     "group": "ive",
     "title": "All Night (feat. Saweetie)",
     "coverText": "ALL Night",
-    "source": "greatvibes",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.06,
     "tilt": 11,
-    "spacing": 20
+    "spacing": 20,
+    "upstream": "greatvibes"
   },
   "ive-will": {
     "group": "ive",
@@ -1478,11 +1523,12 @@
     "group": "ive",
     "title": "IVE SWITCH",
     "coverText": "IVE / SWITCH",
-    "source": "kaushanscript",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.11,
     "tilt": 10,
-    "spacing": 24
+    "spacing": 24,
+    "upstream": "kaushanscript"
   },
   "ive-alive": {
     "group": "ive",
@@ -1498,81 +1544,89 @@
     "group": "ive",
     "title": "IVE EMPATHY",
     "coverText": "IVE Empathy",
-    "source": "pinyonscript",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.12,
     "tilt": 9,
-    "spacing": 26
+    "spacing": 26,
+    "upstream": "pinyonscript"
   },
   "ive-dare-me": {
     "group": "ive",
     "title": "DARE ME",
     "coverText": "DARE ME",
-    "source": "fraunces",
+    "source": "colr-lettering",
     "weight": 900,
     "width": 1.05,
     "tilt": 0,
-    "spacing": 24
+    "spacing": 24,
+    "upstream": "fraunces"
   },
   "ive-be-alright": {
     "group": "ive",
     "title": "Be Alright",
     "coverText": "Be Alright",
-    "source": "cinzel",
+    "source": "colr-lettering",
     "weight": 650,
     "width": 0.87,
     "tilt": 2,
-    "spacing": 24
+    "spacing": 24,
+    "upstream": "cinzel"
   },
   "ive-ive-secret": {
     "group": "ive",
     "title": "IVE SECRET",
     "coverText": "IVE / SECRET",
-    "source": "bodonimoda",
+    "source": "colr-lettering",
     "weight": 520,
     "width": 0.77,
     "tilt": 0,
-    "spacing": 28
+    "spacing": 28,
+    "upstream": "bodonimoda"
   },
   "ive-revive": {
     "group": "ive",
     "title": "REVIVE+",
     "coverText": "REVIVE+",
-    "source": "barlowcondensed",
+    "source": "colr-lettering",
     "weight": 880,
     "width": 0.75,
     "tilt": 0,
-    "spacing": 27
+    "spacing": 27,
+    "upstream": "barlowcondensed"
   },
   "ive-fashion": {
     "group": "ive",
     "title": "Fashion",
     "coverText": "Fashion",
-    "source": "archivo",
+    "source": "colr-lettering",
     "weight": 830,
     "width": 1.1,
     "tilt": 0,
-    "spacing": 19
+    "spacing": 19,
+    "upstream": "archivo"
   },
   "ive-lucid-dream": {
     "group": "ive",
     "title": "LUCID DREAM",
     "coverText": "LUCID / DREAM",
-    "source": "fraunces",
+    "source": "colr-lettering",
     "weight": 880,
     "width": 1.03,
     "tilt": 0,
-    "spacing": 27
+    "spacing": 27,
+    "upstream": "fraunces"
   },
   "ive-looks-can-kill": {
     "group": "ive",
     "title": "Looks Can Kill",
     "coverText": "LOOKS CAN KILL",
-    "source": "archivo",
+    "source": "colr-lettering",
     "weight": 990,
     "width": 1.16,
     "tilt": 12,
-    "spacing": 24
+    "spacing": 24,
+    "upstream": "archivo"
   },
   "aespa-black-mamba": {
     "group": "aespa",
@@ -1624,11 +1678,12 @@
     "group": "aespa",
     "title": "Life’s Too Short (English Ver.)",
     "coverText": "Life’s Too Short",
-    "source": "fraunces",
+    "source": "colr-lettering",
     "weight": 850,
     "width": 1.1,
     "tilt": 12,
-    "spacing": 20
+    "spacing": 20,
+    "upstream": "fraunces"
   },
   "aespa-girls": {
     "group": "aespa",
@@ -1694,11 +1749,12 @@
     "group": "aespa",
     "title": "Drama",
     "coverText": "DRAMA",
-    "source": "permanentmarker",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 0.93,
     "tilt": 14,
-    "spacing": 28
+    "spacing": 28,
+    "upstream": "permanentmarker"
   },
   "aespa-hyper-line-video": {
     "group": "aespa",
@@ -1714,43 +1770,47 @@
     "group": "aespa",
     "title": "Supernova",
     "coverText": null,
-    "source": "orbitron",
+    "source": "colr-lettering",
     "weight": 630,
     "width": 1.12,
     "tilt": 5,
     "spacing": 44,
-    "motif": "荧光粉螺旋轨道"
+    "motif": "荧光粉螺旋轨道",
+    "upstream": "orbitron"
   },
   "aespa-armageddon": {
     "group": "aespa",
     "title": "Armageddon",
     "coverText": null,
-    "source": "cormorantgaramond",
+    "source": "colr-lettering",
     "weight": 640,
     "width": 1.18,
     "tilt": 8,
     "spacing": 36,
-    "motif": "草地上反复交错的螺旋符号"
+    "motif": "草地上反复交错的螺旋符号",
+    "upstream": "cormorantgaramond"
   },
   "aespa-hot-mess": {
     "group": "aespa",
     "title": "Hot Mess",
     "coverText": "HOT MESS / aespa",
-    "source": "cherrybombone",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.17,
     "tilt": 6,
-    "spacing": 22
+    "spacing": 22,
+    "upstream": "cherrybombone"
   },
   "aespa-whiplash": {
     "group": "aespa",
     "title": "Whiplash",
     "coverText": "Whiplash",
-    "source": "kaushanscript",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 0.93,
     "tilt": 12,
-    "spacing": 34
+    "spacing": 34,
+    "upstream": "kaushanscript"
   },
   "aespa-parallel-line-video": {
     "group": "aespa",
@@ -1766,42 +1826,46 @@
     "group": "aespa",
     "title": "Dirty Work",
     "coverText": "aespa / DIRTY WORK",
-    "source": "cinzel",
+    "source": "colr-lettering",
     "weight": 860,
     "width": 0.83,
     "tilt": 0,
-    "spacing": 40
+    "spacing": 40,
+    "upstream": "cinzel"
   },
   "aespa-rich-man": {
     "group": "aespa",
     "title": "Rich Man",
     "coverText": "aespa / THE 6TH MINI ALBUM / RICH MAN",
-    "source": "anton",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 1.09,
     "tilt": 15,
-    "spacing": 22
+    "spacing": 22,
+    "upstream": "anton"
   },
   "aespa-attitude": {
     "group": "aespa",
     "title": "ATTITUDE",
     "coverText": "ATTITUDE / aespa",
-    "source": "anton",
+    "source": "colr-lettering",
     "weight": 400,
     "width": 0.88,
     "tilt": 2,
-    "spacing": 26
+    "spacing": 26,
+    "upstream": "anton"
   },
   "aespa-lemonade": {
     "group": "aespa",
     "title": "LEMONADE",
     "coverText": null,
-    "source": "fredoka",
+    "source": "colr-lettering",
     "weight": 675,
     "width": 1.05,
     "tilt": 0,
     "spacing": 37,
-    "motif": "亮黄色的柠檬切片与气泡"
+    "motif": "亮黄色的柠檬切片与气泡",
+    "upstream": "fredoka"
   },
   "aespa-kiss-n-tell": {
     "group": "aespa",

@@ -7,7 +7,7 @@ export default defineConfig({
     registerType: 'autoUpdate',
     includeAssets: ['icon.svg', 're-debut-widget.js'],
     workbox: {
-      maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+      maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
       globPatterns: ['**/*.{js,css,html,svg,png,jpg,ico,webp,woff2,txt}'],
       directoryIndex: null,
       navigateFallback: null,

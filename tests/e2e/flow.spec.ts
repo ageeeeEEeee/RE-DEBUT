@@ -422,7 +422,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await jumpTo('Merry & Happy');
   await expect(image).toHaveAttribute('src', /Merry.*Happy/);
   await expect(date).toHaveAccessibleName('2017.12.11');
-  await expect(cover).toHaveCSS('background-color', 'rgb(2, 121, 83)');
+  await expect(cover).toHaveCSS('background-color', 'rgb(1, 97, 59)');
   await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
   await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date merry-happy/);
   expect(await cover.evaluate(async panel => {
@@ -467,8 +467,38 @@ test('portraits and collages on solid backgrounds use the original cover and rel
 
   await jumpTo('SIGNAL');
   await expect(page.getByRole('heading', { name: '2017.05.15' })).toBeVisible();
-  await expect(page.locator('.cover-visual')).toBeVisible();
+  await expect(cover.locator('.cover-original')).toBeVisible();
+  await expect(cover.locator('.cover-original')).toHaveAttribute('src', /signal-.*\.jpg$|^data:image\/jpeg/);
   await expect(page.getByRole('heading', { name: '2017.05.15' })).toHaveCSS('font-family', /REDEBUT Cover Date signal/);
+});
+
+test('material extensions join the original at every viewport and illustrated scenes keep their framing', async ({ page }) => {
+  await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
+  for (const id of ['ive-eleven-jp', 'ive-eleven', 'aespa-black-mamba', 'aespa-armageddon']) {
+    await page.goto('./#/record/' + id);
+    await page.getByRole('button', { name: '跳到这一天' }).click();
+    const poster = page.locator('.journey-poster[data-extension="' + id + '"]');
+    const extension = poster.locator('.cover-extension img');
+    await extension.evaluate((image: HTMLImageElement) => image.decode());
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const gap = await poster.evaluate(p => {
+        const panel = p.querySelector('.cover')!.getBoundingClientRect();
+        const clip = p.querySelector('.cover-extension')!.getBoundingClientRect();
+        const field = p.querySelector('.cover-extension img')!.getBoundingClientRect();
+        const art = p.querySelector('.cover-original')!.getBoundingClientRect();
+        const join = art.left + (p.dataset.extension === 'aespa-black-mamba' ? 1 : 0);
+        return Math.max(Math.abs(panel.left + 1 - clip.left), Math.abs(clip.right - join),
+          Math.abs(field.right - join), Math.abs(field.top - art.top), Math.abs(field.bottom - art.bottom),
+          Math.max(0, field.left - clip.left));
+      });
+      expect(gap).toBeLessThan(1);
+    }
+  }
+  await page.goto('./#/record/ive-will');
+  await page.getByRole('button', { name: '跳到这一天' }).click();
+  await expect(page.getByRole('heading', { name: '2024.04.12' })).toBeVisible();
+  await expect(page.locator('.cover-extension')).toHaveCount(0);
 });
 
 for (const [groupName, debutDate, debutCover, release, date] of [

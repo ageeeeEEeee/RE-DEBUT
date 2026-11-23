@@ -154,7 +154,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   files.set(statePath, JSON.stringify({ journey: start, webAddress }));
   const medium = await run('medium', '预览中号');
   expect(medium.images[1]?.source).toMatchObject({ draws: expect.arrayContaining([expect.any(Rect)]), opaque: false });
-  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 244, y: 56, width: 188 }, fills: [{ hex: '#a1a2a9' }] });
+  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 360, y: 0, width: 316, height: 316 }, fills: [{ hex: '#bbbfcb' }] });
   expect(medium.shown?.url).toBe(webAddress);
   expect(medium.images[0]?.url).toBe(settingsUrl);
 
@@ -162,7 +162,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: { seventeen: 'seventeen-face-the-sun' } });
   const pinned = await run('medium');
   expect(pinned.labels.map(entry => entry.value)).toEqual(['Face the Sun', '档案记录']);
-  expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#eaeaea' }] });
+  expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#f0eeed' }] });
   expect(pinned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
 
   await run('medium', '跟随历史旅程');

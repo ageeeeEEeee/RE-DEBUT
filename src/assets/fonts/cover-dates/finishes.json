@@ -1,7 +1,6 @@
 {
   "aliases": {
-    "ilife-megalife-live": "ilife-mega-pack",
-    "seventeen-debut": "seventeen-17-carat"
+    "ilife-megalife-live": "ilife-mega-pack"
   },
   "covers": {
     "blackpink-born-pink": {
@@ -400,26 +399,8 @@
       "texture": "gloss"
     },
     "itzy-boys-like-you": {
-      "description": "奶白粗字、黑色边线与复古错位投影",
-      "fill": [
-        "#fffefa",
-        "#fff6df",
-        "#ffe9d4"
-      ],
-      "outline": [
-        [
-          1.7,
-          "#251c2c"
-        ]
-      ],
-      "shadow": [
-        3.6,
-        5.4,
-        2.5,
-        "#251c2c"
-      ],
-      "highlight": "#ffffff",
-      "texture": "gloss"
+      "description": "封面展示数字",
+      "ink": "#f7f8f7"
     },
     "izna-handle-with-care": {
       "description": "不规则鼓胀的冰蓝玻璃、乳白双层折射边与亮面弧光",
@@ -473,51 +454,12 @@
       "texture": "gloss"
     },
     "signal": {
-      "description": "斜切几何骨架和粉红细线",
-      "fill": [
-        "#ff95ad",
-        "#f15279"
-      ],
-      "outline": [
-        [
-          1.3,
-          "#ff9db7"
-        ],
-        [
-          2.8,
-          "#4d233f"
-        ]
-      ],
-      "shadow": [
-        2.2,
-        3.2,
-        2.5,
-        "#71324f"
-      ],
-      "highlight": "#fff4f2",
-      "texture": "wire"
+      "description": "封面展示数字",
+      "ink": "#f091af"
     },
     "merry-happy": {
-      "description": "细长花体和金箔刻线",
-      "fill": [
-        "#ffedb4",
-        "#cda76c",
-        "#fff4c8"
-      ],
-      "outline": [
-        [
-          0.8,
-          "#584716"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#382915"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#fff8de"
     },
     "summer-nights": {
       "description": "粗斜手写、沙金颗粒",
@@ -585,26 +527,8 @@
       "texture": "wire"
     },
     "feel-special": {
-      "description": "细长衬线、磨砂金箔",
-      "fill": [
-        "#f7df89",
-        "#b47f3f",
-        "#ffe7a0"
-      ],
-      "outline": [
-        [
-          0.65,
-          "#876333"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#3d2b11"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#21152b"
     },
     "more-and-more": {
       "description": "尖端衬线与旧金色",
@@ -838,26 +762,8 @@
       "texture": "gloss"
     },
     "itzy-icy": {
-      "description": "超厚横线与冷蓝冰面",
-      "fill": [
-        "#f4ffff",
-        "#d4ebfb",
-        "#abc5ea"
-      ],
-      "outline": [
-        [
-          1.0,
-          "#51769f"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#486b9b"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#151618"
     },
     "itzy-crazy-in-love": {
       "description": "夸张马克笔、橙红和酸紫喷墨",
@@ -885,30 +791,8 @@
       ]
     },
     "itzy-checkmate": {
-      "description": "窄衬线对比斜手写、青蓝与酸黄",
-      "fill": [
-        "#7be5d4",
-        "#1587a7"
-      ],
-      "outline": [
-        [
-          1.1,
-          "#2a4779"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#353059"
-      ],
-      "highlight": "#fff4f2",
-      "texture": "gloss",
-      "alt": [
-        "#f5f77d",
-        "#caab35"
-      ],
-      "altFace": "itzy-me"
+      "description": "封面展示数字",
+      "ink": "#181416"
     },
     "itzy-kill-my-doubt": {
       "description": "狭长粗笔、蓝红套色",
@@ -958,25 +842,8 @@
       "texture": "metal"
     },
     "itzy-tunnel-vision": {
-      "description": "窄柱体、石灰颗粒和磨边",
-      "fill": [
-        "#ebede8",
-        "#9c9c9a"
-      ],
-      "outline": [
-        [
-          1.05,
-          "#545350"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#252423"
-      ],
-      "highlight": "#fff4f2",
-      "texture": "grain"
+      "description": "封面展示数字",
+      "ink": "#bdbab8"
     },
     "blackpink-pink-venom": {
       "description": "细衬线与玫红冷金属面",
@@ -1045,26 +912,8 @@
       "texture": "grain"
     },
     "seventeen-17-carat": {
-      "description": "切角几何字、宝蓝银面",
-      "fill": [
-        "#1e387f",
-        "#13285e",
-        "#4361a4"
-      ],
-      "outline": [
-        [
-          0.8,
-          "#12214e"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#565d78"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#0d1f79"
     },
     "seventeen-teen-age": {
       "description": "硬窄粗笔、磨损粉蓝印花",
@@ -1092,47 +941,12 @@
       ]
     },
     "seventeen-face-the-sun": {
-      "description": "尖细衬线、浅压印对比墨黑",
-      "fill": [
-        "#4e4b4b",
-        "#2e2c2d",
-        "#4c4a49"
-      ],
-      "outline": [
-        [
-          0.55,
-          "#77716d"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#b8b5b2"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#020202"
     },
     "seventeen-happy-burstday": {
-      "description": "叠重衬线、白墨碎片质地",
-      "fill": [
-        "#fffef5",
-        "#e0dfd6"
-      ],
-      "outline": [
-        [
-          1.0,
-          "#1b1a1b"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#373235"
-      ],
-      "highlight": "#fff4f2",
-      "texture": "grain"
+      "description": "封面展示数字",
+      "ink": "#f6f6f6"
     },
     "ilife-hoshiiro-traveler-video": {
       "description": "纤细斜笔和星金描边",
@@ -1233,100 +1047,20 @@
       "texture": "metal"
     },
     "izna-sass": {
-      "description": "多角形窄粗体、冷银拉丝",
-      "fill": [
-        "#f5f6fe",
-        "#9fa8bc",
-        "#e1e3ef"
-      ],
-      "outline": [
-        [
-          1.1,
-          "#464d61"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#202534"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#f8f8f8"
     },
     "izna-beep": {
-      "description": "无字封面的心形边角、半透明莓红",
-      "fill": [
-        "#ff91bf",
-        "#f04478",
-        "#e92a67"
-      ],
-      "outline": [
-        [
-          2.3,
-          "#ffc8d9"
-        ],
-        [
-          3.1,
-          "#9f245b"
-        ]
-      ],
-      "shadow": [
-        2.2,
-        3.2,
-        2.5,
-        "#972857"
-      ],
-      "highlight": "#fff4f2",
-      "texture": "gloss"
+      "description": "封面展示数字",
+      "ink": "#4c0f25"
     },
     "izna-not-just-pretty": {
-      "description": "尖衬线和飘逸细连笔、双层红黑",
-      "fill": [
-        "#1b0b0a",
-        "#160807"
-      ],
-      "outline": [
-        [
-          0.65,
-          "#44130d"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#75240f"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal",
-      "alt": [
-        "#34201b",
-        "#170b08"
-      ],
-      "altFace": "izna-fancon"
+      "description": "封面展示数字",
+      "ink": "#000000"
     },
     "izna-fancon": {
-      "description": "弧线薄粗对照、暖金浮雕",
-      "fill": [
-        "#ffedb6",
-        "#af8552",
-        "#f4d7a0"
-      ],
-      "outline": [
-        [
-          1.1,
-          "#694735"
-        ]
-      ],
-      "shadow": [
-        1.4,
-        1.8,
-        0.6,
-        "#5d3c36"
-      ],
-      "highlight": "#fff7e8",
-      "texture": "metal"
+      "description": "封面展示数字",
+      "ink": "#141212"
     },
     "izna-set-the-tempo": {
       "description": "奶白粗笔与纤细回锋、斜身和深莓紫厚投影",
@@ -1350,200 +1084,36 @@
       "texture": "gloss"
     },
     "ive-eleven": {
-      "description": "暖金渐层与淡金高光",
-      "fill": [
-        "#fff3d9",
-        "#f3c17c",
-        "#ffd99a",
-        "#ffefcc"
-      ],
-      "texture": "metal",
-      "outline": [
-        [
-          0.8,
-          "#fce9c5"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fff8e7"
+      "description": "封面展示数字",
+      "ink": "#fff0c9"
     },
     "ive-love-dive": {
-      "description": "白与深蓝双墨",
-      "fill": [
-        "#fff9e9",
-        "#e9dcc3",
-        "#fff1d9"
-      ],
-      "texture": "grain",
-      "outline": [
-        [
-          1.2,
-          "#fff3d9"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fff9e9",
-      "alt": [
-        "#142741",
-        "#233a63",
-        "#172d4b"
-      ]
+      "description": "封面展示数字",
+      "ink": "#21152b"
     },
     "ive-eleven-jp": {
-      "description": "细体金箔",
-      "fill": [
-        "#694923",
-        "#af7c43",
-        "#805831",
-        "#d29c50"
-      ],
-      "texture": "metal",
-      "outline": [
-        [
-          0.75,
-          "#7c5430"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#eac07d"
+      "description": "封面展示数字",
+      "ink": "#6d4f37"
     },
     "ive-i-want": {
-      "description": "白底细描边与蓝墨",
-      "fill": [
-        "#fbfdff",
-        "#e3effb"
-      ],
-      "texture": "grain",
-      "outline": [
-        [
-          2.3,
-          "#214d80"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fbfdff",
-      "alt": [
-        "#124581",
-        "#2d659a"
-      ]
+      "description": "封面展示数字",
+      "ink": "#184778"
     },
     "ive-ive-mine": {
-      "description": "果冻桃红与深玫瑰错位阴影",
-      "fill": [
-        "#fff5f7",
-        "#fcb3d5",
-        "#ffe0ef"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          1.3,
-          "#a3255d"
-        ]
-      ],
-      "shadow": [
-        3.0,
-        3.2,
-        1.5,
-        "#270e20"
-      ],
-      "highlight": "#fff8fc"
+      "description": "封面展示数字",
+      "ink": "#fff0f7"
     },
     "ive-ive-switch": {
-      "description": "奶白浮边与紫蓝色墨",
-      "fill": [
-        "#385bbb",
-        "#654cb2",
-        "#3e3a8c"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          2.7,
-          "#fdfaff"
-        ],
-        [
-          4.4,
-          "#779bcb"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#ede9ff"
+      "description": "封面展示数字",
+      "ink": "#43316e"
     },
     "ive-ive-secret": {
-      "description": "浅紫缎面高光",
-      "fill": [
-        "#ffffff",
-        "#d2d9f8",
-        "#ffffff",
-        "#ecaed8"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          0.75,
-          "#f7dcfc"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fffaff"
+      "description": "封面展示数字",
+      "ink": "#21152b"
     },
     "ive-looks-can-kill": {
-      "description": "银白徽章与黑灰立体描边",
-      "fill": [
-        "#ffffff",
-        "#d0c8c9",
-        "#fffdfb",
-        "#bfbbbf"
-      ],
-      "texture": "metal",
-      "outline": [
-        [
-          1.5,
-          "#75475c"
-        ],
-        [
-          3.0,
-          "#151218"
-        ]
-      ],
-      "shadow": [
-        3,
-        2,
-        1.1,
-        "#e74599"
-      ],
-      "highlight": "#ffffff"
+      "description": "封面展示数字",
+      "ink": "#fff5ef"
     },
     "aespa-black-mamba": {
       "description": "Mamba Arc Chrome · 拉长的弧线、尖角与分层银铬反光",
@@ -1573,30 +1143,8 @@
       "highlight": "#f7ffff"
     },
     "aespa-lifes-too-short": {
-      "description": "薰衣草糖霜和粉边",
-      "fill": [
-        "#fbebfd",
-        "#e6b6ef",
-        "#f8d2ef"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          2.6,
-          "#873d80"
-        ],
-        [
-          4.1,
-          "#fff2f7"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fff7ff"
+      "description": "封面展示数字",
+      "ink": "#802a6a"
     },
     "aespa-girls": {
       "description": "冷蓝金属立面与亮银描边",
@@ -1622,80 +1170,16 @@
       "highlight": "#fffaff"
     },
     "aespa-supernova": {
-      "description": "紫红霓虹细光晕",
-      "fill": [
-        "#ffffff",
-        "#f6b6ff",
-        "#fad6ff"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          1.8,
-          "#ab389e"
-        ]
-      ],
-      "shadow": [
-        0,
-        0,
-        3,
-        "#e43fe5"
-      ],
-      "highlight": "#fff5ff"
+      "description": "封面展示数字",
+      "ink": "#ffd1fc"
     },
     "aespa-hot-mess": {
-      "description": "糖桃色笔画与青蓝双描边",
-      "fill": [
-        "#a42578",
-        "#ff90d2",
-        "#d441aa"
-      ],
-      "texture": "gloss",
-      "outline": [
-        [
-          2.6,
-          "#fdefef"
-        ],
-        [
-          3.8,
-          "#287f97"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fff1f9",
-      "alt": [
-        "#1c7c9c",
-        "#66d8e7",
-        "#248397"
-      ]
+      "description": "封面展示数字",
+      "ink": "#9b296b"
     },
     "aespa-dirty-work": {
-      "description": "锋面金属金与印刷颗粒",
-      "fill": [
-        "#fbe5a5",
-        "#a6763d",
-        "#f7dca3",
-        "#dab07b"
-      ],
-      "texture": "metal",
-      "outline": [
-        [
-          0.9,
-          "#ddba7f"
-        ]
-      ],
-      "shadow": [
-        1,
-        1.7,
-        0.7,
-        "#25203355"
-      ],
-      "highlight": "#fff7dc"
+      "description": "封面展示数字",
+      "ink": "#f7d5a3"
     },
     "aespa-kiss-n-tell": {
       "description": "粉色丝带高光与玫瑰细描边",
@@ -1718,32 +1202,177 @@
         "#25203355"
       ],
       "highlight": "#fcc2d9"
+    },
+    "ive-love-dive-jp": {
+      "description": "封面展示数字",
+      "ink": "#21152b"
+    },
+    "ive-ive-empathy": {
+      "description": "封面展示数字",
+      "ink": "#a33062"
+    },
+    "ive-lucid-dream": {
+      "description": "封面展示数字",
+      "ink": "#356877"
+    },
+    "ive-ive-ive": {
+      "description": "封面展示数字",
+      "ink": "#202023"
+    },
+    "aespa-armageddon": {
+      "description": "封面展示数字",
+      "ink": "#e2efc3"
+    },
+    "aespa-attitude": {
+      "description": "封面展示数字",
+      "ink": "#22172f"
+    },
+    "aespa-lemonade": {
+      "description": "封面展示数字",
+      "ink": "#34410a"
+    },
+    "moonlight": {
+      "description": "封面展示数字",
+      "ink": "#000000"
+    },
+    "seventeen-debut": {
+      "description": "封面展示数字",
+      "ink": "#0d1f79"
+    },
+    "seventeen-your-choice": {
+      "description": "封面展示数字",
+      "ink": "#181818"
+    },
+    "seventeen-spill-the-feels": {
+      "description": "封面展示数字",
+      "ink": "#21152b"
+    },
+    "ive-fashion": {
+      "description": "封面展示数字",
+      "ink": "#f6acc2"
+    },
+    "ive-all-night": {
+      "description": "封面展示数字",
+      "ink": "#ff8fdf"
+    },
+    "ive-revive": {
+      "description": "封面展示数字",
+      "ink": "#e7f3ff"
+    },
+    "ive-after-like": {
+      "description": "封面展示数字",
+      "ink": "#0c140c"
+    },
+    "ive-wave": {
+      "description": "封面展示数字",
+      "ink": "#fff3e6"
+    },
+    "ive-dare-me": {
+      "description": "封面展示数字",
+      "ink": "#a72c84"
+    },
+    "ive-be-alright": {
+      "description": "封面展示数字",
+      "ink": "#7521ae"
+    },
+    "aespa-whiplash": {
+      "description": "封面展示数字",
+      "ink": "#ebebeb"
+    },
+    "aespa-rich-man": {
+      "description": "封面展示数字",
+      "ink": "#fff178"
+    },
+    "aespa-drama": {
+      "description": "封面展示数字",
+      "ink": "#fff4ed"
+    },
+    "seventeen-fml": {
+      "description": "封面展示数字",
+      "ink": "#3b3b3b"
+    },
+    "seventeen-semicolon": {
+      "description": "封面展示数字",
+      "ink": "#f6e9d9"
+    },
+    "seventeen-attacca": {
+      "description": "封面展示数字",
+      "ink": "#fff1eb"
+    },
+    "seventeen-sector-17": {
+      "description": "封面展示数字",
+      "ink": "#155e30"
+    },
+    "seventeen-you-make-my-day": {
+      "description": "封面展示数字",
+      "ink": "#302947"
+    },
+    "seventeen-you-made-my-dawn": {
+      "description": "封面展示数字",
+      "ink": "#2b365a"
+    },
+    "eyes-wide-open": {
+      "description": "封面展示数字",
+      "ink": "#303030"
+    },
+    "seventeen-love-letter": {
+      "description": "封面展示数字",
+      "ink": "#8a3a57"
+    },
+    "formula": {
+      "description": "封面展示数字",
+      "ink": "#141516"
+    },
+    "twicetagram": {
+      "description": "封面展示数字",
+      "ink": "#154f7c"
+    },
+    "lane-two": {
+      "description": "封面展示数字",
+      "ink": "#1a0803"
+    },
+    "seventeen-boys-be": {
+      "description": "封面展示数字",
+      "ink": "#703444"
+    },
+    "seventeen-going-seventeen": {
+      "description": "封面展示数字",
+      "ink": "#28241a"
+    },
+    "twice-jp": {
+      "description": "封面展示数字",
+      "ink": "#243562"
+    },
+    "yes-or-yes": {
+      "description": "封面展示数字",
+      "ink": "#aa1019"
+    },
+    "itzy-me": {
+      "description": "封面展示数字",
+      "ink": "#ffb259"
+    },
+    "izna-sign": {
+      "description": "封面展示数字",
+      "ink": "#020101"
     }
   },
   "flat": {
     "story-begins": "#a1225a",
     "page-two": "#086772",
-    "lane-two": "#1a0803",
-    "twice-jp": "#243562",
-    "twicetagram": "#154f7c",
     "what-is-love": "#821645",
     "wake-me-up": "#181818",
-    "yes-or-yes": "#aa1019",
     "happy-happy": "#181710",
     "breakthrough": "#f8f8f8",
     "fanfare": "#181715",
     "twice-three": "#181818",
-    "eyes-wide-open": "#303030",
     "better": "#f8f8f9",
     "kura-kura": "#171517",
     "taste-of-love": "#173c87",
     "perfect-world": "#f9f8f8",
-    "formula": "#141516",
     "doughnut": "#171617",
     "twice-four": "#204853",
     "im-nayeon": "#141617",
     "celebrate": "#f8f9f9",
-    "moonlight": "#000000",
     "hare-hare": "#171717",
     "with-you-th": "#fff0cc",
     "na": "#181615",
@@ -1753,7 +1382,6 @@
     "this-is-for": "#171616",
     "lil-fantasy": "#161616",
     "itzy-different": "#000000",
-    "itzy-me": "#ffb259",
     "itzy-not-shy": "#f8f8f8",
     "itzy-guess-who": "#f7e9ff",
     "itzy-cheshire": "#181718",
@@ -1767,24 +1395,13 @@
     "blackpink-kill-this-love": "#61243e",
     "blackpink-how-you-like-that": "#f9f9f9",
     "blackpink-the-album": "#f9a1b6",
-    "seventeen-boys-be": "#703444",
-    "seventeen-love-letter": "#8a3a57",
     "seventeen-love-letter-repackage": "#161818",
-    "seventeen-going-seventeen": "#28241a",
     "seventeen-al1": "#30241e",
     "seventeen-directors-cut": "#384444",
-    "seventeen-you-make-my-day": "#302947",
-    "seventeen-you-made-my-dawn": "#2b365a",
     "seventeen-an-ode": "#272536",
     "seventeen-heng-garae": "#e9ac63",
-    "seventeen-semicolon": "#f6e9d9",
-    "seventeen-your-choice": "#181818",
-    "seventeen-attacca": "#fff1eb",
-    "seventeen-sector-17": "#155e30",
     "seventeen-seventeenth-heaven": "#f9fafc",
-    "seventeen-fml": "#3b3b3b",
     "seventeen-17-is-right-here": "#fafbfb",
-    "seventeen-spill-the-feels": "#f8f8f8",
     "ilife-first-live": "#f8f8f8",
     "ilife-debut": "#f8f8f8",
     "ilife-love-code": "#f8f9f9",
@@ -1794,24 +1411,12 @@
     "ilife-brave-groove": "#181718",
     "ilife-aijo-get-more-dissonance": "#f9f9f8",
     "izna-n-a": "#231918",
-    "izna-sign": "#020101",
     "izna-psycho": "#161414",
     "izna-love-all": "#f9faf9",
     "izna-tour": "#f9fafb",
-    "ive-after-like": "#0c140c",
-    "ive-love-dive-jp": "#952052",
-    "ive-ive-ive": "#202023",
-    "ive-wave": "#fff3e6",
     "ive-show-what-i-have": "#2a1654",
-    "ive-all-night": "#ff8fdf",
     "ive-will": "#fff4ec",
     "ive-alive": "#edfbff",
-    "ive-ive-empathy": "#a33062",
-    "ive-dare-me": "#a72c84",
-    "ive-be-alright": "#7521ae",
-    "ive-revive": "#e7f3ff",
-    "ive-fashion": "#f6acc2",
-    "ive-lucid-dream": "#356877",
     "aespa-forever": "#623d7e",
     "aespa-next-level": "#fff1c9",
     "aespa-dreams-come-true": "#f9edff",
@@ -1820,13 +1425,7 @@
     "aespa-my-world": "#15532c",
     "aespa-better-things": "#f8ddee",
     "aespa-zoom-zoom": "#d4fbff",
-    "aespa-drama": "#fff1ef",
     "aespa-hyper-line-video": "#ffcbe8",
-    "aespa-armageddon": "#e2efc3",
-    "aespa-whiplash": "#ebebeb",
-    "aespa-parallel-line-video": "#b9edff",
-    "aespa-rich-man": "#fff178",
-    "aespa-attitude": "#22172f",
-    "aespa-lemonade": "#33401c"
+    "aespa-parallel-line-video": "#b9edff"
   }
 }

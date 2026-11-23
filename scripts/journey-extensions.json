@@ -1,0 +1,163 @@
+{
+  "ive-eleven": null,
+  "ive-eleven-jp": null,
+  "aespa-black-mamba": null,
+  "ive-love-dive-jp": {
+    "paper": [
+      0.02,
+      0.07,
+      0.23,
+      0.22
+    ],
+    "margin": [
+      0.002,
+      0,
+      0.024,
+      1
+    ]
+  },
+  "ive-ive-mine": {
+    "paper": [
+      0.47,
+      0.001,
+      0.57,
+      0.035
+    ]
+  },
+  "ive-ive-switch": {
+    "paper": [
+      0.01,
+      0.006,
+      0.14,
+      0.045
+    ],
+    "margin": [
+      0.001,
+      0,
+      0.012,
+      1
+    ]
+  },
+  "ive-ive-empathy": null,
+  "ive-ive-secret": null,
+  "ive-love-dive": {
+    "paper": [
+      0.06,
+      0.014,
+      0.39,
+      0.072
+    ],
+    "margin": [
+      0.001,
+      0,
+      0.05,
+      1
+    ]
+  },
+  "ive-ive-ive": {
+    "paper": [
+      0.015,
+      0.17,
+      0.115,
+      0.377
+    ],
+    "margin": [
+      0.015,
+      0,
+      0.06,
+      1
+    ]
+  },
+  "aespa-armageddon": null,
+  "aespa-attitude": null,
+  "aespa-lemonade": null,
+  "itzy-tunnel-vision": null,
+  "seventeen-17-carat": null,
+  "seventeen-debut": null,
+  "seventeen-face-the-sun": {
+    "paper": [
+      0.59,
+      0.006,
+      0.88,
+      0.105
+    ]
+  },
+  "seventeen-happy-burstday": null,
+  "izna-fancon": null,
+  "izna-sass": null,
+  "izna-set-the-tempo": null,
+  "itzy-boys-like-you": {
+    "paper": [
+      0.007,
+      0.02,
+      0.095,
+      0.123
+    ]
+  },
+  "itzy-checkmate": null,
+  "izna-beep": {
+    "paper": [
+      0.023,
+      0.019,
+      0.18,
+      0.128
+    ],
+    "margin": [
+      0.001,
+      0,
+      0.018,
+      1
+    ]
+  },
+  "seventeen-your-choice": null,
+  "ive-fashion": null,
+  "ive-all-night": null,
+  "feel-special": null,
+  "ive-revive": {
+    "paper": [
+      0.73,
+      0.406,
+      0.94,
+      0.68
+    ]
+  },
+  "ive-i-want": {
+    "paper": [
+      0.05,
+      0.945,
+      0.52,
+      0.997
+    ],
+    "margin": [
+      0,
+      0,
+      0.032,
+      1
+    ]
+  },
+  "eyes-wide-open": {
+    "paper": [
+      0.024,
+      0.04,
+      0.18,
+      0.21
+    ]
+  },
+  "seventeen-love-letter": {
+    "paper": [
+      0.025,
+      0.008,
+      0.255,
+      0.057
+    ]
+  },
+  "ilife-kyawapoppindoo": null,
+  "aespa-hot-mess": null,
+  "aespa-lifes-too-short": null,
+  "with-you-th": null,
+  "formula": null,
+  "merry-happy": null,
+  "twicetagram": null,
+  "ilife-mega-pack": null,
+  "ilife-megalife-live": null
+}

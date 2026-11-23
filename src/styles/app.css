@@ -178,6 +178,29 @@ footer svg { color: var(--accent); }
   border-radius: 0;
   box-shadow: none;
 }
+.cover-extension {
+  position: absolute;
+  inset: 0 calc(var(--art-height) * var(--art-ratio)) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Match the sleeve's vertical scale. Narrow posters trim the far-left scenery. */
+.cover-extension img {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  width: auto;
+  min-width: 100%;
+}
+/* Black Mamba has a thin gray rule baked into its left edge. */
+.journey-poster[data-extension="aespa-black-mamba"] .cover-original { clip-path: inset(0 0 0 1px); }
+.journey-poster[data-extension="aespa-black-mamba"] .cover-extension { right: calc(var(--art-height) * var(--art-ratio) - 1px); }
+.journey-poster[data-extension] .cover-content { align-content: center; }
+@media (min-width: 970px) {
+  .journey-poster[data-extension="ive-eleven"] .journey-poster-tools p {
+    text-shadow: 0 1px 3px #601034;
+  }
+}
 .journey-poster-tools {
   z-index: 1;
   display: flex;

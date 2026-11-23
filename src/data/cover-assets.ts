@@ -3,6 +3,7 @@ import { coverPatterns } from './cover-designs.ts';
 
 const originals = import.meta.glob<string>('../assets/bundled-covers/*.jpg', { eager: true, import: 'default', query: '?url' });
 const patterns = import.meta.glob<string>('../assets/cover-patterns/*.{jpg,png}', { eager: true, import: 'default', query: '?url' });
+const extensions = import.meta.glob<string>('../assets/journey-extensions/*.webp', { eager: true, import: 'default', query: '?url' });
 
 const originalsByUrl = new Map<string, string>();
 for (const { id, artwork } of catalog) {
@@ -13,3 +14,4 @@ for (const { id, artwork } of catalog) {
 export const bundledCover = (url: string) => originalsByUrl.get(url);
 export const coverPatternAsset = (id: string) =>
   patterns['../assets/cover-patterns/' + id + (coverPatterns[id]?.mode === 'field' ? '.jpg' : '.png')];
+export const journeyExtension = (id: string) => extensions['../assets/journey-extensions/' + id + '.webp'];

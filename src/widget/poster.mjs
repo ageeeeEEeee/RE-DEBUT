@@ -6,6 +6,9 @@ import shadowArtwork from './artwork/cover-shadow.png?inline';
 
 const posterHeight = 316;
 const mediumWidth = 676;
+const fields = import.meta.glob('./artwork/journey-fields/*.jpg', {
+  eager: true, query: '?inline', import: 'default',
+});
 
 function decodeAsset(source) {
   if (source) return Image.fromData(Data.fromBase64String(source.split(',')[1]));
@@ -70,6 +73,23 @@ function centeredCover(record, image, background, wide) {
   context.size = new Size(width, posterHeight);
   context.setFillColor(new Color(background));
   context.fillRect(new Rect(0, 0, width, posterHeight));
+  const fieldAsset = fields['./artwork/journey-fields/' + record.id + '.jpg'];
+  if (fieldAsset) {
+    const coverWidth = image.size.width * posterHeight / image.size.height;
+    if (wide) {
+      const seam = width - coverWidth;
+      const field = decodeAsset(fieldAsset);
+      const fieldWidth = Math.max(seam, field.size.width * posterHeight / field.size.height);
+      context.drawImageInRect(field, new Rect(seam - fieldWidth, 0, fieldWidth, posterHeight));
+      context.drawImageInRect(image, new Rect(seam, 0, coverWidth, posterHeight));
+    } else {
+      const scale = Math.max(width / image.size.width, posterHeight / image.size.height);
+      const w = image.size.width * scale;
+      const h = image.size.height * scale;
+      context.drawImageInRect(image, new Rect((width - w) / 2, (posterHeight - h) / 2, w, h));
+    }
+    return context.getImage();
+  }
   const patterned = paintPattern(context, record.id, width, posterHeight);
 
   const heightLimit = wide ? 188 : 158;
