@@ -5,6 +5,7 @@ from math import atan2, ceil, cos, pi, sin
 from pathlib import Path
 from random import Random
 import re
+from shutil import copyfile
 
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.ttLib import TTFont, newTable
@@ -394,6 +395,23 @@ def save_specimen(variants, path, background):
     sample.save(path, optimize=True)
 
 
+def render_colr_glyphs(id, em):
+    with open_color_lettering(id) as font:
+        font.flavor = None
+        data = BytesIO()
+        font.save(data)
+    face = ImageFont.truetype(BytesIO(data.getvalue()), em)
+    bounds = [face.getbbox(char, anchor='ls') for char in GLYPHS]
+    baseline = 2 - min(top for _, top, _, _ in bounds)
+    height = baseline + max(bottom for _, _, _, bottom in bounds) + 2
+    layer = {}
+    for char in GLYPHS:
+        cell = Image.new('RGBA', (round(face.getlength(char)), height))
+        ImageDraw.Draw(cell).text((0, baseline), char, font=face, anchor='ls', embedded_color=True)
+        layer[char] = cell
+    return [layer]
+
+
 def build_finishes():
     profiles = read_json(ASSETS / 'covers.json')
     config = read_json(ASSETS / 'finishes.json')
@@ -439,6 +457,14 @@ def build_finishes():
             relative = Path(profile['group']) / f'{id}.png'
             save_specimen([layer], ASSETS / 'specimens' / relative, backgrounds[id])
     for id, recipe in config['covers'].items():
+        if profiles[id]['source'] == 'colr-lettering':
+            copyfile(ASSETS / 'lettering' / f'{id}.woff2', color_path(id))
+            em = 384
+            glyphs = render_colr_glyphs(id, em)
+            inks[id] = recipe['ink']
+            widget_atlases[id] = save_atlas(glyphs, widget_dir / f'{id}.png', 96, source_em=em, keep_colors=True)
+            save_specimen(glyphs, ASSETS / 'specimens' / profiles[id]['group'] / f'{id}.png', backgrounds[id])
+            continue
         recipe = sampled_finish(recipe, measured.get(id))
         with open_face(id) as font:
             with open_face(recipe.get('altFace', id)) as other:

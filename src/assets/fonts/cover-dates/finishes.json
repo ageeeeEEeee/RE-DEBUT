@@ -1546,28 +1546,8 @@
       "highlight": "#ffffff"
     },
     "aespa-black-mamba": {
-      "description": "暗紫铬面与银紫边光",
-      "fill": [
-        "#f3e1fb",
-        "#aa91cb",
-        "#6c5592",
-        "#e2cbff",
-        "#a992d1"
-      ],
-      "texture": "metal",
-      "outline": [
-        [
-          1.3,
-          "#bcb0df"
-        ]
-      ],
-      "shadow": [
-        2.2,
-        2.7,
-        1.5,
-        "#290f3e"
-      ],
-      "highlight": "#fff3ff"
+      "description": "Mamba Arc Chrome · 拉长的弧线、尖角与分层银铬反光",
+      "ink": "#e1d2f4"
     },
     "aespa-savage": {
       "description": "冰蓝铬面和深蓝勾边",

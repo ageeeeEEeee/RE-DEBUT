@@ -70,6 +70,16 @@ test('all layered finishes have valid matching glyph sheets for web and widget',
   }
 });
 
+test('Black Mamba uses the original chrome font on the web and its glyph sheet in widgets', () => {
+  const id = 'aespa-black-mamba';
+  assert.deepEqual(readAsset('color-typefaces/aespa/' + id + '.woff2'), readAsset('lettering/' + id + '.woff2'));
+  const web = JSON.parse(readAsset('painted-glyphs.json').toString());
+  const widget = JSON.parse(readAsset('painted-widget-glyphs.json').toString());
+  assert.equal(web.atlases[id], undefined);
+  assert.ok(widget.atlases[id].em >= 96);
+  assert.deepEqual(Object.keys(widget.atlases[id].palettes[0]).sort(), glyphCharacters);
+});
+
 test('each cover in the lettering survey has an individual reference and measured fit', () => {
   const priorOriginals = new Set(['izna-handle-with-care', 'izna-set-the-tempo', 'ten']);
   const expected = catalog.filter(record => record.artwork && !priorOriginals.has(record.id)).map(record => record.id).sort();

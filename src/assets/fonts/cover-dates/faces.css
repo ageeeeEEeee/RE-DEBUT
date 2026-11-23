@@ -1985,6 +1985,14 @@
 .cover[data-date-cover="aespa-black-mamba"] { --cover-date-face: "REDEBUT Cover Date aespa-black-mamba"; --cover-date-leading: 0.940; }
 
 @font-face {
+  font-family: 'REDEBUT Cover Date aespa-black-mamba Color';
+  src: url('./color-typefaces/aespa/aespa-black-mamba.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+002E, U+0030-0039;
+}
+.cover--original[data-date-cover="aespa-black-mamba"] { --cover-date-face: "REDEBUT Cover Date aespa-black-mamba Color"; }
+
+@font-face {
   font-family: 'REDEBUT Cover Date aespa-forever';
   src: url('./typefaces/aespa/aespa-forever.woff2') format('woff2');
   font-display: swap;

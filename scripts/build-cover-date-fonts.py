@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 
+from fontTools import subset
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
@@ -162,6 +163,20 @@ def printed_digit(spec):
 
 
 def build_face(id, profile, sources, cache, reference=None, traced=None):
+    if profile['source'] == 'colr-lettering':
+        # Preserve the lettering's own bearings, overshoots, advances and punctuation.
+        font = open_color_lettering(id)
+        del font['COLR'], font['CPAL']
+        numerals = subset.Subsetter()
+        numerals.populate(text=DIGITS + ' ')
+        numerals.subset(font)
+        names = font['name']
+        for record in names.names:
+            if record.nameID in (1, 3, 4, 6):
+                names.setName(record.toUnicode() + ('-Ink' if record.nameID in (3, 6) else ' Ink'),
+                              record.nameID, record.platformID, record.platEncID, record.langID)
+        font.flavor = None
+        return font, widget_outlines(font)
     profile = cover_fit(profile, reference)
     source = profile['source']
     is_original = source in {'born', 'lettered', 'color-lettering'}
@@ -233,14 +248,22 @@ def build_face(id, profile, sources, cache, reference=None, traced=None):
     face.setupOS2(sTypoAscender=ascent, sTypoDescender=descent, usWinAscent=ascent, usWinDescent=-descent)
     face.setupPost()
 
-    # Normalize into the exact same glyph outlines and advances used by the web font.
-    glyph_set = face.font.getGlyphSet()
+    return face.font, widget_outlines(face.font)
+
+
+def widget_outlines(font):
+    glyph_set = font.getGlyphSet()
+    cmap = font.getBestCmap()
+    outlines = font['glyf']
     widget_glyphs = {}
-    for char, name in FONT_NAMES.items():
+    for char in DIGITS:
+        name = cmap[ord(char)]
         pen = WidgetPen(glyph_set)
         glyph_set[name].draw(pen)
-        widget_glyphs[char] = [metrics[name][0], ''.join(pen.commands)]
-    return face.font, (top + 2, bottom - 2, widget_glyphs)
+        widget_glyphs[char] = [font['hmtx'][name][0], ''.join(pen.commands)]
+    top = max(outlines[cmap[ord(char)]].yMax for char in DIGITS)
+    bottom = min(outlines[cmap[ord(char)]].yMin for char in DIGITS)
+    return top + 2, bottom - 2, widget_glyphs
 
 
 def specimen(font, path, background, ink):
@@ -305,7 +328,7 @@ def build(cache):
             "}\n"
             f'.cover[data-date-cover="{id}"] {{ --cover-date-face: "{family}"; --cover-date-leading: {leading:.3f}; }}'
         )
-        if id in flat_finishes:
+        if id in flat_finishes or profile['source'] == 'colr-lettering':
             color_family = family + ' Color'
             css.append(
                 "@font-face {\n"

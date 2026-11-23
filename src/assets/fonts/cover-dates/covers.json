@@ -1578,11 +1578,7 @@
     "group": "aespa",
     "title": "Black Mamba",
     "coverText": "BLACK MAMBA / aespa",
-    "source": "josefinsans",
-    "weight": 590,
-    "width": 1.15,
-    "tilt": 5,
-    "spacing": 44
+    "source": "colr-lettering"
   },
   "aespa-forever": {
     "group": "aespa",

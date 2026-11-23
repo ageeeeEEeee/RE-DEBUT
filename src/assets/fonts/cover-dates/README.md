@@ -219,7 +219,7 @@
 
 | 档案 | 封面主体文字或图案 | 1–10 | 字体 |
 | --- | --- | --- | --- |
-| Black Mamba | BLACK MAMBA / aespa | [看样张](specimens/aespa/aespa-black-mamba.png) | [WOFF2](typefaces/aespa/aespa-black-mamba.woff2) · [彩色](color-typefaces/aespa/aespa-black-mamba.woff2) |
+| Black Mamba | BLACK MAMBA / aespa | [看样张](specimens/aespa/aespa-black-mamba.png) | [单色轮廓](typefaces/aespa/aespa-black-mamba.woff2) · [Mamba Arc Chrome 银铬彩色字体](color-typefaces/aespa/aespa-black-mamba.woff2) |
 | Forever | aespa | [看样张](specimens/aespa/aespa-forever.png) | [WOFF2](typefaces/aespa/aespa-forever.woff2) · [彩色](color-typefaces/aespa/aespa-forever.woff2) |
 | Next Level | NEXT LEVEL | [看样张](specimens/aespa/aespa-next-level.png) | [WOFF2](typefaces/aespa/aespa-next-level.woff2) · [彩色](color-typefaces/aespa/aespa-next-level.woff2) |
 | Savage | SAVAGE | [看样张](specimens/aespa/aespa-savage.png) | [WOFF2](typefaces/aespa/aespa-savage.woff2) · [彩色](color-typefaces/aespa/aespa-savage.woff2) |
