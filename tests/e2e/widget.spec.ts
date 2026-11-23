@@ -148,6 +148,11 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(solid.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#ffffff' }] });
   files.set(statePath, JSON.stringify({ journey: journey('ilife', '2020-07-19') }));
   expect((await run('medium')).shown?.backgroundImage).toMatchObject({ format: 'jpeg' });
+  files.set(statePath, JSON.stringify({ journey: journey('izna', '2024-11-25') }));
+  const izna = await run('medium');
+  expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停', '2024.11.25']);
+  expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
+  expect(izna.logos).toHaveLength(1);
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-21') }));
   const empty = await run('small');
   expect(empty.shown?.backgroundGradient).toBeDefined();

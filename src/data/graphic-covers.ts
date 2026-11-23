@@ -14,6 +14,8 @@ export const graphicDesigns: Readonly<Partial<Record<string, readonly [string, s
   "seventeen-happy-burstday": ["seventeen-happy-burstday", "#030303", "#f6f6f6"],
   "blackpink-deadline": ["blackpink-deadline", "#000000", "#e69fb1"],
   "blackpink-jump": ["blackpink-jump", "#010101", "#fffcfd"],
+  "izna-sign": ["izna-sign", "#fbfbfb", "#020101"],
+  "izna-not-just-pretty": ["izna-not-just-pretty", "#ef3d0d", "#000000"],
 };
 
 export function graphicCover(id: string): GraphicCover | undefined {

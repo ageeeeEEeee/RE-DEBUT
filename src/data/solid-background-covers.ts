@@ -55,4 +55,7 @@ export const solidBackgroundCovers: Readonly<Partial<Record<string, SolidBackgro
   'ilife-idol-life-starter-pack': { background: '#ffffff', ink: '#7d3467', dateStyle: 'sans' },
   'ilife-booster-pack': { background: '#ffb4e3', ink: '#46225e', dateStyle: 'condensed' },
   'ilife-nobishiro-glitter': { background: '#ffe7f3', ink: '#5d4387', dateStyle: 'script' },
+
+  'izna-n-a': { background: '#fefad5', ink: '#231918', dateStyle: 'condensed' },
+  'izna-beep': { background: '#4dafe2', ink: '#4c0f25', dateStyle: 'sans' },
 };

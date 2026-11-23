@@ -272,6 +272,22 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test('izna starts at N/a and can jump to another release from its archive', async ({ page }) => {
+  await page.route(url => url.hostname !== '127.0.0.1', route =>
+    route.fulfill({ path: 'src/widget/artwork/izna-cover.jpg', contentType: 'image/jpeg' }));
+  await page.goto('./');
+  await page.getByRole('button', { name: /izna/i }).click();
+  await page.getByRole('button', { name: '开启旅程' }).click();
+  await expect(page.getByRole('heading', { name: '2024.11.25' })).toBeVisible();
+  await expect(page.locator('.cover--original img.cover-original')).toHaveAttribute('src', /198704245831_Cover/);
+  await expect(page.locator('.journey-group-mark')).toBeVisible();
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'SET THE TEMPO', exact: true })).toBeVisible();
+  await page.getByRole('searchbox').fill('SIGN');
+  await page.getByRole('group', { name: 'SIGN的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
+  await expect(page.locator('.cover--graphic .date-heading')).toHaveAccessibleName('2025.03.31');
+});
+
 test('lettering, solid-background objects, and full-bleed photos use their respective artwork styles', async ({ page }) => {
   await page.addInitScript(() => {
     const journey = (groupId: string, start: string) => ({

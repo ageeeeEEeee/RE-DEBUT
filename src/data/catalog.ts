@@ -2,6 +2,7 @@ import { isDay } from '../domain/timeline.ts';
 import { artworkById } from './artwork.ts';
 import { blackpinkReleases, itzyReleases, seventeenReleases } from './group-releases.ts';
 import { earlyIlifeMembers, ilifeReleases } from './ilife-releases.ts';
+import { iznaDebutMembers, iznaMembers, iznaReleases } from './izna-releases.ts';
 
 export const group = {
   id: 'twice', name: 'TWICE', debut: '2015-10-20', region: '韩国', type: '女子组合',
@@ -15,7 +16,8 @@ const seventeen = { id: 'seventeen', name: 'SEVENTEEN', debut: '2015-05-26', reg
   members: ['S.COUPS', 'JEONGHAN', 'JOSHUA', 'JUN', 'HOSHI', 'WONWOO', 'WOOZI', 'THE 8', 'MINGYU', 'DK', 'SEUNGKWAN', 'VERNON', 'DINO'] };
 const ilife = { id: 'ilife', name: 'iLiFE!', debut: '2020-07-19', region: '日本', type: '女子组合',
   members: ['あいす', '空詩かれん', '心花りり', '福丸うさ', '若葉のあ', '虹羽みに', '小熊まむ', '純嶺みき', '真守みゅう', ...earlyIlifeMembers] };
-export const groups = [group, seventeen, blackpink, itzy, ilife];
+const izna = { id: 'izna', name: 'izna', debut: '2024-11-25', region: '韩国', type: '女子组合', members: iznaDebutMembers };
+export const groups = [group, seventeen, blackpink, itzy, ilife, izna];
 export type Group = typeof group;
 export const findGroup = (id: unknown) => groups.find(entry => entry.id === id);
 export const kinds = ['专辑', '单曲', '影像', '活动'] as const;
@@ -108,6 +110,13 @@ export const catalog: RecordItem[] = [
     description: description ?? (date === artist.debut ? artist.name + ' 的出道发行。' : '收录于 ' + artist.name + ' 官方发行目录。'),
     source: { url, publisher, checkedAt: '2026-11-22' }
   } satisfies RecordItem))),
+  ...iznaReleases.map(([id, date, title, kind, url, artwork, description = '']): RecordItem => ({
+    id, groupId: izna.id, title, titleLanguage: kind === '活动' ? 'zh-CN' : 'en', date, kind, artwork, precision: 'day',
+    region: id === 'izna-handle-with-care' ? '日本发行' : izna.region,
+    status: '已核验', members: date === izna.debut ? iznaDebutMembers : iznaMembers, description,
+    source: { url, checkedAt: '2026-11-23', publisher: kind === '活动' ? 'Mnet Plus · WAKEONE' :
+      url.startsWith('https://wake-one.com/') ? 'WAKEONE' : 'Apple Music' }
+  })),
   ...ilifeReleases.map(([id, date, title, kind, url, artwork, description = '', members = []]): RecordItem => {
     const publisher = url.startsWith('https://artist-guide.net/') ? 'Artist Guide' :
       url.startsWith('https://music.apple.com/') ? 'Apple Music' : 'iLiFE! OFFICIAL';
@@ -124,7 +133,8 @@ export const groupCatalog = (groupId: string) => catalog.filter(item => item.gro
 export const latestIllustratedRecord = (items: RecordItem[]) => items.filter(item => item.artwork).at(-1);
 
 const sourceHosts = new Set(['twice.jype.com', 'www.twicejapan.com', 'itzy.jype.com', 'www.ygfamily.com',
-  'www.pledis.co.kr', 'www.seventeen-17.jp', 'www.youtube.com', 'ilife-heroines.com', 'artist-guide.net', 'music.apple.com']);
+  'www.pledis.co.kr', 'www.seventeen-17.jp', 'www.youtube.com', 'ilife-heroines.com', 'artist-guide.net', 'music.apple.com',
+  'wake-one.com', 'artist.mnetplus.world']);
 
 export function validateCatalog(items: RecordItem[]) {
   const ids = new Set<string>();
@@ -140,6 +150,7 @@ export function validateCatalog(items: RecordItem[]) {
       (image.hostname === 's3-aop.plusmember.jp' && image.pathname.startsWith('/prod/public/twice/contents/discography/')) ||
       (image.hostname === 's3-ap-northeast-1.amazonaws.com' && image.pathname.startsWith('/pf-web/fanclubs/15/posts/')) ||
       (image.hostname === 'is1-ssl.mzstatic.com' && image.pathname.startsWith('/image/thumb/Music')) ||
+      (image.hostname === 'image.static.bstage.in' && image.pathname.startsWith('/cdn-cgi/image/metadata=none/izna/')) ||
       (image.hostname === 'i.ytimg.com' && /^\/vi\/[\w-]{11}\/hqdefault\.jpg$/.test(image.pathname)) ||
       (image.hostname === 'www.ygfamily.com' && image.pathname.startsWith('/contents/images/'))));
     if (!artist || !validImage || ids.has(item.id) || keys.has(key) || !validDate || !item.title.trim() ||
