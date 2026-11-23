@@ -117,6 +117,7 @@ async function renderWidget(state, now, wide) {
   } else {
     text(dateRow, dateLabel, Font.boldMonospacedSystemFont(wide ? 22 : 17), ink);
   }
+  if (record?.id === 'aespa-black-mamba') dateRow.addSpacer(wide ? 14 : 6);
   return widget;
 }
 

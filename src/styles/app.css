@@ -260,6 +260,10 @@ footer svg { color: var(--accent); }
 }
 .cover[data-date-layout="staggered"] .date-heading time > span + span { margin-inline-start: .18em; }
 .cover[data-date-layout="centered"] .date-heading time { justify-items: center; }
+.cover--solid[data-date-cover="aespa-black-mamba"] > .cover-content {
+  align-content: center;
+  padding-inline-start: clamp(8px, 7cqw, 80px);
+}
 .cover[data-date-layout="trailing"] .date-heading time { justify-items: end; }
 .cover[data-date-layout="trailing"] .date-heading time > span + span { font-size: .84em; }
 .cover[data-date-layout="caption"] .date-heading time > span:first-child { font-size: .75em; letter-spacing: .015em; }

@@ -163,7 +163,7 @@ export const coverDesigns: Readonly<Partial<Record<string, CoverDesign>>> = {
   'ive-fashion': ['#190e19', '#f6acc2', 'sans', 'flush'],
   'ive-lucid-dream': ['#f8e2e7', '#356877', 'serif', 'centered'],
   'ive-looks-can-kill': ['#151218', '#fff5ef', 'extended', 'inline'],
-  'aespa-black-mamba': ['#131020', '#e1d2f4', 'geometric', 'caption'],
+  'aespa-black-mamba': ['#131020', '#e1d2f4', 'geometric', 'centered'],
   'aespa-forever': ['#e6dff6', '#623d7e', 'geometric', 'centered'],
   'aespa-next-level': ['#31211e', '#fff1c9', 'extended', 'inline'],
   'aespa-savage': ['#16293d', '#ddf6ff', 'geometric', 'staggered'],
