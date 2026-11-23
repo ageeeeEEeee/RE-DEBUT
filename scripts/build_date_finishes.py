@@ -1,7 +1,7 @@
 """Produce the shared color-glyph atlases, specimens and downloadable sbix fonts."""
 from io import BytesIO
 import json
-from math import ceil
+from math import atan2, ceil, cos, pi, sin
 from pathlib import Path
 from random import Random
 import re
@@ -10,7 +10,7 @@ from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.sbixGlyph import Glyph
 from fontTools.ttLib.tables.sbixStrike import Strike
-from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageFont, ImageStat
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'src/assets/fonts/cover-dates'
@@ -140,8 +140,39 @@ def render_glyphs(fonts, recipe, characters=GLYPHS):
     return variants, round(baseline / SUPERSAMPLE)
 
 
+def recolor_edge(image, swatch):
+    hue, saturation, value = image.convert('RGB').convert('HSV').split()
+    alpha = image.getchannel('A')
+    saturated = saturation.point(lambda channel: 255 if channel >= 115 else 0)
+    opaque = alpha.point(lambda channel: 255 if channel >= 188 else 0)
+    ink_mask = ImageChops.multiply(saturated, opaque)
+    mass = hue.histogram(ink_mask)
+    if not any(mass):
+        return image
+
+    # Recolor the saturated edge ink while preserving the white face, shading
+    # and alpha silhouette. Circular averaging keeps reds from wrapping to cyan.
+    phases = [2 * pi * index / 256 for index in range(256)]
+    center = atan2(sum(weight * sin(angle) for weight, angle in zip(mass, phases)),
+                   sum(weight * cos(angle) for weight, angle in zip(mass, phases)))
+    typical_hue = round(center * 256 / (2 * pi)) % 256
+    _, typical_saturation, typical_value = ImageStat.Stat(
+        Image.merge('HSV', (hue, saturation, value)), ink_mask
+    ).median
+    target_hue, target_saturation, target_value = Image.new('RGB', (1, 1), swatch).convert('HSV').getpixel((0, 0))
+    shifted = Image.merge('HSV', (
+        hue.point(lambda channel: (channel + target_hue - typical_hue) % 256),
+        saturation.point(lambda channel: min(255, max(0, channel + target_saturation - typical_saturation))),
+        value.point(lambda channel: min(255, max(0, channel + target_value - typical_value))),
+    )).convert('RGB')
+    color_mask = saturation.point(lambda channel: round(255 * min(1, max(0, (channel - 26) / 62))))
+    result = Image.composite(shifted, image.convert('RGB'), color_mask)
+    result.putalpha(alpha)
+    return result
+
+
 def read_color_glyphs(id, font, recipe):
-    # Use the approved numerals' original bitmap pixels and side bearings.
+    # Use the numerals' original positions and apply the cover palette when supplied.
     with open_color_lettering(id) as lettering:
         em = max(lettering['sbix'].strikes)
         strike = lettering['sbix'].strikes[em]
@@ -154,6 +185,9 @@ def read_color_glyphs(id, font, recipe):
             outline = lettering['glyf'][name]
             with Image.open(BytesIO(tile.imageData)) as image:
                 rgba = image.convert('RGBA')
+            swatch = recipe.get('edgeColors', {}).get(char)
+            if swatch:
+                rgba = recolor_edge(rgba, swatch)
             left = tile.originOffsetX + round(outline.xMin * units_to_pixels)
             bottom = tile.originOffsetY + round(outline.yMin * units_to_pixels)
             advance = round(lettering['hmtx'][name][0] * units_to_pixels)

@@ -1205,11 +1205,11 @@
     "group": "ilife",
     "title": "きゃわぽっぴんどぅー",
     "coverText": "Kyawa☆Poppin'Doo!",
-    "source": "rubikbubbles",
-    "weight": 400,
-    "width": 1.05,
-    "tilt": 7,
-    "spacing": 60
+    "source": "color-lettering",
+    "width": 1,
+    "tilt": 0,
+    "spacing": 36,
+    "periodOutline": "M 23 58 C 23 99 61 128 108 126 C 155 125 182 101 178 62 C 175 19 131 2 91 5 C 49 7 20 21 23 58 Z"
   },
   "ilife-megalife-live": {
     "group": "ilife",

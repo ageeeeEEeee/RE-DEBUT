@@ -341,35 +341,37 @@
       "texture": "glitter"
     },
     "ilife-kyawapoppindoo": {
-      "description": "糖果色渐变、奶油描边和深紫阴影",
+      "description": "奶白鼓泡贴纸、紫绿粉橙蓝描边和彩色错位背边",
       "fill": [
-        "#fff9c8",
-        "#fbc882",
-        "#f9a0bb"
-      ],
-      "alt": [
-        "#dbfaff",
-        "#a4dcef",
-        "#8da5f3"
+        "#fffefa",
+        "#fff7ff"
       ],
       "outline": [
         [
-          2.8,
-          "#fffdf5"
-        ],
-        [
-          4,
-          "#78518d"
+          2.1,
+          "#a570db"
         ]
       ],
       "shadow": [
-        2.7,
-        4,
-        3.3,
-        "#624476"
+        1.8,
+        2.8,
+        1.6,
+        "#8a51ba"
       ],
       "highlight": "#ffffff",
-      "texture": "gloss"
+      "texture": "gloss",
+      "edgeColors": {
+        "0": "#46a8d8",
+        "1": "#a26cdd",
+        "2": "#55b966",
+        "3": "#ef68b2",
+        "4": "#f9b548",
+        "5": "#46a8d8",
+        "6": "#a26cdd",
+        "7": "#55b966",
+        "8": "#ef68b2",
+        "9": "#f9b548"
+      }
     },
     "the-feels": {
       "description": "玫红到草莓粉的连笔、粉白细线与桃红阴影",

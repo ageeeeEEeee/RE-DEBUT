@@ -12,6 +12,8 @@
 
 [取样区域](lettering/reference-regions.json) · [校准数据](lettering/reference-fit.json) · [印刷数字描摹](lettering/reference-digit-outlines.json)
 
+《Kyawa Poppin’ Doo!》的日期使用专门重绘的糖果贴纸字。封面处理配置中的 `edgeColors` 可按数字修改描边和背边配色，同时保留奶白字面、原有高光和轮廓。
+
 ## 彩色字形
 
 字体库中的每条档案另有彩色 WOFF2。逐张复核标题的宽窄、笔画粗细、转角、倾斜和装饰。[封面处理配置](finishes.json)记录单色用墨，或描边、错位阴影、金属渐变、颗粒和格纹。双色标题的年份和月日分别使用相应配色。涉及两种字形的标题也分别保留笔画轮廓。
@@ -165,7 +167,7 @@
 | メロメラ | メロメラ | [看样张](specimens/ilife/ilife-meromera.png) | [WOFF2](typefaces/ilife/ilife-meromera.woff2) · [彩色](color-typefaces/ilife/ilife-meromera.woff2) |
 | BRAVE GROOVE | 图案 · 青い星形とイラストの角型アクセント | [看样张](specimens/ilife/ilife-brave-groove.png) | [WOFF2](typefaces/ilife/ilife-brave-groove.woff2) · [彩色](color-typefaces/ilife/ilife-brave-groove.woff2) |
 | MY HERO | My Hero | [看样张](specimens/ilife/ilife-my-hero.png) | [WOFF2](typefaces/ilife/ilife-my-hero.woff2) · [彩色](color-typefaces/ilife/ilife-my-hero.woff2) |
-| きゃわぽっぴんどぅー | Kyawa☆Poppin'Doo! | [看样张](specimens/ilife/ilife-kyawapoppindoo.png) | [WOFF2](typefaces/ilife/ilife-kyawapoppindoo.woff2) · [彩色](color-typefaces/ilife/ilife-kyawapoppindoo.woff2) · [第二套字形与配色](color-typefaces/ilife/ilife-kyawapoppindoo-alternate.woff2) |
+| きゃわぽっぴんどぅー | Kyawa☆Poppin'Doo! | [看样张](specimens/ilife/ilife-kyawapoppindoo.png) | [WOFF2](typefaces/ilife/ilife-kyawapoppindoo.woff2) · [彩色](color-typefaces/ilife/ilife-kyawapoppindoo.woff2) |
 | MEGALiFE! 横滨公演 | アイドルライフメガパック | [看样张](specimens/ilife/ilife-megalife-live.png) | [WOFF2](typefaces/ilife/ilife-megalife-live.woff2) · [彩色](color-typefaces/ilife/ilife-megalife-live.woff2) · [第二套字形与配色](color-typefaces/ilife/ilife-megalife-live-alternate.woff2) |
 | アイドルライフメガパック | アイドルライフメガパック | [看样张](specimens/ilife/ilife-mega-pack.png) | [WOFF2](typefaces/ilife/ilife-mega-pack.woff2) · [彩色](color-typefaces/ilife/ilife-mega-pack.woff2) · [第二套字形与配色](color-typefaces/ilife/ilife-mega-pack-alternate.woff2) |
 | 愛情 Get more ディソナンス | 愛情Get moreディソナンス | [看样张](specimens/ilife/ilife-aijo-get-more-dissonance.png) | [WOFF2](typefaces/ilife/ilife-aijo-get-more-dissonance.woff2) · [彩色](color-typefaces/ilife/ilife-aijo-get-more-dissonance.woff2) |

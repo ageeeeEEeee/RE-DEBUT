@@ -45,11 +45,12 @@ test('all layered finishes have valid matching glyph sheets for web and widget',
       const atlas = index.atlases[index.aliases[id] ?? id];
       if (!atlas) assert.match(index.inks[id] ?? '', /^#[0-9a-f]{6}$/i, id);
     }
-    for (const id of ['izna-handle-with-care', 'izna-set-the-tempo', 'ten']) {
+    for (const id of ['izna-handle-with-care', 'izna-set-the-tempo', 'ten', 'ilife-kyawapoppindoo']) {
       assert.equal(readAsset('lettering/' + id + '.woff2').subarray(0, 4).toString(), 'wOF2', id);
       assert.equal(index.atlases[id].em, directory === 'painted' ? 192 : 68, id);
       assert.ok(index.atlases[id].glyphHeight < index.atlases[id].em, id);
     }
+    assert.equal(index.atlases['ilife-kyawapoppindoo'].palettes.length, 1);
     if (directory === 'painted') {
       assert.match(index.atlases['izna-handle-with-care'].shadow ?? '', /^#[0-9a-f]{8}$/i);
       assert.equal(index.atlases.ten.shadow, undefined);
@@ -69,9 +70,9 @@ test('all layered finishes have valid matching glyph sheets for web and widget',
   }
 });
 
-test('each cover outside the three authored faces has an individual lettering reference and measured fit', () => {
-  const authored = new Set(['izna-handle-with-care', 'izna-set-the-tempo', 'ten']);
-  const expected = catalog.filter(record => record.artwork && !authored.has(record.id)).map(record => record.id).sort();
+test('each cover in the lettering survey has an individual reference and measured fit', () => {
+  const priorOriginals = new Set(['izna-handle-with-care', 'izna-set-the-tempo', 'ten']);
+  const expected = catalog.filter(record => record.artwork && !priorOriginals.has(record.id)).map(record => record.id).sort();
   const regions: Record<string, { region: number[]; inkHint: string }> =
     JSON.parse(readAsset('lettering/reference-regions.json').toString('utf8'));
   const fit: Record<string, { ink: string; width: number; weight: number; tilt: number; grain: number }> =

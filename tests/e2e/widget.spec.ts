@@ -210,7 +210,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     image: { image: { format: 'png' }, opaque: false },
   });
 
-  for (const [group, date] of [['izna', '2026-06-08'], ['twice', '2025-10-10']]) {
+  for (const [group, date] of [['izna', '2026-06-08'], ['twice', '2025-10-10'], ['ilife', '2026-06-08']]) {
     files.set(statePath, JSON.stringify({ journey: journey(group, date) }));
     const styled = await run('medium');
     expect(styled.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
