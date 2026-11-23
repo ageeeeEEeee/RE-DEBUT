@@ -6,7 +6,7 @@ import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, Chevr
 import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
 import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, latestIllustratedRecord, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
-import { coverDesigns, coverPatterns, type CoverPattern, type DateStyle } from '../data/cover-designs';
+import { coverDesigns, coverPatterns, defaultCoverDesign, type CoverDesign, type CoverPattern } from '../data/cover-designs';
 import { bundledCover, coverPatternAsset } from '../data/cover-assets';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
@@ -32,7 +32,7 @@ function Badge({ children }: { children: ReactNode }) {
 
 type JourneyArtwork = {
   source: string;
-  design: readonly [background: string, ink: string, dateStyle: DateStyle];
+  design: CoverDesign;
   pattern?: CoverPattern;
   patternSource?: string;
 };
@@ -45,7 +45,7 @@ function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: Jo
     '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined
   } as CSSProperties;
   return <section className={'cover' + (artwork ? ' cover--original' : '') + (badge ? ' cover--journey' : '')} style={colors}
-    data-date-style={artwork?.design[2]} data-pattern={artwork?.pattern?.mode}>
+    data-date-style={artwork?.design[2]} data-date-layout={artwork?.design[3]} data-pattern={artwork?.pattern?.mode}>
     {!artwork && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}</div>
@@ -88,7 +88,7 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
   if (!source || !item) return undefined;
   return {
     source,
-    design: coverDesigns[item.id] ?? ['#f1edf5', '#271e37', 'sans'],
+    design: coverDesigns[item.id] ?? defaultCoverDesign,
     pattern: coverPatterns[item.id],
     patternSource: coverPatternAsset(item.id),
   };

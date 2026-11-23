@@ -29,13 +29,14 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   class DrawContext {
     image?: Artwork;
     rect?: Rect;
+    opaque = true;
     fills: Color[] = [];
     draws: Rect[] = [];
     color = new Color('#000000');
     drawImageInRect(image: Artwork, rect: Rect) { this.image = image; this.rect = rect; this.draws.push(rect); }
     setFillColor(color: Color) { this.color = color; }
     fillRect() { this.fills.push(this.color); }
-    getImage() { return { image: this.image, rect: this.rect, fills: this.fills, draws: this.draws }; }
+    getImage() { return { image: this.image, rect: this.rect, fills: this.fills, draws: this.draws, opaque: this.opaque }; }
   }
   class TableRow {
     title = '';
@@ -54,7 +55,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const statePath = '/re-debut-widget-v1.json';
   const run = async (size: 'small' | 'medium', action?: string) => {
     const labels: { value: string; textColor?: Color; font?: WidgetFont }[] = [];
-    const logos: { url?: string }[] = [];
+    const images: { url?: string; source: ReturnType<DrawContext['getImage']> | Artwork; imageSize?: Size; tintColor?: Color }[] = [];
     let shown: ListWidget | undefined;
     const capture = (widget: ListWidget) => { shown = widget; };
     class Stack {
@@ -64,7 +65,11 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
       bottomAlignContent() {}
       addSpacer() {}
       addStack() { return new Stack(); }
-      addImage() { const image = { url: '', applyFittingContentMode() {} }; logos.push(image); return image; }
+      addImage(source: (typeof images)[number]['source']) {
+        const image = { url: '', source, applyFittingContentMode() {} };
+        images.push(image);
+        return image;
+      }
       addText(value: string) { const entry = { value }; labels.push(entry); return entry; }
     }
     class ListWidget extends Stack {
@@ -125,7 +130,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
       URLScheme: { forRunningScript: () => settingsUrl },
       Script: { setWidget: capture, complete() {} }
     });
-    return { shown, labels, logos };
+    return { shown, labels, images };
   };
 
   const small = await run('small', '预览小号');
@@ -140,7 +145,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(medium.labels.at(-1)).toMatchObject({ value: '2015.05.26', textColor: { hex: '#0d1f79' } });
   expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 244, y: 56, width: 188 }, fills: [{ hex: '#a1a2a9' }] });
   expect(medium.shown?.url).toBe(webAddress);
-  expect(medium.logos[0]?.url).toBe(settingsUrl);
+  expect(medium.images[0]?.url).toBe(settingsUrl);
 
   await run('medium', '选择档案记录');
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: { seventeen: 'seventeen-face-the-sun' } });
@@ -163,7 +168,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const izna = await run('medium');
   expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停', '2024.11.25']);
   expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
-  expect(izna.logos).toHaveLength(1);
+  expect(izna.images).toHaveLength(1);
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
   const patterned = await run('small');
   expect(patterned.labels.at(-1)?.font?.name).toBe('rounded');
@@ -171,6 +176,20 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     fills: [{ hex: '#c3d9ee' }],
     draws: expect.arrayContaining([{ x: 48, y: 0, width: 48, height: 48 }])
   });
+  files.set(statePath, JSON.stringify({ journey: journey('itzy', '2024-01-08') }));
+  const bornSmall = (await run('small')).images[1];
+  const bornMedium = (await run('medium')).images[1];
+  expect(bornSmall).toMatchObject({ imageSize: { width: 122 }, tintColor: { hex: '#e8655c' }, source: { opaque: false } });
+  expect(bornMedium).toMatchObject({ imageSize: { width: 94 }, tintColor: { hex: '#e8655c' }, source: { opaque: false } });
+  if ('draws' in bornSmall.source && 'draws' in bornMedium.source) {
+    expect(bornSmall.source.draws).toHaveLength(10);
+    expect(bornSmall.source.draws.every(rect => rect.y === 0)).toBe(true);
+    expect(bornMedium.source.draws).toHaveLength(9);
+    expect(bornMedium.source.draws.filter(rect => rect.y > 0)).toHaveLength(5);
+  } else {
+    throw new Error('Expected custom date images drawn by Scriptable');
+  }
+
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-21') }));
   const empty = await run('small');
   expect(empty.shown?.backgroundGradient).toBeDefined();

@@ -1,5 +1,5 @@
 /* global Color, Data, DrawContext, FileManager, Image, Rect, Request, Size */
-import { coverDesigns, coverPatterns } from '../data/cover-designs';
+import { coverDesigns, coverPatterns, defaultCoverDesign } from '../data/cover-designs';
 import { bundledCover, coverPatternAsset } from '../data/cover-assets';
 import defaultArtwork from './artwork/default-medium.jpg?inline';
 import shadowArtwork from './artwork/cover-shadow.png?inline';
@@ -90,7 +90,7 @@ export async function widgetPoster(record, wide) {
   if (record?.artwork) {
     const image = await loadCover(record.artwork);
     if (image) {
-      const [background, ink, dateStyle] = coverDesigns[record.id] ?? ['#f1edf5', '#271e37', 'sans'];
+      const [background, ink, dateStyle] = coverDesigns[record.id] ?? defaultCoverDesign;
       return { image: centeredCover(record, image, background, wide), ink, dateStyle };
     }
   }

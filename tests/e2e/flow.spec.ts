@@ -316,6 +316,16 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(cover).toHaveCSS('background-color', 'rgb(30, 13, 12)');
   await expect(cover).toHaveCSS('background-image', 'none');
   await expect(date).toHaveCSS('color', 'rgb(232, 101, 92)');
+  await expect(cover).toHaveAttribute('data-date-layout', 'trailing');
+  await expect(date).toHaveCSS('font-family', /^"Born Date"/);
+  const [loaded, yearRight, monthRight] = await date.evaluate(async heading => {
+    await document.fonts.ready;
+    const font = [...document.fonts].find(face => face.family === 'Born Date');
+    const lines = [...heading.querySelectorAll('time span')];
+    return [font?.status === 'loaded', ...lines.map(line => line.getBoundingClientRect().right)] as const;
+  });
+  expect(loaded).toBe(true);
+  expect(yearRight).toBe(monthRight);
   await expect(original).toHaveAttribute('src', /^https:\/\/itzy\.jype\.com\/|itzy-born-to-be-.*\.jpg$|^data:image\/jpeg/);
   await expect(original).not.toHaveCSS('box-shadow', 'none');
 
@@ -332,6 +342,10 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(date).toHaveAccessibleName('2026.02.27');
   await expect(cover).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(date).toHaveCSS('color', 'rgb(230, 159, 177)');
+  await expect(cover).toHaveAttribute('data-date-layout', 'inline');
+  await expect(date.locator('time span').first()).toHaveCSS('display', 'block');
+  await page.setViewportSize({ width: 1224, height: 780 });
+  await expect(date.locator('time span').first()).toHaveCSS('display', 'inline');
 
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await page.getByRole('searchbox').fill('THE ALBUM');

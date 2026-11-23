@@ -1,4 +1,4 @@
-/* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, UITable, UITableRow, URLScheme, config */
+/* global Alert, Color, Data, DocumentPicker, DrawContext, FileManager, Font, Image, LinearGradient, ListWidget, Point, Rect, Script, Size, UITable, UITableRow, URLScheme, config */
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, formatJourneyDay, speeds } from '../domain/timeline.ts';
 import { catalog, groupCatalog, groups, latestIllustratedRecord } from '../data/catalog.ts';
@@ -16,6 +16,7 @@ const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
 const httpsAddress = /^https:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i;
 const logos = { twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo, ilife: ilifeLogo, izna: iznaLogo };
 const defaultInk = '#282153';
+const dateDigits = import.meta.glob('./date-digits/*.png', { eager: true, import: 'default', query: '?inline' });
 
 function text(widget, value, font, color = defaultInk, lineLimit = 1) {
   const entry = widget.addText(value);
@@ -28,6 +29,8 @@ function text(widget, value, font, color = defaultInk, lineLimit = 1) {
 function dateFont(style, size) {
   const faces = {
     condensed: 'AvenirNextCondensed-Heavy',
+    geometric: 'AvenirNext-DemiBold',
+    'fine-serif': 'BodoniSvtyTwoITCTT-Book',
     serif: 'Georgia-Bold',
     'serif-italic': 'Georgia-BoldItalic',
     script: 'SnellRoundhand-Bold',
@@ -43,6 +46,44 @@ function dateFont(style, size) {
   if (style === 'rounded') return Font.boldRoundedSystemFont(size);
   if (style === 'mono' || !style) return Font.boldMonospacedSystemFont(size);
   return Font.boldSystemFont(size);
+}
+
+function addBornDate(row, value, wide, ink) {
+  const lines = wide ? [value.slice(0, 4), value.slice(5)] : [value];
+  const glyphWidth = char => char === '.' ? 28 : 100;
+  const glyphHeight = 70;
+  const gap = 8;
+  const measures = lines.map((line, index) => {
+    const scale = index === 0 ? 1 : .76;
+    const width = Array.from(line).reduce((total, char) => total + glyphWidth(char), 0);
+    return { line, scale, width: width * scale };
+  });
+  const width = Math.ceil(Math.max(...measures.map(line => line.width)));
+  const height = wide ? Math.ceil(glyphHeight * 1.76 + gap) : glyphHeight;
+  const canvas = new DrawContext();
+  canvas.size = new Size(width, height);
+  canvas.opaque = false;
+  let y = 0;
+  for (const measure of measures) {
+    let x = width - measure.width;
+    for (const char of measure.line) {
+      const name = char === '.' ? 'dot' : char;
+      const source = dateDigits['./date-digits/' + name + '.png'];
+      if (!source) return false;
+      const glyph = Image.fromData(Data.fromBase64String(source.split(',')[1]));
+      if (!glyph) return false;
+      const advance = glyphWidth(char) * measure.scale;
+      canvas.drawImageInRect(glyph, new Rect(x, y, advance, glyphHeight * measure.scale));
+      x += advance;
+    }
+    y += glyphHeight * measure.scale + gap;
+  }
+  const image = row.addImage(canvas.getImage());
+  const displayWidth = wide ? 94 : 122;
+  image.imageSize = new Size(displayWidth, displayWidth * height / width);
+  image.tintColor = new Color(ink);
+  image.applyFittingContentMode();
+  return true;
 }
 
 function scheduleLabel(widget, id, title, wide, ink, settingsUrl) {
@@ -121,7 +162,10 @@ async function renderWidget(state, now, wide) {
     dateRow.layoutHorizontally();
     dateRow.addSpacer();
   }
-  text(dateRow, (pinned?.date ?? summary.date).replace(/-/g, '.'), dateFont(poster?.dateStyle, wide ? 22 : 17), ink);
+  const dateLabel = (pinned?.date ?? summary.date).replace(/-/g, '.');
+  if (poster?.dateStyle !== 'extended' || !addBornDate(dateRow, dateLabel, wide, ink)) {
+    text(dateRow, dateLabel, dateFont(poster?.dateStyle, wide ? 22 : 17), ink);
+  }
   return widget;
 }
 
