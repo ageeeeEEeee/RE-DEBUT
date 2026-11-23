@@ -74,14 +74,24 @@ function centeredCover(record, image, background, wide) {
   context.setFillColor(new Color(background));
   context.fillRect(new Rect(0, 0, width, posterHeight));
   const fieldAsset = fields['./artwork/journey-fields/' + record.id + '.jpg'];
-  if (fieldAsset) {
+  const panoramaAsset = fields['./artwork/journey-fields/' + record.id + '.panorama.jpg'];
+  if (wide && panoramaAsset) {
+    const panorama = decodeAsset(panoramaAsset);
+    const scale = Math.max(width / panorama.size.width, posterHeight / panorama.size.height);
+    const w = panorama.size.width * scale;
+    const h = panorama.size.height * scale;
+    context.drawImageInRect(panorama, new Rect(width - w, (posterHeight - h) / 2, w, h));
+    return context.getImage();
+  }
+  if (fieldAsset || panoramaAsset) {
     const coverWidth = image.size.width * posterHeight / image.size.height;
     if (wide) {
       const seam = width - coverWidth;
+      const end = seam + posterHeight / 8;
       const field = decodeAsset(fieldAsset);
-      const fieldWidth = Math.max(seam, field.size.width * posterHeight / field.size.height);
-      context.drawImageInRect(field, new Rect(seam - fieldWidth, 0, fieldWidth, posterHeight));
+      const fieldWidth = Math.max(end, field.size.width * posterHeight / field.size.height);
       context.drawImageInRect(image, new Rect(seam, 0, coverWidth, posterHeight));
+      context.drawImageInRect(field, new Rect(end - fieldWidth, 0, fieldWidth, posterHeight));
     } else {
       const scale = Math.max(width / image.size.width, posterHeight / image.size.height);
       const w = image.size.width * scale;

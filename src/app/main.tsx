@@ -7,7 +7,7 @@ import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, iso
 import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, latestIllustratedRecord, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
 import { coverDesigns, coverPatterns, defaultCoverDesign, type CoverDesign, type CoverPattern } from '../data/cover-designs';
-import { bundledCover, coverPatternAsset, journeyExtension } from '../data/cover-assets';
+import { bundledCover, coverPatternAsset, journeyExtension, journeyPanorama } from '../data/cover-assets';
 import JourneyDate from './JourneyDate';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
@@ -42,13 +42,14 @@ type JourneyArtwork = {
 
 function Cover({ children, artwork, badge, controls }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode; controls?: ReactNode }) {
   const [dimensions, setDimensions] = useState<{ source: string; ratio: number }>();
-  const solid = Boolean(artwork?.source && !artwork.pattern);
-  const extension = solid && artwork ? journeyExtension(artwork.id) : undefined;
+  const extension = artwork?.source && journeyExtension(artwork.id);
+  const panorama = artwork?.source && journeyPanorama(artwork.id);
+  const solid = Boolean(artwork?.source && (extension || !artwork.pattern));
   const ratio = dimensions && dimensions.source === artwork?.source ? dimensions.ratio : 1;
   const colors: CSSProperties | undefined = artwork?.source ? {
     '--cover-background': artwork.design[0],
     '--cover-ink': artwork.design[1],
-    backgroundImage: artwork.patternSource ? `url("${artwork.patternSource}")` : undefined,
+    backgroundImage: artwork.patternSource && !extension ? `url("${artwork.patternSource}")` : undefined,
     '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined,
     '--art-ratio': solid ? ratio : undefined
   } as CSSProperties : undefined;
@@ -56,23 +57,24 @@ function Cover({ children, artwork, badge, controls }: { children: ReactNode; ar
     data-wide-art={solid && ratio > 1.25 ? true : undefined}
     data-date-cover={artwork?.id} data-date-style={artwork?.design[2]} data-date-layout={artwork?.design[3]} data-pattern={artwork?.pattern?.mode}>
     {!artwork?.source && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
-    {extension && <div className="cover-extension" aria-hidden="true"><img src={extension} alt="" fetchPriority="high"/></div>}
     {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}{!solid && controls}</div>
-    {artwork?.source && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"
+    {artwork?.source && !panorama && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"
       onLoad={solid ? event => {
         const image = event.currentTarget;
         if (artwork.source && image.naturalHeight) setDimensions({ source: artwork.source, ratio: image.naturalWidth / image.naturalHeight });
       } : undefined}/>}
+    {extension && <div className={panorama ? 'cover-extension cover-panorama' : 'cover-extension'} aria-hidden="true"><img src={extension} alt="" fetchPriority="high"/></div>}
   </section>;
   return solid ? <div className="journey-poster" style={colors} data-extension={extension ? artwork?.id : undefined}>{poster}<div className="journey-poster-tools">{controls}</div></div> : poster;
 }
 
 function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undefined {
   const url = item?.artwork;
+  const matchedCover = item && url && journeyExtension(item.id) ? bundledCover(url) : undefined;
   const [loadedUrl, setLoadedUrl] = useState<string>();
   useEffect(() => {
-    if (!url) return;
+    if (!url || matchedCover) return;
     let active = true;
     const image = new Image();
     image.referrerPolicy = 'no-referrer';
@@ -84,9 +86,9 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
       if (active) setLoadedUrl(undefined);
     });
     return () => { active = false; };
-  }, [url]);
+  }, [url, matchedCover]);
 
-  const source = url && (loadedUrl === url ? url : bundledCover(url));
+  const source = matchedCover || (url && (loadedUrl === url ? url : bundledCover(url)));
   const palette = source && item ? artworkPalettes[item.id] : undefined;
   useLayoutEffect(() => {
     if (!palette) return;

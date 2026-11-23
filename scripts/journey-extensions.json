@@ -83,7 +83,9 @@
     ]
   },
   "seventeen-happy-burstday": null,
-  "izna-fancon": null,
+  "izna-fancon": {
+    "pattern": "measured"
+  },
   "izna-sass": null,
   "izna-set-the-tempo": null,
   "itzy-boys-like-you": {
@@ -159,5 +161,32 @@
   "merry-happy": null,
   "twicetagram": null,
   "ilife-mega-pack": null,
-  "ilife-megalife-live": null
+  "ilife-megalife-live": null,
+  "izna-handle-with-care": {
+    "pattern": "measured"
+  },
+  "ilife-extra-pack": {
+    "pattern": "measured"
+  },
+  "ilife-kiss-hug": {
+    "pattern": "measured"
+  },
+  "lane-one": {
+    "pattern": "measured"
+  },
+  "between": {"panorama": true},
+  "what-is-love": {
+    "pattern": "sample"
+  },
+  "itzy-guess-who": {
+    "pattern": "sample"
+  },
+  "ilife-booster-pack": {
+    "paper": [
+      0.007,
+      0.007,
+      0.034,
+      0.03
+    ]
+  }
 }

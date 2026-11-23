@@ -154,7 +154,11 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   files.set(statePath, JSON.stringify({ journey: start, webAddress }));
   const medium = await run('medium', '预览中号');
   expect(medium.images[1]?.source).toMatchObject({ draws: expect.arrayContaining([expect.any(Rect)]), opaque: false });
-  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 360, y: 0, width: 316, height: 316 }, fills: [{ hex: '#bbbfcb' }] });
+  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, draws: [new Rect(360, 0, 316, 316), expect.any(Rect)], fills: [{ hex: '#bbbfcb' }] });
+  const background = medium.shown!.backgroundImage!;
+  if (!('draws' in background)) throw new Error('Expected a composed cover and material');
+  const material = background.draws[1];
+  expect(material.x + material.width).toBe(360 + 316 / 8);
   expect(medium.shown?.url).toBe(webAddress);
   expect(medium.images[0]?.url).toBe(settingsUrl);
 
@@ -199,12 +203,12 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     expect(pinned.images).toHaveLength(2);
   }
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
-  for (const [size, shadow] of [['small', new Rect(61, 43, 194, 194)], ['medium', new Rect(221, 33, 234, 234)]] as const) {
+  for (const size of ['small', 'medium'] as const) {
     const patterned = await run(size);
     expect(patterned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
     expect(patterned.shown?.backgroundImage).toMatchObject({
       fills: [{ hex: '#c3d9ee' }],
-      draws: expect.arrayContaining([new Rect(48, 0, 48, 48), shadow])
+      draws: size === 'small' ? [new Rect(0, 0, 316, 316)] : [new Rect(360, 0, 316, 316), expect.any(Rect)]
     });
   }
   files.set(statePath, JSON.stringify({ journey: journey('itzy', '2024-01-08') }));
@@ -221,6 +225,12 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2024-02-23') }));
   const withYouth = await run('medium');
   expect(withYouth.images[1]?.source).toMatchObject({ fills: expect.arrayContaining([{ hex: '#fff0cc' }]), opaque: false });
+
+  files.set(statePath, JSON.stringify({ journey: journey('twice', '2022-08-26') }));
+  const panorama = await run('medium');
+  expect(panorama.shown?.backgroundImage).toMatchObject({ draws: [expect.any(Rect)] });
+  const square = await run('small');
+  expect(square.shown?.backgroundImage).toMatchObject({ draws: [new Rect(0, 0, 316, 316)] });
 
   files.set(statePath, JSON.stringify({ journey: journey('blackpink', '2020-08-28') }));
   const iceCream = (await run('medium')).images[1]?.source;

@@ -14,4 +14,5 @@ for (const { id, artwork } of catalog) {
 export const bundledCover = (url: string) => originalsByUrl.get(url);
 export const coverPatternAsset = (id: string) =>
   patterns['../assets/cover-patterns/' + id + (coverPatterns[id]?.mode === 'field' ? '.jpg' : '.png')];
-export const journeyExtension = (id: string) => extensions['../assets/journey-extensions/' + id + '.webp'];
+export const journeyPanorama = (id: string) => extensions['../assets/journey-extensions/' + id + '.panorama.webp'];
+export const journeyExtension = (id: string) => journeyPanorama(id) ?? extensions['../assets/journey-extensions/' + id + '.webp'];

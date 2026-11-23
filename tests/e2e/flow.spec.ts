@@ -294,8 +294,8 @@ test('izna starts at N/a and can jump to another release from its archive', asyn
   await page.getByRole('group', { name: 'HANDLE WITH CARE的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
   const patternCover = page.locator('.cover--original[data-pattern="tile"]');
   await expect(patternCover).toHaveAttribute('data-date-style', 'rounded');
-  await expect(patternCover).toHaveCSS('background-image', /data:image\/png/);
-  await expect(patternCover).toHaveCSS('background-repeat', 'repeat');
+  await expect(patternCover.locator('.cover-extension img')).toBeVisible();
+  await expect(patternCover.locator('.cover-original')).toHaveCSS('box-shadow', 'none');
 });
 
 test('lettering, solid-background objects, and photos display the original cover and a sampled background', async ({ page }) => {
@@ -420,7 +420,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
       .getByRole('button', { name: '跳到这一天' }).click();
   };
   await jumpTo('Merry & Happy');
-  await expect(image).toHaveAttribute('src', /Merry.*Happy/);
+  await expect(image).toHaveAttribute('src', /merry-happy-.*\.jpg$|^data:image\/jpeg/);
   await expect(date).toHaveAccessibleName('2017.12.11');
   await expect(cover).toHaveCSS('background-color', 'rgb(1, 97, 59)');
   await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
@@ -451,7 +451,8 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   }
   await page.setViewportSize({ width: 320, height: 780 });
   await jumpTo('BETWEEN 1&2');
-  await expect(image).toHaveAttribute('src', /BETWEEN/);
+  await expect(image).toHaveCount(0);
+  await expect(cover.locator('.cover-panorama img')).toHaveAttribute('src', /between\.panorama-.*\.webp$|^data:image\/webp/);
   await expect(cover).toHaveAttribute('data-pattern', 'field');
   await expect(cover).toHaveCSS('background-color', 'rgb(241, 215, 188)');
   await expect(date).toHaveCSS('color', 'rgb(107, 36, 56)');
@@ -474,7 +475,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
 
 test('material extensions join the original at every viewport and illustrated scenes keep their framing', async ({ page }) => {
   await page.route(url => url.hostname !== '127.0.0.1', route => route.abort());
-  for (const id of ['ive-eleven-jp', 'ive-eleven', 'aespa-black-mamba', 'aespa-armageddon']) {
+  for (const id of ['ive-eleven-jp', 'ive-eleven', 'aespa-black-mamba', 'aespa-armageddon', 'izna-fancon', 'izna-handle-with-care', 'lane-one']) {
     await page.goto('./#/record/' + id);
     await page.getByRole('button', { name: '跳到这一天' }).click();
     const poster = page.locator('.journey-poster[data-extension="' + id + '"]');
@@ -487,7 +488,7 @@ test('material extensions join the original at every viewport and illustrated sc
         const clip = p.querySelector('.cover-extension')!.getBoundingClientRect();
         const field = p.querySelector('.cover-extension img')!.getBoundingClientRect();
         const art = p.querySelector('.cover-original')!.getBoundingClientRect();
-        const join = art.left + (p.dataset.extension === 'aespa-black-mamba' ? 1 : 0);
+        const join = art.left + art.height / 8;
         return Math.max(Math.abs(panel.left + 1 - clip.left), Math.abs(clip.right - join),
           Math.abs(field.right - join), Math.abs(field.top - art.top), Math.abs(field.bottom - art.bottom),
           Math.max(0, field.left - clip.left));
@@ -571,7 +572,7 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await expect(page.getByRole('heading', { name: '2024.05.01' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'キスハグ侵略者!' })).toBeVisible();
   await expect(poster).toHaveAttribute('data-pattern', 'tile');
-  await expect(photo).not.toHaveCSS('box-shadow', 'none');
+  await expect(photo).toHaveCSS('box-shadow', 'none');
   await expect(photo).toHaveAttribute('src', /ilife-kiss-hug-.*\.jpg$|^data:image\/jpeg/);
 
   await page.clock.fastForward(day);
