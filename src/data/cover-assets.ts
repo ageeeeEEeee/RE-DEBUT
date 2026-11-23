@@ -1,0 +1,15 @@
+import { catalog } from './catalog.ts';
+import { coverPatterns } from './cover-designs.ts';
+
+const originals = import.meta.glob<string>('../assets/bundled-covers/*.jpg', { eager: true, import: 'default', query: '?url' });
+const patterns = import.meta.glob<string>('../assets/cover-patterns/*.{jpg,png}', { eager: true, import: 'default', query: '?url' });
+
+const originalsByUrl = new Map<string, string>();
+for (const { id, artwork } of catalog) {
+  const asset = originals['../assets/bundled-covers/' + id + '.jpg'];
+  if (artwork && asset) originalsByUrl.set(artwork, asset);
+}
+
+export const bundledCover = (url: string) => originalsByUrl.get(url);
+export const coverPatternAsset = (id: string) =>
+  patterns['../assets/cover-patterns/' + id + (coverPatterns[id]?.mode === 'field' ? '.jpg' : '.png')];

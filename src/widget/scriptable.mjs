@@ -3,7 +3,6 @@ import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefre
 import { changeJourney, formatJourneyDay, speeds } from '../domain/timeline.ts';
 import { catalog, groupCatalog, groups, latestIllustratedRecord } from '../data/catalog.ts';
 import { parseState, switchGroup } from '../storage/state.ts';
-import { halftone } from '../domain/halftone.ts';
 import { widgetPoster } from './poster.mjs';
 import twiceLogo from './logos/twice.png?inline';
 import seventeenLogo from './logos/seventeen.png?inline';
@@ -16,13 +15,34 @@ const stateName = 're-debut-widget-v1.json';
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
 const httpsAddress = /^https:\/\/(?:[a-z0-9-]+\.)+[a-z0-9-]+(?::[0-9]{1,5})?(?:[/?#][^\s]*)?$/i;
 const logos = { twice: twiceLogo, seventeen: seventeenLogo, blackpink: blackpinkLogo, itzy: itzyLogo, ilife: ilifeLogo, izna: iznaLogo };
+const defaultInk = '#282153';
 
-function text(widget, value, font, color = halftone.indigo.color, lineLimit = 1) {
+function text(widget, value, font, color = defaultInk, lineLimit = 1) {
   const entry = widget.addText(value);
   entry.font = font;
   entry.textColor = new Color(color);
   entry.lineLimit = lineLimit;
   entry.minimumScaleFactor = 0.74;
+}
+
+function dateFont(style, size) {
+  const faces = {
+    condensed: 'AvenirNextCondensed-Heavy',
+    serif: 'Georgia-Bold',
+    'serif-italic': 'Georgia-BoldItalic',
+    script: 'SnellRoundhand-Bold',
+  };
+  const face = faces[style];
+  if (face) {
+    try {
+      return new Font(face, size);
+    } catch {
+      return Font.boldSystemFont(size);
+    }
+  }
+  if (style === 'rounded') return Font.boldRoundedSystemFont(size);
+  if (style === 'mono' || !style) return Font.boldMonospacedSystemFont(size);
+  return Font.boldSystemFont(size);
 }
 
 function scheduleLabel(widget, id, title, wide, ink, settingsUrl) {
@@ -73,7 +93,7 @@ async function renderWidget(state, now, wide) {
   const prefix = summary.groupName + ' ';
   let title = first?.title ?? '今日暂无日程';
   if (first?.kind === '活动' && title.startsWith(prefix)) title = title.slice(prefix.length);
-  const ink = poster?.ink ?? halftone.indigo.color;
+  const ink = poster?.ink ?? defaultInk;
   scheduleLabel(widget, journey.groupId, title, wide, ink, settingsUrl);
   widget.addSpacer();
 
@@ -101,7 +121,7 @@ async function renderWidget(state, now, wide) {
     dateRow.layoutHorizontally();
     dateRow.addSpacer();
   }
-  text(dateRow, (pinned?.date ?? summary.date).replace(/-/g, '.'), Font.boldMonospacedSystemFont(wide ? 22 : 17), ink);
+  text(dateRow, (pinned?.date ?? summary.date).replace(/-/g, '.'), dateFont(poster?.dateStyle, wide ? 22 : 17), ink);
   return widget;
 }
 

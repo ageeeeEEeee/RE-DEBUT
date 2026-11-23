@@ -1,6 +1,6 @@
 # 在 iPhone 主屏幕安装 RE:DEBUT 小组件
 
-小号以原始专辑封面为底图。中号沿用网页历史旅程的封面版式，会显示原图配纯色、矢量图案配纯色，或靛蓝与粉红的半调海报。两种尺寸都在左上角显示团标和活动或发行名称，右下角显示日期。各团体的出道日底图随脚本分发，可离线显示。其他原封面需要从档案的官方图源加载，中号会缓存最近生成的半调海报。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
+小号和中号都在中央显示带柔和阴影的原封面。背景沿用网页上的封面花纹或取色，日期字体使用 iPhone 上相近的字形。左上角显示团标和活动或发行名称，右下角显示日期。部分原封面随脚本分发，可离线显示。其他封面从档案的官方图源加载，脚本会缓存最近读取的原封面。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
 
 小组件通过 Scriptable 运行，脚本自带六个团体的档案。团标取自 [TWICE](https://www.twicejapan.com/)、[SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/)、[BLACKPINK](https://shop.blackpinkmusic.com/)、[ITZY](https://www.itzyjapan.com/)、[iLiFE!](https://ilife-heroines.com/) 和 [izna](https://izna-official.jp/s/n198/) 的官方站点，归各自权利人。
 

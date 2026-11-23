@@ -68,7 +68,7 @@ test('the journey shows its group mark and the calendar control expands around a
   await page.goto('./');
   await page.getByRole('button', { name: /SEVENTEEN/ }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
-  await expect(page.locator('.cover--graphic')).toBeVisible();
+  await expect(page.locator('.cover--original')).toBeVisible();
 
   const cover = page.locator('.cover--journey');
   const badge = cover.locator(':scope > .kicker');
@@ -274,7 +274,7 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
 
 test('izna starts at N/a and can jump to another release from its archive', async ({ page }) => {
   await page.route(url => url.hostname !== '127.0.0.1', route =>
-    route.fulfill({ path: 'src/widget/artwork/izna-cover.jpg', contentType: 'image/jpeg' }));
+    route.fulfill({ path: 'src/assets/bundled-covers/izna-n-a.jpg', contentType: 'image/jpeg' }));
   await page.goto('./');
   await page.getByRole('button', { name: /izna/i }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
@@ -285,10 +285,18 @@ test('izna starts at N/a and can jump to another release from its archive', asyn
   await expect(page.getByRole('link', { name: 'SET THE TEMPO', exact: true })).toBeVisible();
   await page.getByRole('searchbox').fill('SIGN');
   await page.getByRole('group', { name: 'SIGN的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
-  await expect(page.locator('.cover--graphic .date-heading')).toHaveAccessibleName('2025.03.31');
+  await expect(page.locator('.cover--original .date-heading')).toHaveAccessibleName('2025.03.31');
+  await expect(page.locator('.cover--original .date-heading')).toHaveCSS('font-family', /^Georgia/);
+  await page.getByRole('link', { name: '档案馆', exact: true }).click();
+  await page.getByRole('searchbox').fill('HANDLE WITH CARE');
+  await page.getByRole('group', { name: 'HANDLE WITH CARE的旅程操作' }).getByRole('button', { name: '跳到这一天' }).click();
+  const patternCover = page.locator('.cover--original[data-pattern="tile"]');
+  await expect(patternCover).toHaveAttribute('data-date-style', 'rounded');
+  await expect(patternCover).toHaveCSS('background-image', /data:image\/png/);
+  await expect(patternCover).toHaveCSS('background-repeat', 'repeat');
 });
 
-test('lettering, solid-background objects, and full-bleed photos use their respective artwork styles', async ({ page }) => {
+test('lettering, solid-background objects, and photos display the original cover and a sampled background', async ({ page }) => {
   await page.addInitScript(() => {
     const journey = (groupId: string, start: string) => ({
       groupId, start, segments: [{ at: Date.now(), offset: 0, speed: 1, paused: true, clock: { timezone: 'UTC', boundary: 0 } }]
@@ -301,20 +309,20 @@ test('lettering, solid-background objects, and full-bleed photos use their respe
   await page.route(url => url.hostname !== '127.0.0.1', route =>
     route.fulfill({ path: 'public/icon-192.png', contentType: 'image/png' }));
   await page.goto('./');
-  const cover = page.locator('.cover--graphic');
-  const vector = cover.locator('img.cover-graphic');
+  const cover = page.locator('.cover--original');
+  const original = cover.locator('img.cover-original');
   const date = cover.locator('.date-heading');
   await expect(date).toHaveAccessibleName('2024.01.08');
   await expect(cover).toHaveCSS('background-color', 'rgb(30, 13, 12)');
   await expect(cover).toHaveCSS('background-image', 'none');
   await expect(date).toHaveCSS('color', 'rgb(232, 101, 92)');
-  await expect(vector).toHaveAttribute('src', /data:image\/svg\+xml|\b\.svg$/);
-  await expect(cover.locator('.cover-print-defs')).toHaveCount(0);
+  await expect(original).toHaveAttribute('src', /^https:\/\/itzy\.jype\.com\/|itzy-born-to-be-.*\.jpg$|^data:image\/jpeg/);
+  await expect(original).not.toHaveCSS('box-shadow', 'none');
 
   for (const width of [1224, 320]) {
     await page.setViewportSize({ width, height: 780 });
     const left = (await date.boundingBox())!;
-    const right = (await vector.boundingBox())!;
+    const right = (await original.boundingBox())!;
     expect(right.x).toBeGreaterThan(left.x);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
@@ -329,15 +337,13 @@ test('lettering, solid-background objects, and full-bleed photos use their respe
   await page.getByRole('searchbox').fill('THE ALBUM');
   await page.getByRole('group', { name: 'THE ALBUM的旅程操作' })
     .getByRole('button', { name: '跳到这一天' }).click();
-  const original = page.locator('.cover--original');
-  await expect(original.locator('img.cover-original')).toHaveAttribute('src', /blackpink-album-thealbum\.jpg$/);
-  await expect(original).toHaveCSS('background-color', 'rgb(21, 10, 14)');
-  await expect(original.locator('.date-heading')).toHaveCSS('font-family', /^Georgia/);
-  await expect(vector).toHaveCount(0);
+  await expect(original).toHaveAttribute('src', /blackpink-album-thealbum\.jpg$/);
+  await expect(cover).toHaveCSS('background-color', 'rgb(21, 10, 14)');
+  await expect(date).toHaveCSS('font-family', /^Georgia/);
 
   await groups.selectOption('ilife');
-  await expect(page.locator('.cover--graphic')).toHaveCount(0);
-  await expect(page.locator('.cover--artwork .cover-print-defs')).toHaveCount(1);
+  await expect(date).toHaveAccessibleName('2020.07.19');
+  await expect(original).toHaveCSS('filter', 'none');
 });
 
 test('portraits and collages on solid backgrounds use the original cover and release-specific date styling', async ({ page }) => {
@@ -353,7 +359,6 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   const image = cover.locator('img.cover-original');
   const date = cover.locator('.date-heading');
   await expect(image).toHaveAttribute('src', /^https:\/\/twice\.jype\.com\/.*THE_STORY_BEGINS/);
-  await expect(image).toHaveCSS('object-fit', 'contain');
   await expect(image).toHaveCSS('filter', 'none');
   await expect(cover).toHaveCSS('background-color', 'rgb(255, 255, 255)');
   await expect(cover).toHaveCSS('background-image', 'none');
@@ -371,7 +376,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(date).toHaveAccessibleName('2017.12.11');
   await expect(cover).toHaveCSS('background-color', 'rgb(2, 121, 83)');
   await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
-  await expect(date).toHaveCSS('font-family', /^Georgia/);
+  await expect(date).toHaveCSS('font-family', /^Courgette/);
   expect(await cover.evaluate(async panel => {
     await document.fonts.ready;
     const coverLeft = panel.querySelector('.cover-original')!.getBoundingClientRect().left;
@@ -385,6 +390,7 @@ test('portraits and collages on solid backgrounds use the original cover and rel
 
   await jumpTo('BETWEEN 1&2');
   await expect(image).toHaveAttribute('src', /BETWEEN/);
+  await expect(cover).toHaveAttribute('data-pattern', 'field');
   await expect(cover).toHaveCSS('background-color', 'rgb(241, 215, 188)');
   await expect(date).toHaveCSS('color', 'rgb(107, 36, 56)');
   await expect(date).toHaveCSS('font-family', /^"Barlow Condensed Date"/);
@@ -415,12 +421,11 @@ test('the history artwork and theme follow the date, with defaults for failed or
   });
   await page.goto('./');
   const root = page.locator('html');
-  const poster = page.locator('.cover--artwork');
-  const photo = poster.locator('.cover-artwork img');
+  const poster = page.locator('.cover--original');
+  const photo = poster.locator('.cover-original');
   await expect(photo).toHaveAttribute('src', /4582649138741/);
-  await expect(photo).toHaveCSS('object-fit', 'cover');
-  await expect(photo).toHaveCSS('filter', /^url\(/);
-  await expect(poster.locator('feTile')).toHaveCount(2);
+  await expect(photo).toHaveCSS('filter', 'none');
+  await expect(photo).not.toHaveCSS('box-shadow', 'none');
   const date = page.getByRole('heading', { name: '2024.04.17' });
   await expect(date.locator('time')).toHaveAttribute('datetime', '2024-04-17');
   await expect(date.locator('time span')).toHaveText(['2024', '04.17']);
@@ -438,8 +443,8 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.05.01' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'キスハグ侵略者!' })).toBeVisible();
-  await expect(page.locator('.cover-visual')).toBeVisible();
-  await expect(root).not.toHaveAttribute('data-history-theme');
+  await expect(poster).toHaveAttribute('data-pattern', 'tile');
+  await expect(photo).toHaveAttribute('src', /ilife-kiss-hug-.*\.jpg$|^data:image\/jpeg/);
 
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.05.08' })).toBeVisible();

@@ -30,11 +30,12 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     image?: Artwork;
     rect?: Rect;
     fills: Color[] = [];
+    draws: Rect[] = [];
     color = new Color('#000000');
-    drawImageInRect(image: Artwork, rect: Rect) { this.image = image; this.rect = rect; }
+    drawImageInRect(image: Artwork, rect: Rect) { this.image = image; this.rect = rect; this.draws.push(rect); }
     setFillColor(color: Color) { this.color = color; }
     fillRect() { this.fills.push(this.color); }
-    getImage() { return { image: this.image, rect: this.rect, fills: this.fills }; }
+    getImage() { return { image: this.image, rect: this.rect, fills: this.fills, draws: this.draws }; }
   }
   class TableRow {
     title = '';
@@ -42,10 +43,17 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     onSelect?: () => void;
     addText(title: string, subtitle: string) { this.title = title; this.subtitle = subtitle; }
   }
-  const systemFont = (points: number) => ({ points });
+  class WidgetFont {
+    constructor(readonly name: string, readonly points: number) {}
+    static semiboldSystemFont(points: number) { return new WidgetFont('semibold', points); }
+    static mediumSystemFont(points: number) { return new WidgetFont('medium', points); }
+    static boldMonospacedSystemFont(points: number) { return new WidgetFont('mono', points); }
+    static boldSystemFont(points: number) { return new WidgetFont('sans', points); }
+    static boldRoundedSystemFont(points: number) { return new WidgetFont('rounded', points); }
+  }
   const statePath = '/re-debut-widget-v1.json';
   const run = async (size: 'small' | 'medium', action?: string) => {
-    const labels: { value: string; textColor?: Color }[] = [];
+    const labels: { value: string; textColor?: Color; font?: WidgetFont }[] = [];
     const logos: { url?: string }[] = [];
     let shown: ListWidget | undefined;
     const capture = (widget: ListWidget) => { shown = widget; };
@@ -70,7 +78,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     await runInNewContext('(async () => {\n' + script + '\n})()', {
       config: { runsInWidget: !action, widgetFamily: size },
       Color, DrawContext, Rect, Size, ListWidget,
-      Font: { semiboldSystemFont: systemFont, mediumSystemFont: systemFont, boldMonospacedSystemFont: systemFont },
+      Font: WidgetFont,
       FileManager: { local: () => ({
         documentsDirectory: () => '/',
         joinPath: (directory: string, name: string) => directory + name,
@@ -121,14 +129,16 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   };
 
   const small = await run('small', '预览小号');
-  expect(small.labels.at(-1)).toMatchObject({ value: '2015.10.20', textColor: { hex: '#ffffff' } });
-  expect(small.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 0, width: 316 } });
+  expect(small.labels.at(-1)).toMatchObject({ value: '2015.10.20', font: { name: 'SnellRoundhand-Bold' } });
+  expect(small.shown?.backgroundImage).toMatchObject({
+    image: { format: 'jpeg' }, rect: { x: 79, y: 61, width: 158 }, fills: [{ hex: '#ffffff' }]
+  });
 
   const start = journey('seventeen', '2015-05-26');
   files.set(statePath, JSON.stringify({ journey: start, webAddress }));
   const medium = await run('medium', '预览中号');
   expect(medium.labels.at(-1)).toMatchObject({ value: '2015.05.26', textColor: { hex: '#0d1f79' } });
-  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'png' }, fills: [{ hex: '#a1a2a9' }] });
+  expect(medium.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, rect: { x: 244, y: 56, width: 188 }, fills: [{ hex: '#a1a2a9' }] });
   expect(medium.shown?.url).toBe(webAddress);
   expect(medium.logos[0]?.url).toBe(settingsUrl);
 
@@ -136,7 +146,8 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: { seventeen: 'seventeen-face-the-sun' } });
   const pinned = await run('medium');
   expect(pinned.labels.map(entry => entry.value)).toEqual(['Face the Sun', '档案记录', '2022.05.27']);
-  expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'png' }, fills: [{ hex: '#eaeaea' }] });
+  expect(pinned.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#eaeaea' }] });
+  expect(pinned.labels.at(-1)?.font?.name).toBe('Georgia-Bold');
 
   await run('medium', '跟随历史旅程');
   expect(JSON.parse(files.get(statePath)!)).toMatchObject({ journey: start, pinnedRecords: {} });
@@ -147,12 +158,19 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const solid = await run('medium');
   expect(solid.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#ffffff' }] });
   files.set(statePath, JSON.stringify({ journey: journey('ilife', '2020-07-19') }));
-  expect((await run('medium')).shown?.backgroundImage).toMatchObject({ format: 'jpeg' });
+  expect((await run('medium')).shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
   files.set(statePath, JSON.stringify({ journey: journey('izna', '2024-11-25') }));
   const izna = await run('medium');
   expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停', '2024.11.25']);
   expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
   expect(izna.logos).toHaveLength(1);
+  files.set(statePath, JSON.stringify({ journey: journey('izna', '2026-09-02') }));
+  const patterned = await run('small');
+  expect(patterned.labels.at(-1)?.font?.name).toBe('rounded');
+  expect(patterned.shown?.backgroundImage).toMatchObject({
+    fills: [{ hex: '#c3d9ee' }],
+    draws: expect.arrayContaining([{ x: 48, y: 0, width: 48, height: 48 }])
+  });
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-21') }));
   const empty = await run('small');
   expect(empty.shown?.backgroundGradient).toBeDefined();

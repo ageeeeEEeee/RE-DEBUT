@@ -6,12 +6,11 @@ import { Archive, ArrowUpRight, AudioLines, Bookmark, CalendarDays, Check, Chevr
 import { addDays, changeJourney, createJourney, dayNumber, formatJourneyDay, isoDay, isDay, journeyView, jumpJourney, speeds, type Journey } from '../domain/timeline';
 import { catalog, earliestJourneyDate, eventsBetween, findGroup, group, groupCatalog, groups, kinds, latestIllustratedRecord, type Group, type RecordItem } from '../data/catalog';
 import { artworkPalettes } from '../data/artwork-palettes';
-import { graphicCover, type GraphicCover } from '../data/graphic-covers';
-import { solidBackgroundCovers, type SolidBackgroundCover } from '../data/solid-background-covers';
+import { coverDesigns, coverPatterns, type CoverPattern, type DateStyle } from '../data/cover-designs';
+import { bundledCover, coverPatternAsset } from '../data/cover-assets';
 import { emptyState, loadState, parseState, storageKey, switchGroup, type Mark, type Saved } from '../storage/state';
 import coverVisual from '../assets/cover-disc.webp';
 import TypographyPage from './TypographyPage';
-import HistoryArtwork from './HistoryArtwork';
 import GroupMark from './GroupMark';
 import { readTheme, normalizeTheme, themeKey, type ThemeId } from '../styles/themes';
 import '../styles/theme.css';
@@ -31,30 +30,31 @@ function Badge({ children }: { children: ReactNode }) {
   return <span className="badge">{children}</span>;
 }
 
-type JourneyArtwork =
-  | { kind: 'photo'; source: string }
-  | ({ kind: 'graphic' } & GraphicCover)
-  | ({ kind: 'original'; source: string } & SolidBackgroundCover);
+type JourneyArtwork = {
+  source: string;
+  design: readonly [background: string, ink: string, dateStyle: DateStyle];
+  pattern?: CoverPattern;
+  patternSource?: string;
+};
 
 function Cover({ children, artwork, badge }: { children: ReactNode; artwork?: JourneyArtwork; badge?: ReactNode }) {
-  const sideArt = artwork?.kind === 'photo' ? undefined : artwork;
-  const variant = sideArt ? ' cover--' + sideArt.kind : artwork ? ' cover--artwork' : '';
-  const colors = sideArt && {
-    '--cover-background': sideArt.background, '--cover-ink': sideArt.ink
+  const colors = artwork && {
+    '--cover-background': artwork.design[0],
+    '--cover-ink': artwork.design[1],
+    backgroundImage: artwork.patternSource ? `url("${artwork.patternSource}")` : undefined,
+    '--cover-tile-size': artwork.pattern?.mode === 'tile' ? artwork.pattern.tileSize + 'px' : undefined
   } as CSSProperties;
-  return <section className={'cover' + variant + (badge ? ' cover--journey' : '')} style={colors}
-    data-date-style={sideArt?.kind === 'original' ? sideArt.dateStyle : undefined}>
-    {artwork?.kind === 'photo' && <HistoryArtwork source={artwork.source}/>}
+  return <section className={'cover' + (artwork ? ' cover--original' : '') + (badge ? ' cover--journey' : '')} style={colors}
+    data-date-style={artwork?.design[2]} data-pattern={artwork?.pattern?.mode}>
     {!artwork && <img className="cover-visual" src={coverVisual} alt="" fetchPriority="high"/>}
     {badge && <div className="kicker">{badge}</div>}
     <div className="cover-content">{children}</div>
-    {sideArt && <img className={'cover-' + sideArt.kind} src={sideArt.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"/>}
+    {artwork && <img className="cover-original" src={artwork.source} alt="" fetchPriority="high" referrerPolicy="no-referrer"/>}
   </section>;
 }
 
 function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undefined {
-  const graphic = item ? graphicCover(item.id) : undefined;
-  const url = graphic ? undefined : item?.artwork;
+  const url = item?.artwork;
   const [loadedUrl, setLoadedUrl] = useState<string>();
   useEffect(() => {
     if (!url) return;
@@ -71,8 +71,8 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
     return () => { active = false; };
   }, [url]);
 
-  const loaded = url && loadedUrl === url ? url : undefined;
-  const palette = (graphic || loaded) && item ? artworkPalettes[item.id] : undefined;
+  const source = url && (loadedUrl === url ? url : bundledCover(url));
+  const palette = source && item ? artworkPalettes[item.id] : undefined;
   useLayoutEffect(() => {
     if (!palette) return;
     const root = document.documentElement;
@@ -85,10 +85,13 @@ function useHistoryArtwork(item: RecordItem | undefined): JourneyArtwork | undef
       root.style.removeProperty('--history-saturation');
     };
   }, [palette]);
-  if (graphic) return { kind: 'graphic', ...graphic };
-  if (!loaded) return undefined;
-  const solid = item && solidBackgroundCovers[item.id];
-  return solid ? { kind: 'original', source: loaded, ...solid } : { kind: 'photo', source: loaded };
+  if (!source || !item) return undefined;
+  return {
+    source,
+    design: coverDesigns[item.id] ?? ['#f1edf5', '#271e37', 'sans'],
+    pattern: coverPatterns[item.id],
+    patternSource: coverPatternAsset(item.id),
+  };
 }
 
 function Artwork({ item, className, priority = false }: { item: RecordItem; className?: string; priority?: boolean }) {
