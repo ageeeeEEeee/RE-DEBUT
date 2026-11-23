@@ -57,13 +57,15 @@ function pinnedRecord(state) {
 async function renderWidget(state, now, wide) {
   const { journey, webAddress } = state;
   const widget = new ListWidget();
-  widget.setPadding(12, 12, 10, 12);
   const settingsUrl = URLScheme.forRunningScript();
   widget.url = webAddress || settingsUrl;
 
   const summary = widgetSummary(journey, now);
   const pinned = pinnedRecord(state);
   const record = pinned ?? latestIllustratedRecord(summary.items);
+  const isBlackMamba = record?.id === 'aespa-black-mamba';
+  const dateDrop = isBlackMamba ? 3 : 0;
+  widget.setPadding(12, 12, 10 - dateDrop, 12);
   const poster = await widgetPoster(record, wide);
   if (poster) {
     widget.backgroundImage = poster.image;
@@ -94,8 +96,11 @@ async function renderWidget(state, now, wide) {
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
   const others = summary.items.length - 1;
   const detail = pinned ? '档案记录' : formatJourneyDay(summary.day) + ' · ' + speed + (others > 0 ? ' · +' + others : '');
-  text(footer, detail,
+  const detailColumn = wide && dateDrop ? footer.addStack() : footer;
+  if (detailColumn !== footer) detailColumn.layoutVertically();
+  text(detailColumn, detail,
     Font.mediumSystemFont(9), poster?.ink ?? '#544966');
+  if (detailColumn !== footer) detailColumn.addSpacer(dateDrop);
 
   let dateRow;
   if (wide) {
@@ -103,7 +108,7 @@ async function renderWidget(state, now, wide) {
     footer.addSpacer();
     dateRow = footer;
   } else {
-    footer.addSpacer(4);
+    footer.addSpacer(4 + dateDrop);
     dateRow = footer.addStack();
     dateRow.layoutHorizontally();
     dateRow.addSpacer();
@@ -117,7 +122,7 @@ async function renderWidget(state, now, wide) {
   } else {
     text(dateRow, dateLabel, Font.boldMonospacedSystemFont(wide ? 22 : 17), ink);
   }
-  if (record?.id === 'aespa-black-mamba') dateRow.addSpacer(wide ? 14 : 6);
+  if (isBlackMamba) dateRow.addSpacer(wide ? 14 : 6);
   return widget;
 }
 
