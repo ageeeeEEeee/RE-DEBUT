@@ -358,15 +358,16 @@ test('lettering, solid-background objects, and photos display the original cover
   await expect(cover).toHaveAttribute('data-date-layout', 'inline');
   await expect(date.locator('.painted-date-divider')).toBeHidden();
   const lines = date.locator('time > span');
-  const narrowYear = (await lines.first().boundingBox())!;
-  const narrowMonthDay = (await lines.last().boundingBox())!;
-  expect(narrowMonthDay.y).toBeGreaterThan(narrowYear.y + narrowYear.height * 0.75);
+  await expect.poll(() => lines.evaluateAll(elements => {
+    const [year, monthDay] = elements.map(line => line.getBoundingClientRect());
+    return monthDay.y > year.y + year.height * 0.75;
+  })).toBe(true);
   await page.setViewportSize({ width: 1224, height: 780 });
   await expect(date.locator('.painted-date-divider')).toBeVisible();
-  const wideYear = (await lines.first().boundingBox())!;
-  const wideMonthDay = (await lines.last().boundingBox())!;
-  expect(Math.abs(wideYear.y - wideMonthDay.y)).toBeLessThanOrEqual(1);
-  expect(wideMonthDay.x).toBeGreaterThanOrEqual(wideYear.x + wideYear.width - 1);
+  await expect.poll(() => lines.evaluateAll(elements => {
+    const [year, monthDay] = elements.map(line => line.getBoundingClientRect());
+    return Math.abs(year.y - monthDay.y) <= 1 && monthDay.x >= year.right - 1;
+  })).toBe(true);
 
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await page.getByRole('searchbox').fill('THE ALBUM');
