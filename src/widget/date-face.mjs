@@ -45,8 +45,9 @@ function cropColoredGlyph(atlas, texture, char, alternate) {
   const [x, y, width] = (atlas.palettes[alternate ? 1 : 0] ?? atlas.palettes[0])[char];
   const crop = new DrawContext();
   crop.opaque = false;
-  crop.size = new Size(width, atlas.glyphHeight);
-  crop.drawImageInRect(texture, new Rect(-x, -y, atlas.width, atlas.height));
+  const density = Math.max(1, Math.round(texture.size.width / atlas.width));
+  crop.size = new Size(width * density, atlas.glyphHeight * density);
+  crop.drawImageInRect(texture, new Rect(-x * density, -y * density, atlas.width * density, atlas.height * density));
   return crop.getImage();
 }
 
