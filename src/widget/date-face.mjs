@@ -8,6 +8,11 @@ const images = import.meta.glob('../assets/fonts/cover-dates/painted-widget/*.pn
   eager: true, import: 'default', query: '?inline',
 });
 
+import flatAtlases from '../assets/fonts/cover-dates/flat-widget-glyphs.json';
+const flatImages = import.meta.glob('../assets/fonts/cover-dates/flat-widget/*.png', {
+  eager: true, import: 'default', query: '?inline',
+});
+
 const coordinateDigits = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 
 function drawGlyph(path, commands, left, baseline, scale) {
@@ -45,8 +50,9 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
   if (!face) return;
   const [top, bottom, glyphs] = face;
   const profile = painted.aliases[id] ?? id;
-  const atlas = painted.atlases[profile];
-  const asset = images['../assets/fonts/cover-dates/painted-widget/' + profile + '.png'];
+  const atlas = painted.atlases[profile] ?? flatAtlases[id];
+  const asset = images['../assets/fonts/cover-dates/painted-widget/' + profile + '.png']
+    ?? flatImages['../assets/fonts/cover-dates/flat-widget/' + id + '.png'];
   const texture = atlas && localImage(asset);
   const atlasScale = texture ? 1000 / atlas.em : 1;
   const glyphHeight = texture ? atlas.glyphHeight * atlasScale : top - bottom;
@@ -54,26 +60,33 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
   const singleLine = !wide || layout === 'inline';
   const labels = singleLine ? [date] : [date.slice(0, 4), date.slice(5)];
   const lines = labels.map((label, index) => {
-    const size = layout === 'caption' && index === 0 ? .68 : layout === 'trailing' && index === 1 ? .76 : 1;
-    const offset = layout === 'staggered' && index === 1 ? 175 : 0;
+    const size = !singleLine && layout === 'caption' && index === 0 ? .75 : !singleLine && layout === 'trailing' && index === 1 ? .84 : 1;
+    const offset = layout === 'staggered' && index === 1 ? 180 : 0;
     const glyphsInLabel = Array.from(label, (char, position) => {
       const alternate = texture && atlas.palettes.length > 1 && (index > 0 || (singleLine && position >= 5));
-      const advance = texture ? atlas.palettes[alternate ? 1 : 0][char][2] * atlasScale : glyphs[char][0];
+      const advance = texture ? (atlas.advances?.[char] ?? atlas.palettes[alternate ? 1 : 0][char][2]) * atlasScale : glyphs[char][0];
       return { char, alternate, advance };
     });
     const width = glyphsInLabel.reduce((sum, { advance }) => sum + advance * size, 0);
     return { size, offset, width, glyphs: glyphsInLabel };
   });
 
-  const gap = texture ? 25 : 75;
+  const gap = 60;
+  // Slanted first and last digits can extend beyond the font's logical advance.
+  const leftPad = texture && atlas.bearings ? Math.max(0, ...lines.map(l => -atlas.bearings[l.glyphs[0].char] * atlasScale * l.size)) : 0;
+  const rightPad = texture && atlas.advances ? Math.max(0, ...lines.map(l => {
+    const char = l.glyphs.at(-1).char;
+    return (atlas.bearings[char] + atlas.palettes[0][char][2] - atlas.advances[char]) * atlasScale * l.size;
+  })) : 0;
   const width = Math.max(...lines.map(line => line.width + line.offset));
   const height = lines.reduce((sum, line) => sum + glyphHeight * line.size, 0) + (lines.length - 1) * gap;
-  const points = Math.min((wide ? 160 : 123) / width, (wide ? 30 : 17) / height);
+  const canvasWidth = width + leftPad + rightPad;
+  const points = Math.min((wide ? 133 : 123) / canvasWidth, (wide ? 70 : 17) / height);
   const density = 3;
   const pixelScale = points * density;
   const context = new DrawContext();
   context.opaque = false;
-  context.size = new Size(Math.ceil(width * pixelScale), Math.ceil(height * pixelScale));
+  context.size = new Size(Math.ceil(canvasWidth * pixelScale), Math.ceil(height * pixelScale));
 
   context.setFillColor(new Color((hasCover && painted.inks[id]) || ink));
   let y = 0;
@@ -81,13 +94,15 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
     let x = offset;
     if (layout === 'trailing') x = width - lineWidth;
     if (layout === 'centered') x = (width - lineWidth) / 2;
+    x += leftPad;
     const baseline = y + top * size;
     for (const { char, advance, alternate } of lineGlyphs) {
       if (texture) {
         const key = char + (alternate ? 'alternate' : '');
         if (!cropped.has(key)) cropped.set(key, cropColoredGlyph(atlas, texture, char, alternate));
         context.drawImageInRect(cropped.get(key), new Rect(
-          x * pixelScale, y * pixelScale, advance * size * pixelScale, glyphHeight * size * pixelScale,
+          (x + (atlas.bearings?.[char] ?? 0) * atlasScale * size) * pixelScale, y * pixelScale,
+          atlas.palettes[alternate ? 1 : 0][char][2] * atlasScale * size * pixelScale, glyphHeight * size * pixelScale,
         ));
       } else {
         const path = new Path();
@@ -99,5 +114,5 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
     }
     y += glyphHeight * size + gap;
   }
-  return { image: context.getImage(), size: new Size(width * points, height * points) };
+  return { image: context.getImage(), size: new Size(canvasWidth * points, height * points) };
 }

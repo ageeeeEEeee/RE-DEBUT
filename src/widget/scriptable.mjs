@@ -87,43 +87,34 @@ async function renderWidget(state, now, wide) {
   scheduleLabel(widget, journey.groupId, title, wide, ink, settingsUrl);
   widget.addSpacer();
 
-  const footer = widget.addStack();
-  if (wide) {
-    footer.layoutHorizontally();
-    footer.bottomAlignContent();
-  } else {
-    footer.layoutVertically();
-  }
   const speed = summary.paused ? '已暂停' : summary.speed + '×';
   const others = summary.items.length - 1;
   const detail = pinned ? '档案记录' : formatJourneyDay(summary.day) + ' · ' + speed + (others > 0 ? ' · +' + others : '');
-  const detailColumn = wide && dateDrop ? footer.addStack() : footer;
-  if (detailColumn !== footer) detailColumn.layoutVertically();
-  text(detailColumn, detail,
-    Font.mediumSystemFont(9), poster?.ink ?? '#544966');
-  if (detailColumn !== footer) detailColumn.addSpacer(dateDrop);
-
-  let dateRow;
-  if (wide) {
-    footer.addSpacer(8);
-    footer.addSpacer();
-    dateRow = footer;
-  } else {
-    footer.addSpacer(4 + dateDrop);
-    dateRow = footer.addStack();
-    dateRow.layoutHorizontally();
-    dateRow.addSpacer();
+  if (!wide) {
+    text(widget, detail, Font.mediumSystemFont(9), ink);
+    widget.addSpacer(4 + dateDrop);
   }
+  const dateRow = widget.addStack();
+  dateRow.layoutHorizontally();
+  const smallAlign = globalThis.REDEBUT_SLEEVE_REVIEW?.[record?.id]?.align ?? 'right';
+  if (!wide && smallAlign !== 'left') dateRow.addSpacer();
+  if (wide && isBlackMamba) dateRow.addSpacer(10);
   const dateLabel = (pinned?.date ?? summary.date).replace(/-/g, '.');
-  const face = record && coverDateImage(record.id, dateLabel, (coverDesigns[record.id] ?? defaultCoverDesign)[3], wide, ink, Boolean(poster?.ink));
+  const layout = poster?.wideArt ? 'inline' : (coverDesigns[record?.id] ?? defaultCoverDesign)[3];
+  const face = record && coverDateImage(record.id, dateLabel, layout, wide, ink, Boolean(poster?.ink));
   if (face) {
     const image = dateRow.addImage(face.image);
     image.imageSize = face.size;
     image.applyFittingContentMode();
   } else {
-    text(dateRow, dateLabel, Font.boldMonospacedSystemFont(wide ? 22 : 17), ink);
+    text(dateRow, dateLabel, Font.boldSystemFont(wide ? 23 : 17), ink);
   }
-  if (isBlackMamba) dateRow.addSpacer(wide ? 14 : 6);
+  if (wide) {
+    dateRow.addSpacer();
+    widget.addSpacer(6);
+    text(widget, detail, Font.mediumSystemFont(9), ink);
+  } else if (smallAlign !== 'right') dateRow.addSpacer();
+  else if (isBlackMamba) dateRow.addSpacer(6);
   return widget;
 }
 

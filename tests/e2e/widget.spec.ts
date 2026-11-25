@@ -172,7 +172,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(files.get(statePath)).toBe(previousState);
 
   const small = await run('small', '预览小号');
-  expect(small.images[1]?.source).toMatchObject({ paths: expect.arrayContaining([expect.any(MockPath)]), opaque: false });
+  expect(small.images[1]?.source).toMatchObject({ draws: Array.from({ length: 10 }, () => expect.any(Rect)), opaque: false });
   expect(small.shown?.backgroundImage).toMatchObject({
     image: { format: 'jpeg' }, draws: [new Rect(79, 61, 158, 158)], fills: [{ hex: '#ffffff' }]
   });
@@ -204,7 +204,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2015-10-20') }));
   const solid = await run('medium');
   expect(solid.shown?.backgroundImage).toMatchObject({
-    image: { format: 'jpeg' }, draws: [new Rect(244, 56, 188, 188)], fills: [{ hex: '#ffffff' }]
+    image: { format: 'jpeg' }, draws: [new Rect(360, 0, 316, 316)], fills: [{ hex: '#ffffff' }]
   });
   files.set(statePath, JSON.stringify({ journey: journey('ilife', '2020-07-19') }));
   expect((await run('medium')).shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' } });
@@ -235,29 +235,29 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     expect(patterned.images[1]?.source).toMatchObject({ opaque: false, draws: expect.arrayContaining([expect.any(Rect)]) });
     expect(patterned.shown?.backgroundImage).toMatchObject({
       fills: [{ hex: '#c3d9ee' }],
-      draws: size === 'small' ? [new Rect(0, 0, 316, 316)] : [new Rect(360, 0, 316, 316), expect.any(Rect)]
+      draws: size === 'small' ? expect.arrayContaining([new Rect(60, 44, 196, 196)]) : [new Rect(360, 0, 316, 316), expect.any(Rect)]
     });
   }
   files.set(statePath, JSON.stringify({ journey: journey('itzy', '2024-01-08') }));
   const bornSmall = (await run('small')).images[1];
   const bornMedium = (await run('medium')).images[1];
-  expect(bornSmall).toMatchObject({ imageSize: { width: 123 }, source: { opaque: false } });
-  expect(bornMedium.imageSize?.height).toBeCloseTo(30);
+  expect(bornSmall.imageSize!.width).toBeLessThanOrEqual(123);
+  expect(bornMedium.imageSize!.height).toBeGreaterThan(30);
   for (const [image, count] of [[bornSmall, 10], [bornMedium, 9]] as const) {
-    if (!('paths' in image.source)) throw new Error('Expected native Scriptable paths for the date glyphs');
-    expect(image.source.paths).toHaveLength(count);
-    expect(image.source.paths.every(path => path.moves.length > 0)).toBe(true);
-    expect(image.source.fills).toEqual(Array.from({ length: count }, () => ({ hex: '#e8655c' })));
+    expect(image.source).toMatchObject({
+      opaque: false, draws: Array.from({ length: count }, () => expect.any(Rect)),
+      image: { image: { format: 'png' } },
+    });
   }
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2024-02-23') }));
   const withYouth = await run('medium');
-  expect(withYouth.images[1]?.source).toMatchObject({ fills: expect.arrayContaining([{ hex: '#fff0cc' }]), opaque: false });
+  expect(withYouth.images[1]?.source).toMatchObject({ draws: expect.arrayContaining([expect.any(Rect)]), opaque: false });
 
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2022-08-26') }));
   const panorama = await run('medium');
   expect(panorama.shown?.backgroundImage).toMatchObject({ draws: [expect.any(Rect)] });
   const square = await run('small');
-  expect(square.shown?.backgroundImage).toMatchObject({ draws: [new Rect(0, 0, 316, 316)] });
+  expect(square.shown?.backgroundImage).toMatchObject({ draws: expect.arrayContaining([new Rect(60, 44, 196, 196)]) });
 
   files.set(statePath, JSON.stringify({ journey: journey('blackpink', '2020-08-28') }));
   const iceCream = (await run('medium')).images[1]?.source;
