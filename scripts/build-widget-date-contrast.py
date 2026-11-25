@@ -58,6 +58,38 @@ def contrast(a, b):
     return (np.maximum(a, b) + .05) / (np.minimum(a, b) + .05)
 
 
+def ice_lettering(glyph, em):
+    # Shape the reflections with the silhouette, including counters and the period.
+    rgba = np.asarray(glyph, dtype=float)
+    alpha = rgba[:, :, 3] / 255
+    body = (alpha > .58) & (rgba[:, :, :3].mean(axis=2) > 102)
+    surface = Image.fromarray((body * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(em * .023))
+
+    def incidence(dx, dy):
+        shifted = Image.new('L', glyph.size)
+        shifted.paste(surface, (dx, dy))
+        return np.maximum(0, (np.asarray(surface, dtype=float) - np.asarray(shifted, dtype=float)) / 255)
+
+    shoulder = max(2, round(em * .050))
+    glint = incidence(shoulder, shoulder)
+    bevel = incidence(-shoulder, -shoulder)
+    reflected = incidence(-1, -1)
+    color = rgba[:, :, :3] * [.89, .945, 1.]
+    for weight, tone in [(bevel * .54, [88, 134, 185]), (reflected * .66, [210, 238, 255]),
+                         (np.minimum(1, glint * 2.2), [255, 255, 255])]:
+        color += (np.asarray(tone) - color) * weight[:, :, None]
+    rgba[:, :, :3] = color
+    glyph = Image.fromarray(np.clip(rgba, 0, 255).astype('uint8'))
+    # A short blue contact shadow separates ice from the blue gingham.
+    shade = Image.new('L', glyph.size)
+    shade.paste(surface.filter(ImageFilter.MaxFilter(3)), (1, 1))
+    shade = shade.filter(ImageFilter.GaussianBlur(.62)).point(lambda value: round(value * .83))
+    base = Image.new('RGBA', glyph.size, (53, 87, 135))
+    base.putalpha(shade)
+    base.alpha_composite(glyph)
+    return base
+
+
 def finish(profile, style, rgb, strong):
     name = profile + '-' + style
     if name in written:
@@ -68,6 +100,9 @@ def finish(profile, style, rgb, strong):
     for palette in atlas['palettes']:
         for x, y, w in palette.values():
             glyph = sheet.crop((x, y, x+w, y+atlas['glyphHeight']))
+            if profile == 'izna-handle-with-care':
+                result.paste(ice_lettering(glyph, atlas['em']), (x, y))
+                continue
             alpha = glyph.getchannel('A')
             radius = max(1, round(atlas['em'] * (.032 if strong else .020)))
             spread = alpha.filter(ImageFilter.MaxFilter(radius*2+1))
