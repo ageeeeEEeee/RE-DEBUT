@@ -1,7 +1,8 @@
 
-/* global Color, Data, DrawContext, Image, Path, Point, Rect, Size */
+/* global Color, DrawContext, Path, Point, Rect, Size */
 import faces from '../assets/fonts/cover-dates/widget-outlines.json';
 import painted from '../assets/fonts/cover-dates/painted-widget-glyphs.json';
+import { localImage } from './resources.mjs';
 
 const images = import.meta.glob('../assets/fonts/cover-dates/painted-widget/*.png', {
   eager: true, import: 'default', query: '?inline',
@@ -46,7 +47,7 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
   const profile = painted.aliases[id] ?? id;
   const atlas = painted.atlases[profile];
   const asset = images['../assets/fonts/cover-dates/painted-widget/' + profile + '.png'];
-  const texture = atlas && asset && Image.fromData(Data.fromBase64String(asset.split(',')[1]));
+  const texture = atlas && localImage(asset);
   const atlasScale = texture ? 1000 / atlas.em : 1;
   const glyphHeight = texture ? atlas.glyphHeight * atlasScale : top - bottom;
   const cropped = new Map();

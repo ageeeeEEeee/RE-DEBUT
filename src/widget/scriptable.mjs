@@ -1,4 +1,4 @@
-/* global Alert, Color, Data, DocumentPicker, FileManager, Font, Image, LinearGradient, ListWidget, Point, Script, Size, UITable, UITableRow, URLScheme, config */
+/* global Alert, Color, DocumentPicker, FileManager, Font, LinearGradient, ListWidget, Point, Script, Size, UITable, UITableRow, URLScheme, config */
 import { coverDesigns, defaultCoverDesign } from '../data/cover-designs.ts';
 import { startWidgetJourney, importWidgetJourney, widgetSummary, nextWidgetRefresh } from './model.ts';
 import { changeJourney, formatJourneyDay, speeds } from '../domain/timeline.ts';
@@ -6,6 +6,7 @@ import { catalog, groupCatalog, groups, latestIllustratedRecord } from '../data/
 import { parseState, switchGroup } from '../storage/state.ts';
 import { widgetPoster } from './poster.mjs';
 import { coverDateImage } from './date-face.mjs';
+import { installResources, localImage } from './resources.mjs';
 import twiceLogo from './logos/twice.png?inline';
 import seventeenLogo from './logos/seventeen.png?inline';
 import blackpinkLogo from './logos/blackpink.png?inline';
@@ -36,9 +37,9 @@ function scheduleLabel(widget, id, title, wide, ink, settingsUrl) {
   const header = widget.addStack();
   header.layoutHorizontally();
   header.centerAlignContent();
-  const source = logos[id];
+  const source = localImage(logos[id]);
   if (source) {
-    const image = header.addImage(Image.fromData(Data.fromBase64String(source.split(',')[1])));
+    const image = header.addImage(source);
     image.imageSize = new Size(12, 12);
     image.tintColor = new Color(ink);
     if (wide) image.url = settingsUrl;
@@ -66,7 +67,7 @@ async function renderWidget(state, now, wide) {
   const isBlackMamba = record?.id === 'aespa-black-mamba';
   const dateDrop = isBlackMamba ? 3 : 0;
   widget.setPadding(12, 12, 10 - dateDrop, 12);
-  const poster = await widgetPoster(record, wide);
+  const poster = widgetPoster(record, wide);
   if (poster) {
     widget.backgroundImage = poster.image;
   } else {
@@ -220,6 +221,9 @@ async function configure(state, store) {
     previous.groupName + ' · ' + previous.date + ' · ' + formatJourneyDay(previous.day);
   const selectGroup = (nextGroupId) => switchGroup({ ...state, groupId }, nextGroupId);
   const actions = [
+    ['安装或更新图片资源', async () => {
+      if (await installResources()) await showMessage('图片资源已就绪', '可以预览小组件，然后返回主屏幕。');
+    }],
     ['预览小号', async () => { await (await renderWidget(state, Date.now(), false)).presentSmall(); }],
     ['预览中号', async () => { await (await renderWidget(state, Date.now(), true)).presentMedium(); }],
     ['切换团体', async () => {

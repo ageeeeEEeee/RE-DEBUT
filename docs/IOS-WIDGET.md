@@ -1,18 +1,17 @@
 # 在 iPhone 主屏幕安装 RE:DEBUT 小组件
 
-小号和中号都在中央显示原封面。纯色背景沿用封面取色，原图直接贴合底色。花纹背景沿用网页上的图案，封面边缘带柔和阴影。日期与网页共用封面专属数字轮廓。三套重绘数字还保留原稿的彩色材质。中号随封面使用对应排法，小号统一为单行。左上角显示团标和活动或发行名称，右下角显示日期。部分原封面随脚本分发，可离线显示。其他封面从档案的官方图源加载，脚本会缓存最近读取的原封面。没有可用图片时，小号显示渐变背景，中号显示网页的玻璃唱片底图。
+小号和中号都在中央显示原封面。纯色背景沿用封面取色，原图直接贴合底色。花纹背景沿用网页上的图案，封面边缘带柔和阴影。日期与网页共用封面专属数字轮廓。三套重绘数字还保留原稿的彩色材质。中号随封面使用对应排法，小号统一为单行。左上角显示团标和活动或发行名称，右下角显示日期。图片资源包包含当前档案的全部可用封面、海报和团标，导入一次后可离线显示。
 
 小组件通过 Scriptable 运行，脚本自带八个团体的档案。团标取自各团体的官方站点，归各自权利人。[TWICE](https://www.twicejapan.com/) · [SEVENTEEN](https://www.pledis.co.kr/artist/detail/seventeen/) · [BLACKPINK](https://shop.blackpinkmusic.com/) · [ITZY](https://www.itzyjapan.com/) · [iLiFE!](https://ilife-heroines.com/) · [izna](https://izna-official.jp/s/n198/) · [IVE](https://ive-official.jp/contents/1/DIVE/common/logo-plofile.png) · [aespa](https://aespa-official.jp/aspect/wp-content/themes/aespa/img/logo.png)
 
 ## 安装
 
 1. 在 iPhone 安装 [Scriptable](https://apps.apple.com/cn/app/scriptable/id1405459188)，打开一次。
-2. 登录有仓库访问权限的 GitHub 账号，从[最新版本](https://github.com/ageeeeEEeee/RE-DEBUT/releases/latest)下载 `RE-DEBUT-iPhone-Widget.txt`，复制文件中的全部文本。在已部署的 RE:DEBUT 网页里，也可以通过「我的 → iPhone 主屏幕小组件」下载脚本。
-3. 在 Scriptable 点右上角「＋」，新建名为「RE:DEBUT」的脚本，粘贴全文，点运行。菜单可预览小号或中号。
-4. 长按 iPhone 主屏幕空白处，选择「编辑 → 添加小组件」，搜索「Scriptable」，选择小号或中号后添加。
-5. 长按新组件，选择「编辑小组件」，在 **Script** 中选「RE:DEBUT」。
-
-已安装过的用户可以直接替换原脚本全文。保留原脚本名称即可沿用桌面组件。运行脚本后点「切换团体」选择要显示的团体，再用预览查看效果。
+2. 把朋友发来的 ZIP 存到「文件」并解压，找到 `RE-DEBUT-iPhone-Widget.txt` 和 `re-debut-artwork.json`。也可从网站「我的 → iPhone 主屏幕小组件」分别下载脚本和图片资源包。
+3. 复制 TXT 全文。在 Scriptable 新建名为「RE:DEBUT」的脚本并粘贴。已安装过的用户直接替换原脚本内容，保留原名和现有旅程。
+4. 运行脚本，点「安装或更新图片资源」，在「文件」里选同包的 `re-debut-artwork.json`。看到「图片资源已就绪」后，再运行脚本，选「预览小号」或「预览中号」。
+5. 在主屏幕长按空白处，通过「编辑 → 添加小组件」搜索 Scriptable，添加小号或中号。长按这个组件，选「编辑小组件」，在 **Script** 一栏选刚才预览成功的脚本。已经放过组件的用户可直接检查这一栏。
+6. 应用内预览正确而主屏幕仍空白时，先核对 Script 绑定，返回主屏幕等 iOS 刷新。若持续空白，可以单独移除主屏幕上的组件，然后重新添加并选回原脚本。保留 Scriptable 里的原脚本和数据。
 
 ## 固定展示档案记录
 
@@ -30,6 +29,6 @@
 
 ## 从源码构建
 
-在项目根目录运行 `pnpm build:widget`，生成 `public/re-debut-widget.js`。复制此文件内容到 Scriptable。常规 `pnpm build` 也会生成它，并随网页构建一起部署。
+在项目根目录运行 `pnpm build:widget`，生成 `public/re-debut-widget.js` 和 `public/re-debut-artwork.json`。将脚本复制到 Scriptable，再从菜单导入图片包。常规 `pnpm build` 也会生成它，并随网页构建一起部署。
 
 小组件渲染入口在 `src/widget/scriptable.mjs`。日期、发行区间和网页备份与 RE:DEBUT 网页共用同一套逻辑。

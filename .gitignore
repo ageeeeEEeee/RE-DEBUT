@@ -7,4 +7,5 @@ playwright-report/
 .openai/
 *.local
 /public/re-debut-widget.js
+/public/re-debut-artwork.json
 /public/licenses/cover-dates-NOTICES.txt

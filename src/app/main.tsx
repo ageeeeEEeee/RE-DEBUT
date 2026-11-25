@@ -398,6 +398,7 @@ function Me({ artist, saved, now, write, renderCard }: {
   const [timezone, setTimezone] = useState(current?.clock.timezone ?? defaultZone);
   const [boundary, setBoundary] = useState(current?.clock.boundary ?? 0);
   const [feedback, setFeedback] = useState('');
+  const widgetResources = import.meta.env.BASE_URL + 're-debut-artwork.json';
   const widgetScript = import.meta.env.BASE_URL + 're-debut-widget.js';
   const navigate = useNavigate();
   const records = groupCatalog(artist.id);
@@ -457,8 +458,8 @@ function Me({ artist, saved, now, write, renderCard }: {
       </form>
     </section>}
     <section className="section panel settings"><h2><Orbit size={21}/> iPhone 主屏幕小组件</h2>
-      <p>在 Scriptable 中新建「RE:DEBUT」脚本，粘贴下载的内容并运行。再从 iPhone 主屏幕添加 Scriptable 小组件，选择该脚本。</p>
-      <div className="actions"><a className="button secondary" href={widgetScript} download="re-debut-widget.txt"><Download size={17}/> 下载小组件脚本</a></div>
+      <p>将脚本和图片资源包保存到 iPhone。在 Scriptable 中粘贴并运行脚本，选「安装或更新图片资源」并打开下载的 JSON。长按主屏幕小组件，在「编辑小组件 → Script」选中这个脚本。</p>
+      <div className="actions"><a className="button secondary" href={widgetScript} download="re-debut-widget.txt"><Download size={17}/> 下载小组件脚本</a><a className="button secondary" href={widgetResources} download="re-debut-artwork.json"><Download size={17}/> 下载图片资源包</a></div>
     </section>
     <section className="section panel settings"><h2><Globe2 size={21}/> 本地数据</h2>
       <p>旅程、收藏和观看状态保存在当前浏览器。可以导出备份，或导入到另一台设备。</p>

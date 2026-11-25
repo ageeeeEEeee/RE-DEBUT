@@ -5,6 +5,12 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   const response = await request.get('./re-debut-widget.js');
   expect(response.ok()).toBeTruthy();
   const script = await response.text();
+  expect(Buffer.byteLength(script)).toBeLessThan(1_500_000);
+  expect(script).not.toContain('data:image/');
+  const packResponse = await request.get('./re-debut-artwork.json');
+  expect(packResponse.ok()).toBeTruthy();
+  const pack = await packResponse.text();
+  const artwork = new Map<string, Buffer>();
   const settingsUrl = 'scriptable:///run/RE-DEBUT';
   const webAddress = 'https://example.com/';
   const files = new Map<string, string>();
@@ -64,6 +70,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   }
   const statePath = '/re-debut-widget-v1.json';
   const run = async (size: 'small' | 'medium', action?: string) => {
+    let reads = 0;
     const labels: { value: string; textColor?: Color; font?: WidgetFont }[] = [];
     const images: { url?: string; source: ReturnType<DrawContext['getImage']> | Artwork; imageSize?: Size; tintColor?: Color }[] = [];
     let shown: ListWidget | undefined;
@@ -96,11 +103,21 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
       Font: WidgetFont,
       FileManager: { local: () => ({
         documentsDirectory: () => '/',
-        joinPath: (directory: string, name: string) => directory + name,
-        fileExists: (path: string) => files.has(path),
+        joinPath: (directory: string, name: string) => directory.replace(/\/$/, '') + '/' + name,
+        fileExists: (path: string) => files.has(path) || artwork.has(path),
         readString: (path: string) => files.get(path),
+        createDirectory() {},
+        readImage: (path: string): Artwork => {
+          reads++;
+          const bytes = artwork.get(path)!;
+          return { format: bytes[0] === 0xff && bytes[1] === 0xd8 ? 'jpeg' : 'png', size: new Size(240, 240) };
+        },
+        write: (path: string, bytes: Buffer) => artwork.set(path, bytes),
+        move: (from: string, to: string) => { artwork.set(to, artwork.get(from)!); artwork.delete(from); },
+        remove: (path: string) => artwork.delete(path),
         writeString: (path: string, data: string) => files.set(path, data)
       }) },
+      DocumentPicker: { openFile: async () => '/downloads/re-debut-artwork.json' },
       Alert: class {
         title = '';
         message = '';
@@ -115,7 +132,7 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
           return this.actions.indexOf(action!);
         }
         async presentAlert() {
-          if (!['选择档案记录', '已固定展示'].includes(this.title)) throw new Error(this.message);
+          if (!['选择档案记录', '已固定展示', '图片资源已就绪'].includes(this.title)) throw new Error(this.message);
           return 0;
         }
       },
@@ -141,8 +158,18 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
       URLScheme: { forRunningScript: () => settingsUrl },
       Script: { setWidget: capture, complete() {} }
     });
+    if (!action) expect(reads).toBeLessThanOrEqual(5);
     return { shown, labels, images };
   };
+
+  const withoutResources = await run('small');
+  expect(withoutResources.shown?.backgroundGradient).toBeDefined();
+  expect(withoutResources.labels.length).toBeGreaterThan(0);
+  const previousState = files.get(statePath);
+  files.set('/downloads/re-debut-artwork.json', pack);
+  await run('small', '安装或更新图片资源');
+  expect(artwork.size).toBe(JSON.parse(pack).images.length);
+  expect(files.get(statePath)).toBe(previousState);
 
   const small = await run('small', '预览小号');
   expect(small.images[1]?.source).toMatchObject({ paths: expect.arrayContaining([expect.any(MockPath)]), opaque: false });
