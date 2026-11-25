@@ -425,9 +425,11 @@ test('portraits and collages on solid backgrounds use the original cover and rel
   await expect(cover).toHaveCSS('background-color', 'rgb(1, 97, 59)');
   await expect(date).toHaveCSS('color', 'rgb(255, 248, 222)');
   await expect(date).toHaveCSS('font-family', /REDEBUT Cover Date merry-happy/);
-  expect(await cover.evaluate(async panel => {
+  await expect.poll(() => cover.evaluate(async panel => {
     await document.fonts.ready;
-    const coverLeft = panel.querySelector('.cover-original')!.getBoundingClientRect().left;
+    const coverImage = panel.querySelector<HTMLImageElement>('.cover-original')!;
+    await coverImage.decode();
+    const coverLeft = coverImage.getBoundingClientRect().left;
     return [...panel.querySelectorAll('.date-heading time span')].every(line => {
       const range = document.createRange();
       range.selectNodeContents(line);
