@@ -213,6 +213,8 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
   expect(izna.labels.map(entry => entry.value)).toEqual(['N/a', '第 1 天 · 已暂停']);
   expect(izna.shown?.backgroundImage).toMatchObject({ image: { format: 'jpeg' }, fills: [{ hex: '#fefad5' }] });
   expect(izna.images).toHaveLength(2);
+  expect(izna.images[0]).toMatchObject({ imageSize: { width: 18 }, source: { format: 'png' } });
+  expect((await run('small')).images[0].imageSize?.width).toBe(15);
   for (const [group, date, title, pinnedId, pinnedTitle] of [
     ['ive', '2021-12-01', 'ELEVEN', 'ive-love-dive', 'LOVE DIVE'],
     ['aespa', '2020-11-17', 'Black Mamba', 'aespa-supernova', 'Supernova']
@@ -250,6 +252,8 @@ test('the Scriptable download uses cover art by size and can pin and unpin an ar
     });
   }
   files.set(statePath, JSON.stringify({ journey: journey('twice', '2024-02-23') }));
+  const withYouthSmall = await run('small');
+  expect(withYouthSmall.images[1]?.tintColor?.hex).toBe('#1b2639');
   const withYouth = await run('medium');
   expect(withYouth.images[1]?.source).toMatchObject({ draws: expect.arrayContaining([expect.any(Rect)]), opaque: false });
 

@@ -40,13 +40,14 @@ function scheduleLabel(widget, id, title, wide, ink, settingsUrl) {
   const source = localImage(logos[id]);
   if (source) {
     const image = header.addImage(source);
-    image.imageSize = new Size(12, 12);
+    const width = wide ? 18 : 15;
+    image.imageSize = id === 'izna' ? new Size(width, width * source.size.height / source.size.width) : new Size(12, 12);
     image.tintColor = new Color(ink);
     if (wide) image.url = settingsUrl;
     image.applyFittingContentMode();
-    header.addSpacer(5);
+    header.addSpacer(id === 'izna' ? 3 : 5);
   }
-  text(header, title, Font.semiboldSystemFont(wide ? 13 : 11), ink);
+  text(header, title, Font.semiboldSystemFont(wide ? 13 : id === 'izna' ? 10.5 : 11), ink);
   header.addSpacer();
 }
 
@@ -105,6 +106,7 @@ async function renderWidget(state, now, wide) {
   if (face) {
     const image = dateRow.addImage(face.image);
     image.imageSize = face.size;
+    if (face.ink) image.tintColor = new Color(face.ink);
     image.applyFittingContentMode();
   } else {
     text(dateRow, dateLabel, Font.boldSystemFont(wide ? 23 : 17), ink);

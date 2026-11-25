@@ -2,6 +2,7 @@
 /* global Color, DrawContext, Path, Point, Rect, Size */
 import faces from '../assets/fonts/cover-dates/widget-outlines.json';
 import painted from '../assets/fonts/cover-dates/painted-widget-glyphs.json';
+import contrast from '../assets/fonts/cover-dates/widget-date-contrast.json';
 import { localImage } from './resources.mjs';
 
 const images = import.meta.glob('../assets/fonts/cover-dates/painted-widget/*.png', {
@@ -10,6 +11,10 @@ const images = import.meta.glob('../assets/fonts/cover-dates/painted-widget/*.pn
 
 import flatAtlases from '../assets/fonts/cover-dates/flat-widget-glyphs.json';
 const flatImages = import.meta.glob('../assets/fonts/cover-dates/flat-widget/*.png', {
+  eager: true, import: 'default', query: '?inline',
+});
+
+const shadowFaces = import.meta.glob('../assets/fonts/cover-dates/widget-contrast/*.png', {
   eager: true, import: 'default', query: '?inline',
 });
 
@@ -53,7 +58,11 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
   const atlas = painted.atlases[profile] ?? flatAtlases[id];
   const asset = images['../assets/fonts/cover-dates/painted-widget/' + profile + '.png']
     ?? flatImages['../assets/fonts/cover-dates/flat-widget/' + id + '.png'];
-  const texture = atlas && localImage(asset);
+  const custom = globalThis.REDEBUT_SLEEVE_REVIEW?.[id];
+  const variant = wide ? 'medium' : 'small-' + (custom?.fill ?? 'material') + '-' + (custom?.align ?? 'right');
+  const treatment = hasCover ? contrast[id]?.[variant] : undefined;
+  const corrected = treatment?.finish && shadowFaces['../assets/fonts/cover-dates/widget-contrast/' + treatment.finish + '.png'];
+  const texture = atlas && (localImage(corrected) || localImage(asset));
   const atlasScale = texture ? 1000 / atlas.em : 1;
   const glyphHeight = texture ? atlas.glyphHeight * atlasScale : top - bottom;
   const cropped = new Map();
@@ -114,5 +123,5 @@ export function coverDateImage(id, date, layout, wide, ink, hasCover = false) {
     }
     y += glyphHeight * size + gap;
   }
-  return { image: context.getImage(), size: new Size(canvasWidth * points, height * points) };
+  return { image: context.getImage(), size: new Size(canvasWidth * points, height * points), ink: treatment?.ink };
 }
