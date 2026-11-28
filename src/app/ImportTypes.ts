@@ -1,4 +1,5 @@
-import type { ImportMode } from './coverClassifier.ts';
+export const layoutChoices = ['solid', 'texture', 'soft', 'preserve'] as const;
+export type ImportMode = typeof layoutChoices[number];
 
 export type ImportKind = '专辑' | '单曲' | '影像' | '活动';
 export type ImportMetadata = {

@@ -20,7 +20,7 @@ try {
   await page.goto(new URL('#/import', base).href);
   await page.getByLabel('导入 ZIP').setInputFiles(resolve(archive));
   await page.getByRole('button', { name: '读取文件' }).click();
-  for (const title of ['First Light', 'Parallel', 'Blue Hour']) {
+  for (const title of ['First Light', 'Parallel', 'Ink Study', 'Blue Hour']) {
     await page.getByRole('heading', { name: title }).waitFor();
     const actual = await page.locator('.import-record-head').innerText();
     console.log(actual);

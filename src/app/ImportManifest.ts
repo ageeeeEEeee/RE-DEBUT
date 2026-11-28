@@ -11,6 +11,7 @@ const keys = Object.keys(fields) as (keyof typeof fields)[];
 export const templateCSV = '\uFEFF' + keys.map(key => fields[key][0]).join(',') + '\r\n' + [
   '示例组合,2025-06-01,First Light,2025-06-01,专辑,images/first-light.png',
   '示例组合,2025-06-01,Parallel,2025-07-12,单曲,images/parallel.png',
+  '示例组合,2025-06-01,Ink Study,2025-08-18,专辑,images/ink-study.png',
   '示例组合,2025-06-01,Blue Hour,2025-09-20,活动,images/blue-hour.png'
 ].join('\r\n') + '\r\n';
 export function csvRows(text: string) {

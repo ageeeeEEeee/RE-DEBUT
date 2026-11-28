@@ -1,4 +1,4 @@
-import type { ImportMode } from './coverClassifier.ts';
+import type { ImportMode } from './ImportTypes.ts';
 
 export type Sample = { x: number; y: number; w: number; h: number };
 export type PosterSetup = { mode: ImportMode; color: string; sample: Sample };
@@ -128,6 +128,21 @@ function extendTexture(ctx: CanvasRenderingContext2D, source: HTMLCanvasElement,
   ctx.putImageData(image, 0, 0);
   return field.fits;
 }
+
+function extendSoftly(ctx: CanvasRenderingContext2D, source: HTMLCanvasElement, sample: Sample, left: number) {
+  // Downsample only the selected background. Keep the low-frequency colours
+  // while avoiding obvious repeats of silhouettes, lettering and sharp edges.
+  const colours = canvasOf(8, 18);
+  const sampler = colours.getContext('2d')!;
+  sampler.imageSmoothingQuality = 'high';
+  sampler.drawImage(source, sample.x * source.width, sample.y * source.height,
+    sample.w * source.width, sample.h * source.height, 0, 0, colours.width, colours.height);
+  ctx.save();
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(colours, 0, 0, Math.ceil(left) + 1, ctx.canvas.height);
+  ctx.restore();
+}
 export function renderImportPoster(source: HTMLCanvasElement, setup: PosterSetup, width = 1200) {
   const canvas = canvasOf(width, width / 2.16);
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
@@ -139,6 +154,7 @@ export function renderImportPoster(source: HTMLCanvasElement, setup: PosterSetup
   const left = w - inset - artW, top = (h - artH) / 2;
   let regular = true;
   if (setup.mode === 'texture') regular = extendTexture(ctx, source, setup.sample, left, top, artW, artH);
+  if (setup.mode === 'soft') extendSoftly(ctx, source, setup.sample, left);
   if (setup.mode === 'preserve') {
     ctx.shadowColor = 'rgba(0,0,0,.21)'; ctx.shadowBlur = h * .044; ctx.shadowOffsetY = h * .014;
   }

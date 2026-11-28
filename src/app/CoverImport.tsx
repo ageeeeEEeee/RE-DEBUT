@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowDownToLine, ArrowLeft, Check, CheckCheck, FileArchive, Pipette } from 'lucide-react';
-import { classifyCover, type ImportMode } from './coverClassifier.ts';
+import { classifyCover } from './coverClassifier.ts';
+import type { CoverMaterial } from '../../scripts/cover-classifier/inference';
 import { readImportFiles } from './ImportManifest.ts';
 import { addPosterDate, canvasBlob, colorAt, decodeCover, initialSample, renderImportPoster } from './ImportPoster.ts';
 import type { PosterSetup, Sample } from './ImportPoster.ts';
 import { downloadBlob, makeImportTemplate } from './ImportTemplate.ts';
-import type { ImportMetadata, ImportSaveItem } from './ImportTypes.ts';
+import { layoutChoices, type ImportMetadata, type ImportMode, type ImportSaveItem } from './ImportTypes.ts';
 import '../styles/import.css';
 
 type Draft = PosterSetup & { meta: ImportMetadata; cover: Blob; approved: boolean; edited?: boolean;
   recommendation: Awaited<ReturnType<typeof classifyCover>> | null };
-const labels: Record<ImportMode, string> = { solid: '纯色填充', texture: '纹理延展', preserve: '保留原构图' };
-const reasons = { network: '神经网络', 'uniform-border': '多处边缘同色', 'periodic-border': '多处边缘周期一致' };
+const labels: Record<ImportMode, string> = { solid: '纯色填充', texture: '纹理延展', soft: '柔和延展', preserve: '保留原构图' };
+const materials: Record<CoverMaterial, string> = {
+  solid: '纯色背景', periodic: '有规律的重复花纹', irregular: '规律不清晰的意象', landscape: '风景',
+};
+const descriptions: Record<ImportMode, string> = {
+  solid: '沿用封面底色，留出日期位置。', texture: '沿取样区的方向和间距续接花纹。',
+  soft: '从选区提取颜色过渡，适合无法反复拼接的底材。', preserve: '完整显示封面，适合风景和主体占满的画面。',
+};
+const reasons = { network: '卷积神经网络', 'uniform-border': '多处边缘同色', 'periodic-border': '多处边缘周期一致' };
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 type Props = { onSave: (records: ImportSaveItem[]) => Promise<void>; onClose: () => void };
 
@@ -59,6 +67,7 @@ function PosterPreview({ draft, onChange, locked }: {
     return { x: Math.min(from.x, x), y: Math.min(from.y, y), w, h };
   };
   const sample = brush ?? draft.sample;
+  const usesSample = draft.mode === 'texture' || draft.mode === 'soft';
   async function downloadPoster() {
     if (!source.current) return;
     try {
@@ -69,9 +78,10 @@ function PosterPreview({ draft, onChange, locked }: {
   }
   return <>
     <div className="import-mode" role="group" aria-label="海报方案">
-      {(Object.keys(labels) as ImportMode[]).map(mode => <button type="button" key={mode} aria-pressed={draft.mode === mode}
+      {layoutChoices.map(mode => <button type="button" key={mode} aria-pressed={draft.mode === mode}
         disabled={locked} onClick={() => onChange({ mode })}>{labels[mode]}</button>)}
     </div>
+    <p className="import-note">{descriptions[draft.mode]}</p>
     <div className="import-poster" ref={poster}/>
     {error && <p role="alert">{error}</p>}
     {irregular && <p className="import-note">取样区暂未检出稳定周期，预览使用该区域的底色和细颗粒。可框选两次以上重复的图案再试。</p>}
@@ -81,23 +91,24 @@ function PosterPreview({ draft, onChange, locked }: {
     <div className="import-sampling">
       <div className="import-sample-frame" style={{ touchAction: 'none' }}
         onPointerDown={e => { if (locked || !source.current) return; e.currentTarget.setPointerCapture(e.pointerId); anchor.current = point(e); }}
-        onPointerMove={e => { if (!anchor.current || draft.mode !== 'texture') return; const p = point(e); setBrush(selection(p.x, p.y)); }}
+        onPointerMove={e => { if (!anchor.current || !usesSample) return; const p = point(e); setBrush(selection(p.x, p.y)); }}
         onPointerCancel={() => { anchor.current = null; setBrush(null); }}
         onPointerUp={e => {
           if (!anchor.current || !source.current || locked) return;
           const p = point(e);
-          if (draft.mode === 'texture') onChange({ sample: selection(p.x, p.y) });
+          if (usesSample) onChange({ sample: selection(p.x, p.y) });
           else onChange({ color: colorAt(source.current, p.x, p.y) });
           anchor.current = null; setBrush(null);
         }}>
         <div ref={original}/>
-        {draft.mode === 'texture' && <span className="import-sample-selection" style={{
+        {usesSample && <span className="import-sample-selection" style={{
           left: sample.x * 100 + '%', top: sample.y * 100 + '%', width: sample.w * 100 + '%', height: sample.h * 100 + '%' }}/>}
       </div>
       <div className="import-sample-controls">
-        <strong><Pipette size={16}/>{draft.mode === 'texture' ? '纹理取样' : '封面取色'}</strong>
-        <p>{draft.mode === 'texture' ? '在原图上拖选一块干净、重复的背景，避开标题和人物。' : '点击原图取色，或从色板指定背景色。'}</p>
-        {draft.mode === 'texture' ? <details><summary>调整取样位置</summary>
+        <strong><Pipette size={16}/>{usesSample ? '背景取样' : '封面取色'}</strong>
+        <p>{draft.mode === 'texture' ? '拖选至少包含两次重复的花纹，避开标题和人物。'
+          : draft.mode === 'soft' ? '拖选有代表性的底材或光影，避开封面主体。' : '点击原图取色，或从色板指定背景色。'}</p>
+        {usesSample ? <details><summary>调整取样位置</summary>
           {(['x','y','w','h'] as const).map((key, i) => <label className="import-range" key={key}>
             {['左边距','上边距','宽度','高度'][i]}<input type="range" aria-label={['左边距','上边距','取样宽度','取样高度'][i]}
               min={i < 2 ? 0 : 3} max={Math.round((key === 'x' ? 1 - sample.w : key === 'y' ? 1 - sample.h :
@@ -118,7 +129,6 @@ export function CoverImport({ onSave, onClose }: Props) {
   const running = useRef(false), active = useRef(true);
   useEffect(() => { active.current = true; return () => { active.current = false; }; }, []);
   const current = drafts[selected], approved = drafts.filter(d => d.approved).length;
-  const high = drafts.filter(d => !d.approved && !d.edited && d.recommendation && !d.recommendation.needsReview).length;
   async function perform(task: () => Promise<void>) {
     if (running.current) return;
     running.current = true; setError('');
@@ -173,7 +183,8 @@ export function CoverImport({ onSave, onClose }: Props) {
   const disabled = Boolean(busy);
   return <div className="cover-import">
     <button type="button" className="import-back" disabled={disabled} onClick={onClose}><ArrowLeft size={16}/>返回档案</button>
-    <header className="import-heading"><h1>导入个人档案</h1><p>用 CSV 和封面图片创建记录。导入内容仅保存在当前浏览器。</p></header>
+    <header className="import-heading"><h1>导入个人档案</h1><p>用 CSV 和封面图片创建记录。导入内容仅保存在当前浏览器。</p>
+      <p>四类封面识别为实验功能，请逐条确认排版预览。</p></header>
     {error && <p className="import-error" role="alert">{error}</p>}
     {busy && <p className="import-status" role="status">{busy}</p>}
     {saved ? <section className="import-panel import-success"><CheckCheck size={27}/><h2>已保存 {drafts.length} 条记录</h2>
@@ -194,20 +205,17 @@ export function CoverImport({ onSave, onClose }: Props) {
     </section> : <>
       <div className="import-batch">
         <div><strong>{approved} / {drafts.length} 已确认</strong><small>{drafts.length - approved} 条待复核</small></div>
-        {high > 0 && <button type="button" disabled={disabled} onClick={() => {
-          const accepted = drafts.map(d => !d.approved && !d.edited && d.recommendation && !d.recommendation.needsReview
-            ? { ...d, mode: d.recommendation.mode, approved: true } : d);
-          setDrafts(accepted); const nextIndex = accepted.findIndex(d => !d.approved); if (nextIndex >= 0) setSelected(nextIndex);
-        }}>接受高置信推荐（{high}）</button>}
       </div>
       <div className="import-editor">
         <nav className="import-queue" aria-label="待导入记录">
           {drafts.map((d, i) => <button key={i} type="button" aria-current={i === selected ? 'true' : undefined}
             disabled={disabled} onClick={() => setSelected(i)}><span>{d.meta.title}</span>
-            <small>{d.approved ? '已确认' : !d.edited && d.recommendation && !d.recommendation.needsReview ? '可批量接受' : '需确认'}</small></button>)}
+            <small>{d.approved ? '已确认' : '需确认'}</small></button>)}
         </nav>
         <section className="import-panel import-record"><div className="import-record-head"><p>{current.meta.group} · {current.meta.kind} · {current.meta.date}</p>
-          <h2>{current.meta.title}</h2><p>{current.edited ? '已手动选择 · ' + labels[current.mode]
+          <h2>{current.meta.title}</h2>{current.recommendation && <p className="import-material">
+            封面识别 · <strong>{materials[current.recommendation.material]}</strong></p>}
+          <p>{current.edited ? '已手动选择 · ' + labels[current.mode]
             : current.recommendation ? <>系统建议 · {labels[current.recommendation.mode]}
               <span className="import-reason">（{reasons[current.recommendation.source]}）</span></> : '暂时没有系统建议，请手动选择海报方案。'}</p></div>
           <PosterPreview draft={current} onChange={changeEntry} locked={disabled}/>

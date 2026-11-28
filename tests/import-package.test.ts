@@ -7,14 +7,14 @@ import { templateZip, readImportZip } from '../src/app/ImportZip.ts';
 const enc = new TextEncoder();
 test('CSV preserves quoted titles and validates dates, duplicated metadata and missing columns', () => {
   assert.deepEqual(csvRows('a,b\r\n"A,\r\n""B""",x')[1], { line: 2, values: ['A,\n"B"', 'x'] });
-  assert.equal(parseManifest(templateCSV).length, 3);
+  assert.equal(parseManifest(templateCSV).length, 4);
   assert.throws(() => parseManifest(templateCSV.replace('2025-07-12', '2025-02-29')), /有效日期/);
   assert.throws(() => parseManifest(templateCSV + templateCSV.split('\r\n')[1]), /重复/);
   assert.throws(() => parseManifest(templateCSV.replace('图片文件名', '团名')), /表头/);
   assert.throws(() => parseManifest(templateCSV.replace('2025-06-01,Parallel', '2026-06-01,Parallel')), /出道日期不一致/);
 });
 test('reads stored bundles, resolves CSV-relative folders, rejects missing or ambiguous artwork', async () => {
-  const files = [{ name: 'archive/records.csv', data: enc.encode(templateCSV) }, ...['first-light', 'parallel', 'blue-hour']
+  const files = [{ name: 'archive/records.csv', data: enc.encode(templateCSV) }, ...['first-light', 'parallel', 'ink-study', 'blue-hour']
     .map(name => ({ name: 'archive/images/' + name + '.png', data: enc.encode(name) }))];
   const records = await readImportFiles(templateZip(files));
   assert.equal(new TextDecoder().decode(await records[1].image.read()), 'parallel');

@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { classifyCoverPixels } from './inference.ts';
+import { classifyCoverPixels, detectCoverMaterialPixels } from './inference.ts';
 import probes from './parity.json' with { type: 'json' };
+import newModel from './four-evaluation.json' with { type: 'json' };
 
 test('browser arithmetic matches the exported Python model on identical RGB inputs', () => {
   for (const { seed, scores } of probes) {
@@ -45,4 +46,14 @@ test('solid and periodic rim checks agree with Python on five labelled, independ
     // In negative controls the network still errs, but clothing never promotes a cover to a verified rim pattern.
     if (prediction.source !== 'network') assert.equal(prediction.strategy, sample.expected);
   }
+});
+
+test('four-class CNN matches Python on identical RGB input', () => {
+  const rgb = Uint8Array.from({ length: 32 * 32 * 3 }, (_, i) => {
+    const x = Math.floor(i / 3) % 32, y = Math.floor(i / 96);
+    return (17 * x + 3 * y + 31 * (i % 3) + ((Math.floor(x / 7) + Math.floor(y / 5)) % 2) * 50) % 256;
+  });
+  const result = detectCoverMaterialPixels(rgb);
+  assert.equal(result.scores.length, 4);
+  result.scores.forEach((score, i) => assert.ok(Math.abs(score - newModel.parity[i]) < 1e-8));
 });

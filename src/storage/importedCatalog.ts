@@ -1,4 +1,4 @@
-import type { ImportSaveItem } from '../app/ImportTypes';
+import { layoutChoices, type ImportSaveItem } from '../app/ImportTypes';
 import { builtInCatalog, builtInGroups, kinds, showImportedCatalog, type Group, type RecordItem } from '../data/catalog';
 import { isDay } from '../domain/timeline';
 import { parseState, type Saved } from './state';
@@ -26,7 +26,7 @@ function identifiers(item: ImportSaveItem) {
 
 function toRow(item: ImportSaveItem): Row {
   if (!item || !stringField(item.group) || !stringField(item.title) || !validDay(item.date) || !validDay(item.debut) ||
-      !kinds.includes(item.kind) || !['solid','texture','preserve'].includes(item.mode) ||
+      !kinds.includes(item.kind) || !layoutChoices.includes(item.mode) ||
       !validColor(item.color) || !validColor(item.ink) || !bitmap(item.poster) || !bitmap(item.cover)) {
     throw new Error('记录缺少有效的团名、日期、封面或背景，请检查导入内容。');
   }

@@ -1,5 +1,7 @@
 # 封面背景处理方式推荐实验
 
+[跳到 v0.27.0 四类 CNN 实验](#四类封面识别)。下方先保留 v0.26.0 三种布局推荐的训练和复现记录。
+
 用户导入原始封面后，模型输出纯色填充、纹理延展、保留原构图三个建议分数。团体名称、作品名和日期由档案馆保存。分类计算只读取封面像素。模型每次推理不会改变权重。
 
 ## 怎样得出标签
@@ -67,3 +69,31 @@ node --experimental-strip-types --test scripts/cover-classifier/parity.test.mjs
 - LeCun、Bottou、Bengio、Haffner（1998）阐述局部感受野、共享权重与基于梯度的图像识别。本实验借用了卷积设计原则，并针对封面边界特征重新设计输入。[Gradient Based Learning Applied to Document Recognition](https://bottou.org/papers/lecun-98h)
 - Kingma、Ba（2014）的 Adam 算法提供一阶、二阶矩估计和偏差修正，本实验据此实现 CPU 权重优化。[Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980)
 - NumPy 项目提供滑动窗口视图，用于提取卷积块和批量矩阵运算。[NumPy sliding_window_view](https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html)
+# 四类封面识别
+
+新版导入页用两层卷积 CNN 识别纯色背景、周期性纹理、不规则意象和风景。浏览器还检查八处边缘，多个边缘窗口一致时用像素证据判断纯色或周期。结果与推荐排版分别显示。四种排版都可以手动选择，确认后保存到本机。
+
+| 检测类别 | 推荐布局 |
+| --- | --- |
+| 纯色背景 | 纯色填充 |
+| 有规律的重复花纹 | 纹理延展 |
+| 规律不清晰的意象 | 柔和延展 |
+| 风景 | 保留原构图 |
+
+不规则意象标签包括非周期底材、复杂光影和拼贴。柔和延展从框选范围提取颜色变化，完整保留右侧原图。若意象贯穿整张封面，可选保留原构图。
+
+训练用 110 张原图，验证用 33 张。训练与验证采用 Wikimedia Commons 开放图片和现有档案封面，外部图片按署名分组，IVE 封面划入验证组。训练组单独做镜像和亮度增强。Python 以验证宏平均 F1 和交叉熵选中第 8 轮，验证集 25/33，宏平均 F1 0.753。
+
+十个新女团的 80 张封面用于浏览器留出检查。训练之前为 78 张建立单一参考标签，两张混合构图仅验证能显示预览。CNN 单独判对 28/78；网页的 CNN 与边缘判断组合判对 27/78，宏平均 F1 0.263。留出组按四类的正确数依次为 7/19、0/1、16/52、4/6。若全都猜成样本最多的不规则意象，正确数为 52/78，宏平均 F1 0.200。该留出集类别很不均衡。现有模型可用来探索四种布局，真实封面仍需逐条确认。
+
+网页的示例 ZIP 包含四条合成示例。用 Chromium 检查了四类预测、四个布局选项、柔和延展取样与保存流程。可用以下命令复查 Python 与 TypeScript 在相同 RGB 输入上的数值。
+
+~~~sh
+node --experimental-strip-types --test scripts/cover-classifier/parity.test.mjs
+~~~
+
+训练程序读取带 id、label、split 和 image 四列的 CSV，图片路径相对于 --image-root。依赖为 Python、NumPy、Pillow。运行以下命令可生成四类模型与训练评估。运行前可另设输出目录对照发布权重。
+
+~~~sh
+python scripts/cover-classifier/train-four.py 四类图片清单.csv --image-root 图片根目录 --output 重训输出目录
+~~~

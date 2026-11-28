@@ -1,4 +1,5 @@
 import { isDay } from '../domain/timeline.ts';
+import type { ImportMode } from '../app/ImportTypes.ts';
 import { artworkById } from './artwork.ts';
 import { blackpinkReleases, itzyReleases, seventeenReleases } from './group-releases.ts';
 import { earlyIlifeMembers, ilifeReleases } from './ilife-releases.ts';
@@ -87,7 +88,7 @@ export type RecordItem = {
   precision: 'day' | 'month' | 'year';
   members: string[]; description: string; region: string; artwork?: string;
   status: '已核验' | '待核验' | '演示数据' | '个人导入';
-  importedPoster?: { url: string; color: string; ink: string; mode: 'solid' | 'texture' | 'preserve' };
+  importedPoster?: { url: string; color: string; ink: string; mode: ImportMode };
   source?: { publisher: string; url: string; checkedAt: string };
 };
 

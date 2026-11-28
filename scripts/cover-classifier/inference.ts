@@ -1,4 +1,5 @@
 import exported from './model.json' with { type: 'json' };
+import materialModel from './four-model.json' with { type: 'json' };
 import { geometrySide, inspectRim, type RimEvidence } from './geometry.ts';
 
 export type CoverStrategy = 'solid' | 'texture' | 'preserve';
@@ -9,7 +10,7 @@ export type CoverPrediction = {
   source: RimEvidence;
 };
 
-const weights = exported.weights as Record<string, number[] | number[][]>;
+type Network = {mean: number[]; std: number[]; architecture: string; weights: Record<string, number[] | number[][]>};
 const side = exported.side;
 const labels: CoverStrategy[] = ['solid', 'texture', 'preserve'];
 
@@ -82,16 +83,16 @@ function describe(rgb: ArrayLike<number>) {
   return { features, maps };
 }
 
-function layer(name: string, values: number[]) {
-  const matrix = weights[name] as number[][];
-  const out = (weights[name + 'b'] as number[]).slice();
+function layer(network: Network, name: string, values: number[]) {
+  const matrix = network.weights[name] as number[][];
+  const out = (network.weights[name + 'b'] as number[]).slice();
   for (let i = 0; i < values.length; i++) {
     for (let j = 0; j < out.length; j++) out[j] += values[i] * matrix[i][j];
   }
   return name === 'out' ? out : out.map(v => Math.max(0, v));
 }
 
-function convolve(name: string, grid: number[][], width: number) {
+function convolve(network: Network, name: string, grid: number[][], width: number) {
   const next: number[][] = [];
   for (let y = 0; y <= width - 3; y += 2) {
     for (let x = 0; x <= width - 3; x += 2) {
@@ -99,28 +100,43 @@ function convolve(name: string, grid: number[][], width: number) {
       for (let dy = 0; dy < 3; dy++) {
         for (let dx = 0; dx < 3; dx++) patch.push(...grid[(y + dy) * width + x + dx]);
       }
-      next.push(layer(name, patch));
+      next.push(layer(network, name, patch));
     }
   }
   return next;
 }
 
-/** Pure prediction from 32 × 32 RGB bytes in row-major order. */
-export function classifyCoverPixels(rgb: ArrayLike<number>, rimPixels?: ArrayLike<number>): CoverPrediction {
+function scoresFor(network: Network, rgb: ArrayLike<number>) {
   const {features, maps} = describe(rgb);
-  const input = features.map((v, i) => Math.max(-5, Math.min(5, (v - exported.mean[i]) / exported.std[i])));
-  if (exported.architecture === 'cnn') {
-    input.push(...convolve('conv2', convolve('conv1', maps, 16), 7).flat());
+  const input = features.map((v, i) => Math.max(-5, Math.min(5, (v - network.mean[i]) / network.std[i])));
+  if (network.architecture === 'cnn') {
+    input.push(...convolve(network, 'conv2', convolve(network, 'conv1', maps, 16), 7).flat());
   }
-  const logits = layer('out', layer('dense2', layer('dense1', input)));
+  const logits = layer(network, 'out', layer(network, 'dense2', layer(network, 'dense1', input)));
   const max = Math.max(...logits);
   const exp = logits.map(v => Math.exp(v - max));
   const total = exp.reduce((sum, v) => sum + v, 0);
-  const [solid, texture, preserve] = exp.map(v => v / total);
+  return exp.map(v => v / total);
+}
+
+/** Pure prediction from 32 × 32 RGB bytes in row-major order. */
+export function classifyCoverPixels(rgb: ArrayLike<number>, rimPixels?: ArrayLike<number>): CoverPrediction {
+  const [solid, texture, preserve] = scoresFor(exported, rgb);
   const source = rimPixels ? inspectRim(rimPixels) : 'network';
-  const strategy = source === 'uniform-border' ? 'solid' : source === 'periodic-border' ? 'texture' : labels[logits.indexOf(max)];
+  const strategy = source === 'uniform-border' ? 'solid' : source === 'periodic-border' ? 'texture'
+    : labels[[solid, texture, preserve].indexOf(Math.max(solid, texture, preserve))];
   const scores = {solid, texture, preserve};
   return { strategy, scores, source, needsReview: source !== 'network' || exported.threshold >= 1 || scores[strategy] < exported.threshold };
+}
+
+const materials = ['solid', 'periodic', 'irregular', 'landscape'] as const;
+export type CoverMaterial = typeof materials[number];
+export function detectCoverMaterialPixels(rgb: ArrayLike<number>, rimPixels?: ArrayLike<number>) {
+  const scores = scoresFor(materialModel, rgb);
+  const best = scores.indexOf(Math.max(...scores));
+  const source = rimPixels ? inspectRim(rimPixels) : 'network';
+  const material = source === 'uniform-border' ? 'solid' : source === 'periodic-border' ? 'periodic' : materials[best];
+  return {material, source, scores};
 }
 
 function readSample(source: HTMLImageElement | HTMLCanvasElement, side: number) {
@@ -143,4 +159,8 @@ function readSample(source: HTMLImageElement | HTMLCanvasElement, side: number) 
 
 export function classifyCover(source: HTMLImageElement | HTMLCanvasElement): CoverPrediction {
   return classifyCoverPixels(readSample(source, side), readSample(source, geometrySide));
+}
+
+export function detectCoverMaterial(source: HTMLImageElement | HTMLCanvasElement) {
+  return detectCoverMaterialPixels(readSample(source, side), readSample(source, geometrySide));
 }
