@@ -2,6 +2,8 @@
 
 面向偶像爱好者的中文历史时间机和发行档案馆。支持 TWICE、SEVENTEEN、BLACKPINK、ITZY、iLiFE!、izna、IVE 和 aespa。各团体可从出道日启程，也可直接在档案馆浏览发行和公演记录。
 
+[在线打开 RE:DEBUT](https://re-debut-glass.aromatichatch8.chatgpt.site/) · [试用档案导入](https://re-debut-glass.aromatichatch8.chatgpt.site/#/import) · [下载与版本](https://github.com/ageeeeEEeee/RE-DEBUT/releases)
+
 ![RE:DEBUT 旅程首页](docs/journey.png)
 
 [字体方案对比](docs/font-comparison.jpg) · [默认排版规范](docs/design.md) · [专辑详情预览](docs/release-typography.jpg) · [移动端档案馆预览](docs/archive-mobile.png) · [安装 iPhone 主屏幕小组件](docs/IOS-WIDGET.md) · [开发与学习说明](docs/DEVELOPMENT.md)
@@ -30,6 +32,8 @@ pnpm preview
 在 Linux 环境首次安装 Playwright 时，可用 `pnpm exec playwright install --with-deps chromium` 安装系统依赖。可以用 `PLAYWRIGHT_CHROMIUM_EXECUTABLE` 指向已有的 Chromium 浏览器。GitHub Actions 运行同一组检查。
 
 ## 功能
+
+- **导入团体档案** — 在「档案馆」或「我的」打开「导入团体档案」。页面提供可直接试用的 ZIP 模板。模型根据每张封面推荐横版处理方式，确认后写入当前浏览器，可在历史日历和旅程中使用。导出的 JSON 备份包含自建档案和图片。[方法、实验与使用记录](docs/团体档案导入与封面分类实验.md)
 
 - **旅程** — 从页面顶部切换团体。各团体分别保存旅程、倍速、收藏和观看记录。可从出道或指定日期启程，随时暂停和恢复，并用历史日历查看已走过的发行。
 - **历史日历** — 默认显示所选团体截至当前历史日的活动，可点日期查看当天记录。

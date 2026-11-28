@@ -1,4 +1,4 @@
-import { group, catalog, earliestJourneyDate, findGroup } from '../data/catalog.ts';
+import { group, groups, catalog, earliestJourneyDate, findGroup, type Group, type RecordItem } from '../data/catalog.ts';
 import { dayNumber, isDay, speeds, type Journey, type Segment } from '../domain/timeline.ts';
 
 export type Mark = { watched: boolean; favorite: boolean; updatedAt: number };
@@ -15,10 +15,11 @@ const map = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const nonnegative = (value: unknown): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
-const knownIds = new Set(catalog.map(item => item.id));
+type CatalogContext = { groups: Group[]; catalog: RecordItem[] };
 
-export function parseState(serialized: string): Saved {
+export function parseState(serialized: string, context: CatalogContext = { groups, catalog }): Saved {
   const raw: unknown = JSON.parse(serialized);
+  const knownIds = new Set(context.catalog.map(item => item.id));
   if (!map(raw) || raw.version !== 1 || !map(raw.marks)) throw new Error('不支持的备份格式');
   const marks: Saved['marks'] = {};
   for (const [id, mark] of Object.entries(raw.marks)) {
@@ -26,14 +27,14 @@ export function parseState(serialized: string): Saved {
         typeof mark.favorite !== 'boolean' || !nonnegative(mark.updatedAt)) throw new Error('资料进度无效');
     marks[id] = { watched: mark.watched, favorite: mark.favorite, updatedAt: mark.updatedAt };
   }
-  const journey = raw.journey === null ? null : parseJourney(raw.journey);
-  const artist = findGroup(raw.groupId ?? journey?.groupId ?? group.id);
+  const journey = raw.journey === null ? null : parseJourney(raw.journey, context);
+  const artist = context.groups.find(entry => entry.id === (raw.groupId ?? journey?.groupId ?? group.id));
   if (!artist || (journey && journey.groupId !== artist.id)) throw new Error('团体无效');
   const otherJourneys: Saved['otherJourneys'] = {};
   if (raw.otherJourneys !== undefined) {
     if (!map(raw.otherJourneys)) throw new Error('旅程格式无效');
     for (const [id, value] of Object.entries(raw.otherJourneys)) {
-      const other = parseJourney(value);
+      const other = parseJourney(value, context);
       if (other.groupId !== id || id === artist.id) throw new Error('旅程团体无效');
       otherJourneys[id] = other;
     }
@@ -41,14 +42,14 @@ export function parseState(serialized: string): Saved {
   return { version: 1, groupId: artist.id, journey, otherJourneys, marks };
 }
 
-function parseJourney(journey: unknown): Journey {
+function parseJourney(journey: unknown, context: CatalogContext): Journey {
   if (!map(journey)) throw new Error('旅程格式无效');
-  const artist = findGroup(journey.groupId);
-  if (!artist || !isDay(journey.start) || journey.start < earliestJourneyDate(artist) ||
+  const artist = context.groups.find(entry => entry.id === journey.groupId);
+  if (!artist || !isDay(journey.start) || journey.start < earliestJourneyDate(artist, context.catalog) ||
       journey.start > '2099-12-31' || !Array.isArray(journey.segments) || !journey.segments.length) {
     throw new Error('旅程格式无效');
   }
-  const minOffset = dayNumber(earliestJourneyDate(artist)) - dayNumber(journey.start);
+  const minOffset = dayNumber(earliestJourneyDate(artist, context.catalog)) - dayNumber(journey.start);
   let lastAt = 0;
   let lastOffset = 0;
   const segments: Journey['segments'] = journey.segments.map((part: unknown, index) => {

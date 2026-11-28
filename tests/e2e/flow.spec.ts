@@ -1,6 +1,11 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { runInNewContext } from 'node:vm';
+
+async function chooseGroup(page: Page, label: string) {
+  await page.getByRole('combobox', { name: '切换团体' }).click();
+  await page.getByRole('option', { name: label, exact: true }).click();
+}
 
 test('mobile journey, archive, detail, favorites and saved progress', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
@@ -30,6 +35,8 @@ test('mobile journey, archive, detail, favorites and saved progress', async ({ p
   await page.getByRole('button', { name: '收藏', exact: true }).click();
   await page.getByRole('link', { name: '我的', exact: true }).click();
   await expect(page.getByRole('link', { name: 'The Feels', exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: '下载主安装包' })).toBeVisible();
+  await page.getByText('手动安装', { exact: true }).click();
   const widgetLink = page.getByRole('link', { name: '下载小组件脚本' });
   await expect(widgetLink).toBeVisible();
   const widget = await page.request.get(new URL((await widgetLink.getAttribute('href'))!, page.url()).href);
@@ -111,7 +118,7 @@ test('the journey shows its group mark and the calendar control expands around a
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: '历史日历' })).toBeVisible();
 
-  await page.getByRole('combobox', { name: '切换团体' }).selectOption('twice');
+  await chooseGroup(page, 'TWICE');
   await page.getByRole('link', { name: '返回旅程' }).click();
   await page.getByRole('button', { name: '开启旅程' }).click();
   const secondMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
@@ -157,7 +164,7 @@ test('archive cards expose journey actions without opening the record details', 
   await expect(page.getByLabel('历史起点')).toHaveValue('2021-10-01');
 
   await archive();
-  await page.getByRole('combobox', { name: '切换团体' }).selectOption('ilife');
+  await chooseGroup(page, 'iLiFE!');
   await findActions('iLiFE! 首场无观众公演');
   await page.getByRole('link', { name: 'iLiFE! 首场无观众公演', exact: true }).click();
   await page.getByRole('button', { name: '从这里开始' }).click();
@@ -250,7 +257,7 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   await page.getByRole('button', { name: '暂停' }).click();
   await page.getByRole('button', { name: '收藏 THE STORY BEGINS' }).click();
   const switcher = page.getByRole('combobox', { name: '切换团体' });
-  await switcher.selectOption('seventeen');
+  await chooseGroup(page, 'SEVENTEEN');
   await expect(page.getByRole('button', { name: /SEVENTEEN/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: '开启旅程' }).click();
   await expect(page.getByRole('heading', { name: '2015.05.26' })).toBeVisible();
@@ -258,15 +265,15 @@ test('group selection scopes the calendar, archive, and saved progress at phone 
   await expect(page.getByRole('button', { name: '2015 年 5 月 26 日 有收录事件' })).toHaveAttribute('aria-current', 'date');
   await expect(page.getByRole('link', { name: 'SEVENTEEN 正式出道' })).toBeVisible();
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
-  await expect(page.getByRole('link', { name: '17 CARAT' })).toBeVisible();
+  await expect(page.getByRole('link', { name: '17 CARAT', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'THE STORY BEGINS' })).toHaveCount(0);
-  await switcher.selectOption('blackpink');
-  await expect(page.getByRole('link', { name: 'SQUARE ONE' })).toBeVisible();
-  await switcher.selectOption('itzy');
-  await expect(page.getByRole('link', { name: 'IT’z Different' })).toBeVisible();
+  await chooseGroup(page, 'BLACKPINK');
+  await expect(page.getByRole('link', { name: 'SQUARE ONE', exact: true })).toBeVisible();
+  await chooseGroup(page, 'ITZY');
+  await expect(page.getByRole('link', { name: 'IT’z Different', exact: true })).toBeVisible();
   await page.reload();
-  await expect(switcher).toHaveValue('itzy');
-  await switcher.selectOption('twice');
+  await expect(switcher).toHaveText('ITZY');
+  await chooseGroup(page, 'TWICE');
   await page.getByRole('link', { name: '旅程', exact: true }).click();
   await expect(page.getByRole('button', { name: '7×' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: '恢复' })).toBeVisible();
@@ -282,7 +289,7 @@ test('izna starts at N/a and can jump to another release from its archive', asyn
   await page.getByRole('button', { name: '开启旅程' }).click();
   await expect(page.getByRole('heading', { name: '2024.11.25' })).toBeVisible();
   await expect(page.locator('.cover--original img.cover-original')).toHaveAttribute('src', /198704245831_Cover/);
-  await expect(page.locator('.journey-group-mark')).toBeVisible();
+  await expect(page.locator('.cover--journey .journey-group-mark')).toBeVisible();
   await page.getByRole('link', { name: '档案馆', exact: true }).click();
   await expect(page.getByRole('link', { name: 'SET THE TEMPO', exact: true })).toBeVisible();
   await page.getByRole('searchbox').fill('SIGN');
@@ -350,8 +357,7 @@ test('lettering, solid-background objects, and photos display the original cover
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 
-  const groups = page.getByRole('combobox', { name: '切换团体' });
-  await groups.selectOption('blackpink');
+  await chooseGroup(page, 'BLACKPINK');
   await expect(date).toHaveAccessibleName('2026.02.27');
   await expect(cover).toHaveCSS('background-color', 'rgb(0, 0, 0)');
   await expect(date).toHaveCSS('color', 'rgb(230, 159, 177)');
@@ -389,7 +395,7 @@ test('lettering, solid-background objects, and photos display the original cover
   );
   expect(coloredLines[0]).not.toBe(coloredLines[1]);
 
-  await groups.selectOption('ilife');
+  await chooseGroup(page, 'iLiFE!');
   await expect(date).toHaveAccessibleName('2020.07.19');
   await expect(original).toHaveCSS('filter', 'none');
 });

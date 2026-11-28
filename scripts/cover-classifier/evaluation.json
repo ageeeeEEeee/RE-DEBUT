@@ -1,0 +1,550 @@
+{
+  "seed": 3221,
+  "originals": 160,
+  "labels": [
+    "solid",
+    "texture",
+    "preserve"
+  ],
+  "splits": {
+    "train": {
+      "artists": [
+        "blackpink",
+        "ilife",
+        "ive",
+        "seventeen",
+        "twice"
+      ],
+      "counts": [
+        25,
+        28,
+        59
+      ]
+    },
+    "validation": {
+      "artists": [
+        "itzy",
+        "izna"
+      ],
+      "counts": [
+        6,
+        8,
+        10
+      ]
+    },
+    "test": {
+      "artists": [
+        "aespa"
+      ],
+      "counts": [
+        6,
+        6,
+        12
+      ]
+    }
+  },
+  "metrics": {
+    "rules": {
+      "train": {
+        "accuracy": 0.6696428571428571,
+        "macroF1": 0.6020740740740741,
+        "classF1": [
+          0.6666666666666666,
+          0.35555555555555557,
+          0.784
+        ],
+        "confusion": [
+          [
+            18,
+            2,
+            5
+          ],
+          [
+            8,
+            8,
+            12
+          ],
+          [
+            3,
+            7,
+            49
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4583333333333333,
+        "macroF1": 0.34949494949494947,
+        "classF1": [
+          0.2,
+          0.18181818181818182,
+          0.6666666666666666
+        ],
+        "confusion": [
+          [
+            1,
+            1,
+            4
+          ],
+          [
+            3,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            9
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.625,
+        "macroF1": 0.47509578544061304,
+        "classF1": [
+          0.6666666666666666,
+          0.0,
+          0.7586206896551724
+        ],
+        "confusion": [
+          [
+            4,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            0,
+            1,
+            11
+          ]
+        ]
+      }
+    },
+    "mlp": {
+      "train": {
+        "accuracy": 0.9910714285714286,
+        "macroF1": 0.9874034462269755,
+        "classF1": [
+          0.9803921568627451,
+          0.9818181818181818,
+          1.0
+        ],
+        "confusion": [
+          [
+            25,
+            0,
+            0
+          ],
+          [
+            1,
+            27,
+            0
+          ],
+          [
+            0,
+            0,
+            59
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.625,
+        "macroF1": 0.5938461538461538,
+        "classF1": [
+          0.6,
+          0.46153846153846156,
+          0.72
+        ],
+        "confusion": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            9
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.5833333333333334,
+        "macroF1": 0.4871794871794872,
+        "classF1": [
+          0.2857142857142857,
+          0.46153846153846156,
+          0.7142857142857143
+        ],
+        "confusion": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            2,
+            10
+          ]
+        ]
+      }
+    },
+    "cnn": {
+      "train": {
+        "accuracy": 0.7857142857142857,
+        "macroF1": 0.777309546219446,
+        "classF1": [
+          0.8275862068965517,
+          0.6774193548387096,
+          0.8269230769230769
+        ],
+        "confusion": [
+          [
+            24,
+            1,
+            0
+          ],
+          [
+            5,
+            21,
+            2
+          ],
+          [
+            4,
+            12,
+            43
+          ]
+        ]
+      },
+      "validation": {
+        "accuracy": 0.4583333333333333,
+        "macroF1": 0.4182206682206682,
+        "classF1": [
+          0.36363636363636365,
+          0.3076923076923077,
+          0.5833333333333334
+        ],
+        "confusion": [
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            3,
+            2,
+            3
+          ],
+          [
+            0,
+            3,
+            7
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.625,
+        "macroF1": 0.6214896214896215,
+        "classF1": [
+          0.7692307692307693,
+          0.42857142857142855,
+          0.6666666666666666
+        ],
+        "confusion": [
+          [
+            5,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            1
+          ],
+          [
+            0,
+            5,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "deployed": "mlp",
+  "selected_epochs": {
+    "mlp": 82,
+    "cnn": 4
+  },
+  "review_threshold": 1.0,
+  "validation_review_rule": "at least five accepted, at least 80% correct; else review all",
+  "test_auto_accept": {
+    "total": 24,
+    "accepted": 0,
+    "correct": 0
+  },
+  "unseen_artist_predictions": [
+    {
+      "id": "aespa-armageddon",
+      "expected": "texture",
+      "scores": [
+        1.9e-05,
+        0.99998,
+        1e-06
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-attitude",
+      "expected": "texture",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-better-things",
+      "expected": "preserve",
+      "scores": [
+        0.003778,
+        0.00041,
+        0.995812
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-black-mamba",
+      "expected": "texture",
+      "scores": [
+        0.047209,
+        0.952747,
+        4.5e-05
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-dirty-work",
+      "expected": "solid",
+      "scores": [
+        0.0,
+        0.996686,
+        0.003314
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-drama",
+      "expected": "solid",
+      "scores": [
+        0.26073,
+        0.739239,
+        3.1e-05
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-dreams-come-true",
+      "expected": "preserve",
+      "scores": [
+        1.1e-05,
+        0.437637,
+        0.562352
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-forever",
+      "expected": "preserve",
+      "scores": [
+        0.00083,
+        0.995645,
+        0.003525
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-girls",
+      "expected": "solid",
+      "scores": [
+        2.3e-05,
+        0.0,
+        0.999977
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-hot-mess",
+      "expected": "texture",
+      "scores": [
+        0.0,
+        0.021197,
+        0.978803
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-hyper-line-osaka",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-hyper-line-video",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-kiss-n-tell",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.998316,
+        0.001684
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-lemonade",
+      "expected": "texture",
+      "scores": [
+        4e-06,
+        0.644194,
+        0.355803
+      ],
+      "suggested": "texture"
+    },
+    {
+      "id": "aespa-lifes-too-short",
+      "expected": "texture",
+      "scores": [
+        3e-06,
+        0.034685,
+        0.965312
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-my-world",
+      "expected": "preserve",
+      "scores": [
+        8e-06,
+        1e-06,
+        0.999992
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-next-level",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-parallel-line-video",
+      "expected": "preserve",
+      "scores": [
+        0.43118,
+        0.0,
+        0.56882
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-rich-man",
+      "expected": "solid",
+      "scores": [
+        0.347844,
+        0.004198,
+        0.647958
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-savage",
+      "expected": "preserve",
+      "scores": [
+        0.02356,
+        0.0,
+        0.97644
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-supernova",
+      "expected": "solid",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-welcome-to-my-world",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    },
+    {
+      "id": "aespa-whiplash",
+      "expected": "solid",
+      "scores": [
+        0.883535,
+        0.072015,
+        0.044451
+      ],
+      "suggested": "solid"
+    },
+    {
+      "id": "aespa-zoom-zoom",
+      "expected": "preserve",
+      "scores": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "suggested": "preserve"
+    }
+  ],
+  "python_cpu_ms": {
+    "median": 0.01649999967412441,
+    "repeats": 60,
+    "includes": "standardization and neural forward pass only",
+    "platform": "AMD64",
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  }
+}

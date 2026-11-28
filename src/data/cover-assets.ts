@@ -2,6 +2,8 @@ import { catalog } from './catalog.ts';
 import { coverPatterns } from './cover-designs.ts';
 
 const originals = import.meta.glob<string>('../assets/bundled-covers/*.jpg', { eager: true, import: 'default', query: '?url' });
+const archiveSleeves = import.meta.glob<string>('../widget/artwork/offline-covers/*.jpg', { eager: true, import: 'default', query: '?url' });
+export const archiveSleeve = (id: string) => archiveSleeves['../widget/artwork/offline-covers/' + id + '.jpg'];
 const patterns = import.meta.glob<string>('../assets/cover-patterns/*.{jpg,png}', { eager: true, import: 'default', query: '?url' });
 const extensions = import.meta.glob<string>('../assets/journey-extensions/*.webp', { eager: true, import: 'default', query: '?url' });
 

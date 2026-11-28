@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f9">
+  <meta property="og:title" content="LEMONADE · aespa">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="thumbnail.jpg">
+  <title>LEMONADE · aespa | RE:DEBUT</title>
+  <style>
+    @font-face{font-family:MambaShare;src:url("mamba-share.woff2") format("woff2");font-display:swap}
+    :root {
+      color-scheme:light dark;
+      --canvas:#f7f7f9;--ink:#1d1d1f;--secondary:#53535b;--line:rgba(60,60,67,.18);
+      --skin:rgba(255,255,255,.53);--field:rgba(255,255,255,.44);--solid:#f4f4f6;
+      --accent:#b82044;--tint:#a42c48;--rim:inset 0 1px 0 rgba(255,255,255,.66),inset 0 -1px 0 rgba(0,0,0,.04);
+      --blur:blur(17px) saturate(1.13);
+    }
+    @media(prefers-color-scheme:dark) {
+      :root{--canvas:#161618;--ink:#f5f5f7;--secondary:#b8b8be;--line:rgba(235,235,245,.17);
+        --skin:rgba(49,49,54,.59);--field:rgba(20,20,22,.43);--solid:#303034;
+        --accent:#ff839a;--tint:#bc3353;--rim:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.14)}
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;color:var(--ink);background:var(--canvas);
+      font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+    main{width:min(calc(100% - 40px),494px);margin:auto;padding-bottom:44px}
+    header,footer,.meta,.listen{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    header{position:sticky;top:0;z-index:2;min-height:58px;padding-block:12px;border-bottom:1px solid var(--line);
+      background:var(--skin);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+      box-shadow:-20px 0 var(--canvas),20px 0 var(--canvas);font-size:13px;color:var(--secondary)}
+    .brand{color:var(--ink);font-size:17px;font-weight:750;letter-spacing:-.04em}
+    a{color:inherit;text-underline-offset:4px}
+    :is(a,button,input,summary,textarea):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    #preview,#poster{margin:26px 0;scroll-margin-top:66px}
+    #poster{display:none}
+    #poster:target{display:block}
+    main:has(#poster:target) #preview{display:none}
+    .card,.poster{
+      position:relative;isolation:isolate;overflow:hidden;text-decoration:none;background:#20221c;color:#fafaf8;
+      border:1px solid rgba(0,0,0,.13);border-radius:15px;box-shadow:0 3px 15px rgba(0,0,0,.09)
+    }
+    .card{display:grid;grid-template-columns:30% minmax(0,1fr) auto;align-items:center;column-gap:clamp(10px,3vw,18px)}
+    .card .cover{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+    .artwork-bed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 48%;z-index:-2}
+    .card::before,.poster::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+      background:rgba(16,17,15,.73);-webkit-backdrop-filter:blur(19px) saturate(.83);backdrop-filter:blur(19px) saturate(.83)}
+    .card strong,.card small{display:block}
+    .card strong,.card small,h1,.artist,.release time,.lines{
+      font-family:MambaShare,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+      font-weight:400;font-style:normal;font-synthesis:none}
+    .card strong{font-size:clamp(21px,6vw,32px);line-height:1.2}
+    .card small{margin-top:2px;font-size:24px;line-height:1.18}
+    .play{position:relative;display:grid;place-items:center;margin-right:clamp(10px,3.2vw,18px);
+      width:36px;height:36px;border-radius:50%;border:1px solid #fff5;background:#ffffff12;box-shadow:inset 0 1px 0 #fff3;
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .2s ease,background-color .2s ease}
+    .play::after{content:"";width:0;height:0;margin-left:2px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #fff}
+    @media(hover:hover){.card:hover .play{transform:scale(1.06);background:#ffffff2e}}
+    .card:active .play{transform:scale(.96)}
+    .poster{display:block}
+    .art{position:relative}
+    .art img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+    h1{position:absolute;left:4%;bottom:2%;margin:0;color:#142000;
+      font-size:clamp(41px,12vw,72px);line-height:1.1;filter:drop-shadow(0 1px 2px rgba(18,26,5,.7))}
+    .meta{padding:14px 19px 12px;align-items:flex-end}
+    .artist{font-size:32px;line-height:1.1}
+    .release{text-align:right;font-size:11px;line-height:1.5;letter-spacing:.035em}
+    .listen{padding:15px 19px;color:#fff;font-size:14px;font-weight:600;border-top:1px solid #ffffff32}
+    .arrow{font-size:19px;line-height:1}
+    .lines:not(:empty){display:grid;gap:4px;margin:0;padding:13px 17px;border-top:1px solid #ffffff32;
+      overflow-wrap:anywhere;line-height:1.48;font-size:17px}
+    .card .lines{grid-column:1/-1}
+    footer{margin-top:12px;font-size:12px;color:var(--secondary);flex-wrap:wrap}
+    footer a{color:var(--accent)}
+    .editor{margin:26px 0 0;padding:0 16px;overflow:hidden;border:1px solid var(--line);border-radius:13px;
+      background:var(--skin);box-shadow:var(--rim);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-size:14px}
+    summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;cursor:pointer;list-style:none;font-weight:650}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"";width:8px;height:8px;border:solid var(--secondary);border-width:0 1.5px 1.5px 0;
+      transform:rotate(45deg);transition:transform .23s ease}
+    .editor[open] summary::after{transform:rotate(225deg)}
+    .editor[open] summary{border-bottom:1px solid var(--line)}
+    .editor::details-content{interpolate-size:allow-keywords;block-size:0;overflow:hidden;opacity:0;
+      transition:block-size .26s ease,opacity .16s,content-visibility .26s allow-discrete}
+    .editor[open]::details-content{block-size:auto;opacity:1}
+    .editor label{display:block;margin:12px 0 6px;overflow-wrap:anywhere;color:var(--secondary)}
+    .editor textarea{display:block;resize:vertical;min-height:78px;width:100%;margin-bottom:12px;padding:10px 12px;
+      border:1px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink);font:inherit;box-shadow:var(--rim)}
+    .editor textarea::placeholder{color:var(--secondary)}
+    .editor .choice{margin:0;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+    .choice input{margin:0 8px 0 0;accent-color:var(--tint)}
+    .editor p{color:var(--secondary);font-size:13px}
+    .editor button{cursor:pointer;min-height:39px;margin:0 0 16px;padding:6px 15px;color:#fff;background:var(--tint);
+      border:1px solid transparent;border-radius:9px;font-family:inherit;font-size:14px;font-weight:600}
+    .editor button:disabled{background:var(--field);color:var(--secondary);border-color:var(--line);cursor:default}
+    @media(max-width:350px){main{width:calc(100% - 24px)}.play{width:32px;height:32px}.card small{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){.editor::details-content,summary::after,.play{transition:none}.card:hover .play,.card:active .play{transform:none}}
+    @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+      .card::before,.poster::before{background:#20221c;backdrop-filter:none;-webkit-backdrop-filter:none}
+      header,.editor{background:var(--solid);backdrop-filter:none;-webkit-backdrop-filter:none}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header><span class="brand">RE:DEBUT</span><span>音乐分享</span></header>
+  <section id="preview" aria-label="LEMONADE 音乐分享卡片">
+    <a class="card" href="https://music.apple.com/us/album/lemonade-the-2nd-album/1893742002" aria-label="在 Apple Music 打开 aespa《LEMONADE》专辑">
+      <img class="artwork-bed" src="cover.jpg" alt="" aria-hidden="true"><img class="cover" src="cover.jpg" width="140" height="140" alt="">
+      <span><strong lang="en">LEMONADE</strong><small lang="en">aespa</small></span>
+      <span class="play" aria-hidden="true"></span>
+      <span class="lines" data-lines></span>
+    </a>
+    <footer><span>点卡片，在 Apple Music 打开</span><a href="#poster">查看完整海报</a></footer>
+    <details class="editor" open>
+      <summary>选择卡片歌词</summary>
+      <label for="verse-input">粘贴你可使用的歌词或原创文字，每行一句。</label>
+      <textarea id="verse-input" rows="3" placeholder="在这里粘贴候选句"></textarea>
+      <div id="choices" role="group" aria-label="选择两至三句歌词"></div>
+      <p id="count" role="status"></p>
+      <button id="save" type="button" disabled>保存选句卡片（HTML）</button>
+    </details>
+  </section>
+  <section id="poster" aria-label="专辑海报">
+    <a class="poster" href="https://music.apple.com/us/album/lemonade-the-2nd-album/1893742002" aria-label="在 Apple Music 打开 aespa《LEMONADE》专辑">
+      <img class="artwork-bed" src="cover.jpg" alt="" aria-hidden="true"><div class="art"><img src="cover.jpg" width="430" height="430" style="height:auto" alt="青绿色柠檬切片与气泡的专辑封面"><h1 lang="en">LEMONADE</h1></div>
+      <div class="meta"><span class="artist">aespa</span><div class="release">THE 2ND ALBUM<br><time datetime="2026-05-29">2026.05.29</time></div></div>
+      <div class="lines" data-lines></div>
+      <div class="listen">轻点海报，在 Apple Music 打开<span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+    <footer><a href="#preview">查看分享卡片</a><span>Apple Music 美国商店</span></footer>
+  </section>
+</main>
+<script>
+  const input = document.querySelector('#verse-input');
+  const choices = document.querySelector('#choices');
+  const save = document.querySelector('#save');
+  const count = document.querySelector('#count');
+  const editor = document.querySelector('.editor');
+  const selected = new Set();
+  const source = () => [...new Set(input.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean))];
+  function render() {
+    const lines = source().filter(line => selected.has(line));
+    choices.querySelectorAll('input').forEach(box => {
+      box.disabled = !box.checked && lines.length >= 3;
+    });
+    for (const target of document.querySelectorAll('[data-lines]')) {
+      target.replaceChildren(...lines.map(line => {
+        const span = document.createElement('span');
+        span.textContent = line;
+        return span;
+      }));
+    }
+    count.textContent = '已选 ' + lines.length + ' 句，可选择 2 至 3 句。';
+    save.disabled = lines.length < 2;
+  }
+  function rebuild() {
+    const candidates = source();
+    for (const line of selected) if (!candidates.includes(line)) selected.delete(line);
+    choices.replaceChildren(...candidates.map(line => {
+      const label = document.createElement('label');
+      const box = document.createElement('input');
+      label.className = 'choice';
+      box.type = 'checkbox';
+      box.checked = selected.has(line);
+      box.onchange = () => {
+        if (box.checked) selected.add(line); else selected.delete(line);
+        render();
+      };
+      label.append(box, document.createTextNode(line));
+      return label;
+    }));
+    render();
+  }
+  input.addEventListener('input', rebuild);
+  const stored = document.querySelector('meta[name="card-lines"]');
+  if (stored) {
+    const initial = JSON.parse(stored.content);
+    input.value = initial.join('\n');
+    initial.forEach(line => selected.add(line));
+    editor.open = false;
+  }
+  rebuild();
+
+  async function embed(url) {
+    if (url.startsWith('data:')) return url;
+    const response = await fetch(url);
+    if (!response.ok) throw Error('素材读取失败');
+    const file = await response.blob();
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+  save.addEventListener('click', async () => {
+    const lines = source().filter(line => selected.has(line));
+    if (lines.length < 2 || lines.length > 3) return;
+    try {
+      const copy = document.documentElement.cloneNode(true);
+      copy.querySelector('#choices').replaceChildren();
+      copy.querySelector('#verse-input').textContent = '';
+      const meta = copy.querySelector('meta[name="card-lines"]') || document.createElement('meta');
+      meta.name = 'card-lines';
+      meta.content = JSON.stringify(lines);
+      copy.querySelector('head').append(meta);
+      const images = copy.querySelectorAll('img,meta[property="og:image"]');
+      await Promise.all([...images].map(async el => {
+        const key = el.tagName === 'IMG' ? 'src' : 'content';
+        el.setAttribute(key, await embed(el.getAttribute(key)));
+      }));
+      const css = copy.querySelector('style');
+      const font = css.textContent.match(/src:url\("([^"]+)"\)/)[1];
+      css.textContent = css.textContent.replace(font, await embed(font));
+      const url = URL.createObjectURL(new Blob(['<!doctype html>\n', copy.outerHTML], {type:'text/html;charset=utf-8'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'aespa-LEMONADE-我的歌词卡片.html';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      count.textContent = '保存失败，请从本机预览地址或独立 HTML 中重试。';
+    }
+  });
+</script>
+</body>
+</html>

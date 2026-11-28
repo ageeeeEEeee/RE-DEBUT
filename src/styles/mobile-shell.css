@@ -1,0 +1,123 @@
+@media (max-width: 690px) {
+  :root, :root[data-history-theme="artwork"] {
+    --accent: #b91643;
+    --accent-dark: #981037;
+    --ink: #171719;
+    --muted: #606067;
+    --focus: #b91643;
+    --mobile-gutter: clamp(16px, 5vw, 24px);
+    --mobile-title-size: clamp(2rem, 8.6vw, 2.625rem);
+    --mobile-grouped: #f3f3f6;
+    --mobile-line: rgb(60 60 67 / 16%);
+    scroll-padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+
+  /* Keep the masthead light. Artwork shows through the floating tab bar. */
+  .top {
+    padding-top: env(safe-area-inset-top);
+    border: 0;
+  }
+  .top::before { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .top-inner {
+    min-height: 56px;
+    gap: 8px;
+    padding-inline: max(var(--mobile-gutter), env(safe-area-inset-left)) max(var(--mobile-gutter), env(safe-area-inset-right));
+  }
+  .top .brand { min-height: 44px; gap: 7px; font-size: 1rem; letter-spacing: -.04em; }
+  .top .brand-icon {
+    width: 26px; height: 26px; border-radius: 9px;
+    background: var(--accent); color: white;
+  }
+  .top .brand-icon svg { width: 18px; height: 18px; }
+  .group-switch .glass-select { width: 132px; }
+  .group-switch .glass-shell { border-radius: 23px; background: rgb(246 246 248 / 82%); }
+  .group-switch .glass-select[data-open=true] .glass-shell { border-radius: 20px; background: rgb(250 250 252 / 86%); }
+  .group-switch .glass-trigger { gap: 6px; padding-inline: 13px 10px; font-size: .86rem; }
+  .group-switch .glass-trigger svg:last-child { width: 13px; color: var(--muted); }
+  .glass-list [role=option] { min-height: 44px; }
+
+  #main-content {
+    padding: 9px max(var(--mobile-gutter), env(safe-area-inset-right)) 32px max(var(--mobile-gutter), env(safe-area-inset-left));
+  }
+  #main-content + footer {
+    padding-block: 24px calc(90px + env(safe-area-inset-bottom));
+    font-size: .72rem;
+  }
+  .top .nav.optical-rail {
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    width: min(286px, calc(100% - 40px));
+    padding: 4px;
+    border: 1px solid rgb(70 70 80 / 15%);
+    border-radius: 32px;
+    background: rgb(251 251 253 / 76%);
+    -webkit-backdrop-filter: saturate(145%) blur(20px);
+    backdrop-filter: saturate(145%) blur(20px);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 95%), 0 3px 16px rgb(30 25 35 / 13%);
+  }
+  .top .nav .rail-glass {
+    border-radius: 25px;
+    background: rgb(76 69 84 / 9%);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 75%);
+  }
+  .top .nav a {
+    min-height: 46px;
+    gap: 2px;
+    padding: 4px 2px;
+    color: #404047;
+    font-size: .69rem;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+  .top .nav a svg { width: 20px; height: 20px; stroke-width: 1.9; }
+  .top .nav a.active { color: var(--accent-dark); font-weight: 720; }
+  .top .nav a.active svg { stroke-width: 2.35; }
+  /* Sample the moving lens only while it travels; resting labels stay sharp. */
+  .optical-rail:not([data-travelling]) .rail-plane { filter: none !important; }
+
+  .back { color: var(--accent); gap: 3px; margin-bottom: 4px; }
+  #main-content > h1, .type-page-heading h1 { font-size: var(--mobile-title-size); line-height: 1.16; }
+  .calendar-layout { gap: 26px; margin-top: 13px; }
+  .calendar-layout .panel.calendar {
+    padding: 14px 8px;
+    border: 0;
+    border-radius: 20px;
+    box-shadow: none;
+    background: var(--mobile-grouped);
+  }
+  .calendar-head h2 { font-size: 1.2rem; }
+  .calendar-head .icon-button, .calendar .calendar-today {
+    border: 0; background: transparent; color: var(--accent); box-shadow: none;
+  }
+  .calendar .calendar-today { margin: 0; }
+  .calendar-grid { gap: 1px; }
+  .calendar-grid .metadata { color: var(--muted); font-size: .76rem; }
+  .calendar-grid button {
+    min-height: 44px;
+    border: 1px solid transparent; background: transparent; box-shadow: none;
+    border-radius: 12px; font-size: .9rem;
+  }
+  .calendar-grid button[aria-current=date] { border-color: var(--accent); }
+  .calendar-grid button[aria-pressed=true] { background: var(--accent); color: white; }
+  .calendar-grid button[aria-pressed=true] i { background: white; }
+  .calendar-layout .record { border-radius: 12px; box-shadow: none; }
+  .type-page .type-apply { background: var(--mobile-grouped); border-radius: 16px; }
+  .type-page .type-choice { border-radius: 17px; }
+  .notice { font-size: .9rem; background: var(--mobile-grouped); border-color: var(--mobile-line); }
+  :is(.search input,.field input) { font-size: max(1rem,16px); }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (max-width: 690px) {
+    .top .nav.optical-rail, .group-switch .glass-select .glass-shell { background: #f9f9fb; }
+  }
+}
+@media (max-width: 690px) and (prefers-reduced-transparency: reduce),
+       (max-width: 690px) and (prefers-contrast: more) {
+  .top .nav.optical-rail, .group-switch .glass-select .glass-shell {
+    background: #f8f8fa; -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .top .nav .rail-glass { background: #e5e5e9; }
+}
+@media (max-width: 690px) and (forced-colors: active) {
+  .top .nav a.active, .calendar-grid button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

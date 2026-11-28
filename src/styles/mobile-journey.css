@@ -1,0 +1,190 @@
+.journey-mobile-title,
+.journey-feature-title {
+  display: none;
+}
+
+/* Imported posters carry the confirmed full composition across screen sizes. */
+.journey-poster .cover.cover--imported {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.16;
+  grid-template-columns: minmax(0, .42fr) minmax(0, .58fr);
+}
+.cover--imported .cover-panorama img { object-fit: fill; }
+.cover--imported .date-heading time { color: var(--cover-ink); font-weight: 650; }
+.import-entry { margin: 0 0 1rem; }
+
+@media (max-width: 690px) {
+  .journey-mobile-title {
+    display: block;
+    margin: 0 0 16px;
+    color: var(--ink);
+    font: 760 var(--mobile-title-size, 2.2rem)/1.1 var(--body-font);
+    letter-spacing: -.045em;
+  }
+
+  .journey-mobile-title + .journey-poster {
+    isolation: isolate;
+    overflow: hidden;
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 22px;
+    background-color: var(--cover-background);
+    box-shadow: 0 4px 14px rgb(17 15 27 / 9%);
+  }
+  .journey-poster .cover--solid {
+    /* Keep the sleeve and its matching extension at exactly the same scale. */
+    --art-height: min(370px, calc(100cqw * .60 / var(--art-ratio)));
+    height: var(--art-height);
+    border: 0;
+    border-radius: 0;
+    padding: 14px 0 10px 15px;
+    gap: 5px;
+  }
+  .journey-poster .cover--solid[data-wide-art] {
+    --art-height: min(345px, calc(100cqw * .55 / var(--art-ratio)));
+    padding-block: 7px 5px;
+  }
+  .journey-poster .cover--solid > .kicker {
+    grid-column: 1 / -1;
+    align-self: start;
+    font-size: .66rem;
+    line-height: 1.35;
+    letter-spacing: .005em;
+    padding: 4px 8px;
+  }
+  .journey-poster .cover--solid[data-date-cover="aespa-black-mamba"] > .cover-content {
+    padding-inline-start: 0;
+  }
+  .journey-poster .journey-poster-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 10px;
+    align-items: center;
+    align-self: stretch;
+    margin: 0;
+    padding: 12px 15px 13px;
+    color: var(--cover-ink);
+    background: var(--cover-background);
+    border-top: 1px solid color-mix(in srgb, var(--cover-ink) 14%, transparent);
+  }
+  .journey-poster-tools .journey-feature-title {
+    display: block;
+    grid-column: 1;
+    font-family: var(--body-font);
+    font-size: clamp(1.28rem, 5.8vw, 1.75rem);
+    font-weight: 730;
+    line-height: 1.15;
+    letter-spacing: -.032em;
+    overflow-wrap: anywhere;
+  }
+  .journey-poster-tools :is(p, .muted) {
+    grid-column: 1;
+    color: var(--cover-ink);
+    font-size: .78rem;
+    line-height: 1.45;
+  }
+  .journey-poster-tools .cover-calendar {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin: 0;
+    border-radius: 50px;
+    --calendar-size: 44px;
+  }
+  .journey-mobile-title + .cover:not(.cover--solid) {
+    border-radius: 22px;
+  }
+  .journey-mobile-title + .cover:not(.cover--original,.cover--journey) .cover-visual {
+    height: clamp(135px, 40vw, 225px);
+  }
+  .journey-mobile-title + .cover:not(.cover--original,.cover--journey) .cover-content {
+    padding: 16px 18px 20px;
+  }
+  .journey-start .group-options {
+    gap: 0;
+  }
+  .journey-start .group-option {
+    gap: 12px;
+    padding: 10px 2px;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .journey-start .group-option .record-icon,
+  .journey-events .record-icon {
+    width: 54px;
+    height: 54px;
+    border: 0;
+    border-radius: 9px;
+  }
+  .journey-start .group-option[aria-pressed=true] strong { color: var(--accent); }
+  .journey-start .start-row { gap: 8px; }
+  .journey-start .start-row .actions { margin-block: 0; }
+  #main-content .controls[aria-label="旅程控制"] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 6px 0;
+    min-height: 48px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .controls[aria-label="旅程控制"] > div:first-child {
+    color: var(--muted);
+    font-size: .84rem;
+  }
+  .controls[aria-label="旅程控制"] > div:first-child svg { display: none; }
+  .controls .segmented {
+    padding: 2px;
+    border: 0;
+    background: var(--mobile-grouped, #f3f3f6);
+    box-shadow: none;
+  }
+  .controls .segmented button {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: .875rem;
+  }
+  .controls .secondary {
+    min-height: 44px;
+    padding-inline: 10px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .journey-events {
+    margin-top: 15px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .journey-events .section-title { margin-bottom: 8px; }
+  .journey-events .section-title h2,
+  .journey-start .section-title h2 {
+    font-size: 1.42rem;
+    font-weight: 720;
+    letter-spacing: -.025em;
+  }
+  .journey-events .records { gap: 0; }
+  .journey-events .record {
+    padding: 9px 0;
+    gap: 11px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .journey-events .record-copy { display: flex; flex-direction: column; }
+  .journey-events .record-title { order: -1; padding-top: 0; line-height: 1.25; }
+  .journey-events .metadata { font-size: .78rem; }
+  .journey-events .record .icon-button {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}

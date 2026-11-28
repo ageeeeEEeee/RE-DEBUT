@@ -1,0 +1,203 @@
+@media (max-width: 690px) {
+  .page-heading.archive-heading:has(+ .filters) { margin: 0 0 16px; }
+  .archive-heading :is(.kicker, p) { display: none; }
+  .page-heading.archive-heading:has(+ .filters) h1 {
+    font-size: var(--mobile-title-size, 2.25rem);
+    font-weight: 760;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+  }
+  .archive-heading + .filters.panel {
+    padding: 0;
+    border: 0;
+    gap: 0 8px;
+    background: transparent;
+  }
+  .filters.panel .search {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 11px;
+    gap: 6px;
+    background: var(--mobile-grouped, #f3f3f6);
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none;
+    color: var(--muted);
+  }
+  .filters .search input { min-width: 0; font-size: 1rem; }
+  .filters .filter-toggle.secondary {
+    min-height: 44px;
+    color: var(--accent);
+    background: var(--mobile-grouped, #f3f3f6);
+    border: 0;
+    box-shadow: none;
+    border-radius: 14px;
+  }
+  .filters .filter-toggle[aria-expanded="true"] { background: var(--accent); color: #fff; }
+  .archive-results.section { margin-top: 18px; }
+  .archive-results .section-title { align-items: center; gap: 4px; margin-bottom: 8px; }
+  .archive-results .section-title h2 { font-size: 1.22rem; gap: 6px; }
+  .archive-results .count {
+    color: var(--muted);
+    font-size: .86rem;
+    font-weight: 550;
+    padding: 0;
+    background: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .archive-results .section-title > .glass-select { width: 99px; }
+  .archive-results .glass-select[data-open="false"] .glass-shell {
+    background: transparent;
+    box-shadow: none;
+    border-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .archive-results .glass-select .glass-trigger {
+    color: var(--accent);
+    padding: 0 6px;
+    font-size: .84rem;
+  }
+  .archive-results .glass-list [role="option"],
+  .filters .glass-list [role="option"],
+  .archive-results .text-button { min-height: 44px; }
+  .archive-records { gap: 22px 14px; }
+  .archive-records .record { gap: 4px; }
+  .archive-records .record .sleeve-link { border-radius: 12px; }
+  .archive-records .record-copy { gap: 1px; }
+  .archive-records .record-copy .record-title {
+    padding: 4px 0 0;
+    line-height: 1.25;
+    font-size: 1rem;
+    font-weight: 680;
+  }
+  .archive-records .record-copy .record-meta { line-height: 1.45; font-size: .78rem; }
+  .archive-records .record-copy .record-meta:last-child { display: none; }
+  .archive-records .record > .icon-button {
+    width: 44px;
+    height: 44px;
+    margin: 2px;
+    /* The clear outside edge counts toward the tap area. */
+    border: 6px solid transparent;
+    background: rgb(250 250 252 / 88%) padding-box;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .archive-records .record-travel-actions { display: flex; gap: 2px 8px; }
+  .archive-records .record-travel-actions button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    box-shadow: none;
+  }
+  .archive-records .record-travel-actions .secondary { color: var(--muted); }
+  .archive-records .record-travel-actions button:active { text-decoration: underline; }
+
+  /* The first illustrated record in an unfiltered catalogue opens the shelf. */
+  .archive-records[data-lead] > .record:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px 16px;
+    padding: clamp(13px, 4vw, 20px);
+    border-radius: 21px;
+    background: #212127;
+    background: color-mix(in srgb, var(--archive-lead-color) 35%, #212127);
+    color: #fff;
+  }
+  .archive-records[data-lead] > .record:first-child .sleeve-link {
+    box-shadow: 0 4px 14px rgb(0 0 0 / 16%);
+    border: 1px solid rgb(255 255 255 / 14%);
+  }
+  .archive-records[data-lead] > .record:first-child .record-copy {
+    grid-area: 1 / 2;
+    gap: 5px;
+    align-content: center;
+  }
+  .archive-records[data-lead] > .record:first-child .record-title {
+    color: #fff;
+    font-size: clamp(1.2rem, 5.8vw, 1.8rem);
+    line-height: 1.11;
+    letter-spacing: -.025em;
+  }
+  .archive-records[data-lead] > .record:first-child .record-meta { color: #fff; }
+  .archive-records[data-lead] > .record:first-child .checked { color: inherit; }
+  .archive-records[data-lead] > .record:first-child .record-meta:last-child { display: flex; font-size: .74rem; }
+  .archive-records[data-lead] > .record:first-child .record-travel-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .archive-records[data-lead] > .record:first-child .record-travel-actions button {
+    font-size: .88rem;
+    border-radius: 12px;
+  }
+  .archive-records[data-lead] > .record:first-child .record-travel-actions .primary { background: white; color: #202025; }
+  .archive-records[data-lead] > .record:first-child .record-travel-actions .secondary { background: rgb(0 0 0 / 25%); color: white; border: 1px solid rgb(255 255 255 / 40%); }
+  .archive-records[data-lead] > .record:first-child .record-travel-actions svg { display: block; }
+
+  .back:has(+ .release) { margin-bottom: 8px; color: var(--accent); }
+  .release .release-overview {
+    padding: 0;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+  }
+  .release .release-cover.record-icon {
+    width: min(71vw, 310px);
+    margin: 2px auto 0;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    box-shadow: 0 5px 19px rgb(15 15 21 / 12%);
+  }
+  .release .release-intro {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .release .release-intro h1 {
+    order: -1;
+    align-self: center;
+    max-width: 28ch;
+    font-size: clamp(1.45rem, 6.3vw, 2rem);
+    line-height: 1.18;
+  }
+  .release .release-kind { justify-content: center; margin: 4px 0 0; color: var(--accent); }
+  .release .release-kind svg { display: none; }
+  .release .release-date { margin-top: 4px; color: var(--muted); font-size: .85rem; }
+  .release .release-description { align-self: center; margin-top: 14px; font-size: .95rem; }
+  .release .actions { justify-content: center; gap: 8px; margin-top: 14px; }
+  .release .actions[role="group"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .release .actions[role="group"] button { min-height: 44px; padding-inline: 8px; border-radius: 12px; }
+  .release .actions:not([role]) :is(button, a) {
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--mobile-grouped, #f3f3f6);
+    color: var(--accent);
+    box-shadow: none;
+  }
+  .release .release-intro > .metadata { margin-top: 8px; }
+  .release .release-facts {
+    margin-top: 22px;
+    padding: 18px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .release-facts .section-title { align-items: center; }
+}

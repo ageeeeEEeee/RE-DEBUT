@@ -1,0 +1,20 @@
+/* The glass and its displacement field move together; the option text stays
+   in document flow, selectable by assistive technology and keyboard. */
+.optics-stage,.optics-ink {position:relative}
+.optics-stage {isolation:isolate}
+.optics-definitions {position:absolute;pointer-events:none;overflow:hidden}
+.optics-lens {
+  position:absolute;left:0;right:0;top:0;height:0;
+  border-radius:14px;
+  background:rgb(255 255 255 / .42);
+  border:1px solid rgb(255 255 255 / .64);
+  box-shadow:inset 0 -1px 1px rgb(50 53 60 / .10),inset 0 1px 1px white,0 2px 5px rgb(18 21 32 / .10);
+  pointer-events:none;
+}
+.glass-select .optics-ink [role=option]:is([data-active=true],:hover,[aria-selected=true]) {
+  background:transparent;box-shadow:none
+}
+.glass-select[data-open=true] .optics-lens {will-change:transform}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  .optics-lens {background:var(--surface-tint);border:1px solid currentColor;box-shadow:none}
+}

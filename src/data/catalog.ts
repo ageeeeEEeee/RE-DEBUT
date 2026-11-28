@@ -23,6 +23,7 @@ const ive = { id: 'ive', name: 'IVE', debut: '2021-12-01', region: '韩国', typ
 const aespa = { id: 'aespa', name: 'aespa', debut: '2020-11-17', region: '韩国', type: '女子组合',
   members: ['KARINA', 'GISELLE', 'WINTER', 'NINGNING'] };
 export const groups = [group, seventeen, blackpink, itzy, ilife, izna, ive, aespa];
+export const builtInGroups = groups.slice();
 export type Group = typeof group;
 export const findGroup = (id: unknown) => groups.find(entry => entry.id === id);
 export const kinds = ['专辑', '单曲', '影像', '活动'] as const;
@@ -85,7 +86,8 @@ export type RecordItem = {
   id: string; groupId: string; title: string; titleLanguage: string; date: string; kind: Kind;
   precision: 'day' | 'month' | 'year';
   members: string[]; description: string; region: string; artwork?: string;
-  status: '已核验' | '待核验' | '演示数据';
+  status: '已核验' | '待核验' | '演示数据' | '个人导入';
+  importedPoster?: { url: string; color: string; ink: string; mode: 'solid' | 'texture' | 'preserve' };
   source?: { publisher: string; url: string; checkedAt: string };
 };
 
@@ -136,6 +138,13 @@ export const catalog: RecordItem[] = [
   })
 ].sort((a, b) => a.date.localeCompare(b.date));
 
+export const builtInCatalog = catalog.slice();
+export function showImportedCatalog(artists: Group[], items: RecordItem[]) {
+  groups.splice(0, groups.length, ...builtInGroups, ...artists);
+  catalog.splice(0, catalog.length, ...builtInCatalog, ...items);
+  catalog.sort((a, b) => a.date.localeCompare(b.date));
+}
+
 export const groupCatalog = (groupId: string) => catalog.filter(item => item.groupId === groupId);
 export const latestIllustratedRecord = (items: RecordItem[]) => items.filter(item => item.artwork).at(-1);
 
@@ -176,7 +185,7 @@ export function validateCatalog(items: RecordItem[]) {
 export const eventsBetween = (start: string, end: string, groupId = group.id) =>
   groupCatalog(groupId).filter(item => item.precision === 'day' && item.date >= start && item.date <= end);
 
-export function earliestJourneyDate(artist: Group) {
-  const earliest = groupCatalog(artist.id).find(item => item.precision === 'day')?.date;
+export function earliestJourneyDate(artist: Group, items = catalog) {
+  const earliest = items.find(item => item.groupId === artist.id && item.precision === 'day')?.date;
   return earliest && earliest < artist.debut ? earliest : artist.debut;
 }
