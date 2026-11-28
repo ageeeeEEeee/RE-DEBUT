@@ -14,7 +14,7 @@ test('template → reviewed modes and sample → dated PNG → saved personal ar
     buffer: await readFile((await sample.path())!) });
   await page.getByRole('button', { name: '读取文件' }).click();
   await expect(page.getByRole('heading', { name: 'First Light' })).toBeVisible();
-  await expect(page.locator('.import-material')).toHaveText('封面识别 · 纯色背景');
+  await expect(page.locator('.import-material strong')).toHaveText('纯色背景');
   await expect(page.locator('.import-record-head')).toContainText('系统建议 · 纯色填充');
   await expect(page.getByRole('group', { name: '海报方案' }).getByRole('button')).toHaveCount(4);
   await expect(page.getByRole('button', { name: '保存到我的档案' })).toBeDisabled();
@@ -23,7 +23,10 @@ test('template → reviewed modes and sample → dated PNG → saved personal ar
   const preview = page.locator('.import-poster canvas');
   await expect(preview).toHaveAttribute('aria-label', /2025-06-01/);
   await page.getByRole('button', { name: '确认此条' }).click();
-  await expect(page.locator('.import-material')).toHaveText('封面识别 · 有规律的重复花纹');
+  await expect(page.locator('.import-material strong')).toHaveText('有规律的重复花纹');
+  if (await page.locator('.import-review').isVisible()) {
+    await expect(page.getByRole('button', {name:'保留原构图',exact:true})).toHaveAttribute('aria-pressed','true');
+  }
   await page.getByRole('button', { name: '纹理延展', exact: true }).click();
   await expect(page.getByText('已手动选择 · 纹理延展')).toBeVisible();
   await expect(page.locator('.import-reason')).toHaveCount(0);

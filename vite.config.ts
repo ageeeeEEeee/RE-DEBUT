@@ -12,6 +12,10 @@ export default defineConfig({
       directoryIndex: null,
       navigateFallback: null,
       runtimeCaching: [{
+        urlPattern: /\/assets\/(?:mobilenet-cover|ort-wasm-simd-threaded)-[\w-]+\.(?:onnx|wasm|mjs)$/,
+        handler: 'CacheFirst',
+        options: { cacheName: 'cover-vision-model', expiration: { maxEntries: 4 } }
+      }, {
         urlPattern: ({ request }) => request.mode === 'navigate',
         handler: 'NetworkOnly',
         options: {

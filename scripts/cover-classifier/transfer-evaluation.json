@@ -1,0 +1,798 @@
+{
+  "labels": [
+    "solid",
+    "periodic",
+    "irregular",
+    "landscape",
+    "mixed"
+  ],
+  "trainOriginals": 255,
+  "trainAugmentations": 368,
+  "valOriginals": 57,
+  "chosen": {
+    "featuresScale": 0,
+    "penalty": 0.012,
+    "classWeightExponent": 0.7,
+    "geometryPolicy": 1,
+    "temperature": 0.25,
+    "reviewMargin": 0.04,
+    "reviewScore": 0.62
+  },
+  "oldValidationFour": {
+    "accuracy": 0.6470588235294118,
+    "macroF1": 0.6373521011831905,
+    "perClass": [
+      [
+        10,
+        18
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        14,
+        21
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "matrix": [
+      [
+        10,
+        2,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "total": 51,
+    "correct": 33
+  },
+  "newValidationFour": {
+    "accuracy": 0.7254901960784313,
+    "macroF1": 0.7679539295392954,
+    "perClass": [
+      [
+        13,
+        18
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        14,
+        21
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "matrix": [
+      [
+        13,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        2,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        5,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "total": 51,
+    "correct": 37
+  },
+  "oldHoldoutFour": {
+    "accuracy": 0.5833333333333334,
+    "macroF1": 0.5250512645249488,
+    "perClass": [
+      [
+        9,
+        11
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "matrix": [
+      [
+        9,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        3,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "total": 36,
+    "correct": 21
+  },
+  "newHoldoutFour": {
+    "accuracy": 0.75,
+    "macroF1": 0.7576010945576164,
+    "perClass": [
+      [
+        10,
+        11
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "total": 36,
+    "correct": 27
+  },
+  "newHoldoutIncludingMixed": {
+    "accuracy": 0.7727272727272727,
+    "macroF1": 0.7528452224104398,
+    "perClass": [
+      [
+        10,
+        11
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "matrix": [
+      [
+        10,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        4,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        7
+      ]
+    ],
+    "total": 44,
+    "correct": 34
+  },
+  "validationRecommendations": {
+    "scoresAboveThreshold": 29,
+    "correct": 23,
+    "total": 57
+  },
+  "holdoutRecommendations": {
+    "scoresAboveThreshold": 18,
+    "correct": 14,
+    "total": 44
+  },
+  "holdoutDetail": [
+    {
+      "id": "world:1441133180",
+      "title": "The Beatles (The White Album)",
+      "artist": "The Beatles",
+      "source": "https://music.apple.com/us/album/1441133180",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:663097964",
+      "title": "AM",
+      "artist": "Arctic Monkeys",
+      "source": "https://music.apple.com/us/album/663097964",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:830083942",
+      "title": "Computer World (Remastered)",
+      "artist": "Kraftwerk",
+      "source": "https://music.apple.com/us/album/830083942",
+      "expected": "solid",
+      "old": "periodic",
+      "new": "solid",
+      "needsReview": true
+    },
+    {
+      "id": "world:726154713",
+      "title": "Autobahn (Remastered)",
+      "artist": "Kraftwerk",
+      "source": "https://music.apple.com/us/album/726154713",
+      "expected": "solid",
+      "old": "irregular",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:1324299566",
+      "title": "Pop 2",
+      "artist": "Charli xcx",
+      "source": "https://music.apple.com/us/album/1324299566",
+      "expected": "mixed",
+      "old": "solid",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1485064413",
+      "title": "Elwan",
+      "artist": "Tinariwen",
+      "source": "https://music.apple.com/us/album/1485064413",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:586243128",
+      "title": "Imidiwan: Companions",
+      "artist": "Tinariwen",
+      "source": "https://music.apple.com/us/album/586243128",
+      "expected": "landscape",
+      "old": "irregular",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1440825369",
+      "title": "Lonerism",
+      "artist": "Tame Impala",
+      "source": "https://music.apple.com/us/album/1440825369",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:1439752048",
+      "title": "InnerSpeaker",
+      "artist": "Tame Impala",
+      "source": "https://music.apple.com/us/album/1439752048",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": false
+    },
+    {
+      "id": "world:509665145",
+      "title": "Bloom",
+      "artist": "Beach House",
+      "source": "https://music.apple.com/us/album/509665145",
+      "expected": "periodic",
+      "old": "periodic",
+      "new": "periodic",
+      "needsReview": true
+    },
+    {
+      "id": "world:1353635536",
+      "title": "7",
+      "artist": "Beach House",
+      "source": "https://music.apple.com/us/album/1353635536",
+      "expected": "mixed",
+      "old": "irregular",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1850810462",
+      "title": "xx",
+      "artist": "The xx",
+      "source": "https://music.apple.com/us/album/1850810462",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:1451077320",
+      "title": "Kiasmos",
+      "artist": "Kiasmos",
+      "source": "https://music.apple.com/us/album/1451077320",
+      "expected": "irregular",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": false
+    },
+    {
+      "id": "world:79577274",
+      "title": "Music for 18 Musicians",
+      "artist": "Steve Reich Ensemble",
+      "source": "https://music.apple.com/us/album/79577274",
+      "expected": "irregular",
+      "old": "landscape",
+      "new": "irregular",
+      "needsReview": false
+    },
+    {
+      "id": "world:372100016",
+      "title": "Disintegration (2010 Remaster)",
+      "artist": "The Cure",
+      "source": "https://music.apple.com/us/album/372100016",
+      "expected": "irregular",
+      "old": "irregular",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:1230517312",
+      "title": "Dots and Loops",
+      "artist": "Stereolab",
+      "source": "https://music.apple.com/us/album/1230517312",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": true
+    },
+    {
+      "id": "world:425059566",
+      "title": "Helplessness Blues",
+      "artist": "Fleet Foxes",
+      "source": "https://music.apple.com/us/album/425059566",
+      "expected": "mixed",
+      "old": "irregular",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1531283696",
+      "title": "Shore",
+      "artist": "Fleet Foxes",
+      "source": "https://music.apple.com/us/album/1531283696",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": false
+    },
+    {
+      "id": "world:1714304663",
+      "title": "Windswept Adan",
+      "artist": "Ichiko Aoba",
+      "source": "https://music.apple.com/us/album/1714304663",
+      "expected": "landscape",
+      "old": "irregular",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:1653379088",
+      "title": "Mustt Mustt (Real World Gold)",
+      "artist": "Nusrat Fateh Ali Khan",
+      "source": "https://music.apple.com/us/album/1653379088",
+      "expected": "irregular",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": false
+    },
+    {
+      "id": "world:1440838039",
+      "title": "Currents",
+      "artist": "Tame Impala",
+      "source": "https://music.apple.com/us/album/1440838039",
+      "expected": "periodic",
+      "old": "irregular",
+      "new": "irregular",
+      "needsReview": false
+    },
+    {
+      "id": "world:1478904411",
+      "title": "Surrender (20th Anniversary Edition)",
+      "artist": "The Chemical Brothers",
+      "source": "https://music.apple.com/us/album/1478904411",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:20002817",
+      "title": "Egypt",
+      "artist": "Youssou N'Dour",
+      "source": "https://music.apple.com/us/album/20002817",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:1722093835",
+      "title": "海闊天空",
+      "artist": "Beyond",
+      "source": "https://music.apple.com/us/album/1722093835",
+      "expected": "solid",
+      "old": "solid",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1721450027",
+      "title": "七里香",
+      "artist": "Jay Chou",
+      "source": "https://music.apple.com/us/album/1721450027",
+      "expected": "mixed",
+      "old": "landscape",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1721459212",
+      "title": "杰倫",
+      "artist": "Jay Chou",
+      "source": "https://music.apple.com/us/album/1721459212",
+      "expected": "mixed",
+      "old": "irregular",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1531704818",
+      "title": "Isles",
+      "artist": "Bicep",
+      "source": "https://music.apple.com/us/album/1531704818",
+      "expected": "irregular",
+      "old": "periodic",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1122775993",
+      "title": "A Rush of Blood to the Head",
+      "artist": "Coldplay",
+      "source": "https://music.apple.com/us/album/1122775993",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": true
+    },
+    {
+      "id": "world:1739079974",
+      "title": "BRAT",
+      "artist": "Charli xcx",
+      "source": "https://music.apple.com/us/album/1739079974",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": false
+    },
+    {
+      "id": "world:1471003849",
+      "title": "Emperor Tomato Ketchup (Expanded Edition)",
+      "artist": "Stereolab",
+      "source": "https://music.apple.com/us/album/1471003849",
+      "expected": "periodic",
+      "old": "irregular",
+      "new": "solid",
+      "needsReview": true
+    },
+    {
+      "id": "world:300683110",
+      "title": "Merriweather Post Pavilion",
+      "artist": "Animal Collective",
+      "source": "https://music.apple.com/us/album/300683110",
+      "expected": "periodic",
+      "old": "irregular",
+      "new": "periodic",
+      "needsReview": false
+    },
+    {
+      "id": "world:613184430",
+      "title": "Modern Vampires of the City",
+      "artist": "Vampire Weekend",
+      "source": "https://music.apple.com/us/album/613184430",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:1507014129",
+      "title": "async",
+      "artist": "Ryuichi Sakamoto",
+      "source": "https://music.apple.com/us/album/1507014129",
+      "expected": "mixed",
+      "old": "landscape",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1653999635",
+      "title": "12",
+      "artist": "Ryuichi Sakamoto",
+      "source": "https://music.apple.com/us/album/1653999635",
+      "expected": "solid",
+      "old": "solid",
+      "new": "solid",
+      "needsReview": true
+    },
+    {
+      "id": "world:1818632149",
+      "title": "Tassili (Deluxe Edition)",
+      "artist": "Tinariwen",
+      "source": "https://music.apple.com/us/album/1818632149",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": true
+    },
+    {
+      "id": "world:1671219194",
+      "title": "Amatssou",
+      "artist": "Tinariwen",
+      "source": "https://music.apple.com/us/album/1671219194",
+      "expected": "landscape",
+      "old": "landscape",
+      "new": "landscape",
+      "needsReview": false
+    },
+    {
+      "id": "world:1472730148",
+      "title": "Yearning for the Infinite",
+      "artist": "Max Cooper",
+      "source": "https://music.apple.com/us/album/1472730148",
+      "expected": "irregular",
+      "old": "irregular",
+      "new": "irregular",
+      "needsReview": true
+    },
+    {
+      "id": "world:80291470",
+      "title": "Nite Versions",
+      "artist": "Soulwax",
+      "source": "https://music.apple.com/us/album/80291470",
+      "expected": "periodic",
+      "old": "irregular",
+      "new": "periodic",
+      "needsReview": false
+    },
+    {
+      "id": "world:1818675627",
+      "title": "Unpatterns",
+      "artist": "Simian Mobile Disco",
+      "source": "https://music.apple.com/us/album/1818675627",
+      "expected": "periodic",
+      "old": "solid",
+      "new": "periodic",
+      "needsReview": false
+    },
+    {
+      "id": "world:1769166684",
+      "title": "On Being",
+      "artist": "Max Cooper",
+      "source": "https://music.apple.com/us/album/1769166684",
+      "expected": "mixed",
+      "old": "solid",
+      "new": "irregular",
+      "needsReview": true
+    },
+    {
+      "id": "world:251668883",
+      "title": "Iaora Tahiti",
+      "artist": "Mouse On Mars",
+      "source": "https://music.apple.com/us/album/251668883",
+      "expected": "irregular",
+      "old": "landscape",
+      "new": "irregular",
+      "needsReview": false
+    },
+    {
+      "id": "world:1382756757",
+      "title": "You Can't Beat Tomorrow",
+      "artist": "The Howling Hex",
+      "source": "https://music.apple.com/us/album/1382756757",
+      "expected": "irregular",
+      "old": "irregular",
+      "new": "irregular",
+      "needsReview": true
+    },
+    {
+      "id": "world:1222085461",
+      "title": "Hex: Or Printing in the Infernal Method",
+      "artist": "Earth",
+      "source": "https://music.apple.com/us/album/1222085461",
+      "expected": "mixed",
+      "old": "landscape",
+      "new": "mixed",
+      "needsReview": true
+    },
+    {
+      "id": "world:1645236674",
+      "title": "Very (2018 Remaster)",
+      "artist": "Pet Shop Boys",
+      "source": "https://music.apple.com/us/album/1645236674",
+      "expected": "periodic",
+      "old": "irregular",
+      "new": "solid",
+      "needsReview": false
+    }
+  ]
+}

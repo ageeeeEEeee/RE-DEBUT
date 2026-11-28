@@ -1,0 +1,481 @@
+{
+  "protocol": "Chromium v0.28.0 same ZIP, same display pipeline; legacy branch verified by blocking ONNX weights",
+  "previous": {
+    "perClass": [
+      [
+        9,
+        11
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        10
+      ]
+    ],
+    "clearCorrect": 21,
+    "clearTotal": 36,
+    "confusion": [
+      [
+        9,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "macroF1": 0.536096256684492,
+    "preferredKept": 0
+  },
+  "current": {
+    "perClass": [
+      [
+        11,
+        11
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        9,
+        10
+      ]
+    ],
+    "clearCorrect": 28,
+    "clearTotal": 36,
+    "confusion": [
+      [
+        11,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "macroF1": 0.779340224992399,
+    "preferredKept": 7,
+    "confidentCorrect": 16,
+    "confidentTotal": 18
+  },
+  "records": [
+    {
+      "id": "world:1441133180",
+      "title": "The Beatles (The White Album)",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:663097964",
+      "title": "AM",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:830083942",
+      "title": "Computer World (Remastered)",
+      "expected": "solid",
+      "material": "solid",
+      "review": true,
+      "legacy": "periodic"
+    },
+    {
+      "id": "world:726154713",
+      "title": "Autobahn (Remastered)",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1324299566",
+      "title": "Pop 2",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1485064413",
+      "title": "Elwan",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:586243128",
+      "title": "Imidiwan: Companions",
+      "expected": "landscape",
+      "material": "mixed",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1440825369",
+      "title": "Lonerism",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1439752048",
+      "title": "InnerSpeaker",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:509665145",
+      "title": "Bloom",
+      "expected": "periodic",
+      "material": "periodic",
+      "review": true,
+      "legacy": "periodic"
+    },
+    {
+      "id": "world:1353635536",
+      "title": "7",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1850810462",
+      "title": "xx",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1451077320",
+      "title": "Kiasmos",
+      "expected": "irregular",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:79577274",
+      "title": "Music for 18 Musicians",
+      "expected": "irregular",
+      "material": "irregular",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:372100016",
+      "title": "Disintegration (2010 Remaster)",
+      "expected": "irregular",
+      "material": "landscape",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1230517312",
+      "title": "Dots and Loops",
+      "expected": "solid",
+      "material": "solid",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:425059566",
+      "title": "Helplessness Blues",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1531283696",
+      "title": "Shore",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1714304663",
+      "title": "Windswept Adan",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1653379088",
+      "title": "Mustt Mustt (Real World Gold)",
+      "expected": "irregular",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1440838039",
+      "title": "Currents",
+      "expected": "periodic",
+      "material": "irregular",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1478904411",
+      "title": "Surrender (20th Anniversary Edition)",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:20002817",
+      "title": "Egypt",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1722093835",
+      "title": "海闊天空",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1721450027",
+      "title": "七里香",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1721459212",
+      "title": "杰倫",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1531704818",
+      "title": "Isles",
+      "expected": "irregular",
+      "material": "mixed",
+      "review": true,
+      "legacy": "periodic"
+    },
+    {
+      "id": "world:1122775993",
+      "title": "A Rush of Blood to the Head",
+      "expected": "solid",
+      "material": "solid",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1739079974",
+      "title": "BRAT",
+      "expected": "solid",
+      "material": "solid",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1471003849",
+      "title": "Emperor Tomato Ketchup (Expanded Edition)",
+      "expected": "periodic",
+      "material": "mixed",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:300683110",
+      "title": "Merriweather Post Pavilion",
+      "expected": "periodic",
+      "material": "periodic",
+      "review": false,
+      "legacy": "periodic"
+    },
+    {
+      "id": "world:613184430",
+      "title": "Modern Vampires of the City",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1507014129",
+      "title": "async",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1653999635",
+      "title": "12",
+      "expected": "solid",
+      "material": "solid",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1818632149",
+      "title": "Tassili (Deluxe Edition)",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1671219194",
+      "title": "Amatssou",
+      "expected": "landscape",
+      "material": "landscape",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1472730148",
+      "title": "Yearning for the Infinite",
+      "expected": "irregular",
+      "material": "irregular",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:80291470",
+      "title": "Nite Versions",
+      "expected": "periodic",
+      "material": "periodic",
+      "review": false,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1818675627",
+      "title": "Unpatterns",
+      "expected": "periodic",
+      "material": "periodic",
+      "review": false,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:1769166684",
+      "title": "On Being",
+      "expected": "mixed",
+      "material": "irregular",
+      "review": true,
+      "legacy": "solid"
+    },
+    {
+      "id": "world:251668883",
+      "title": "Iaora Tahiti",
+      "expected": "irregular",
+      "material": "irregular",
+      "review": false,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1382756757",
+      "title": "You Can't Beat Tomorrow",
+      "expected": "irregular",
+      "material": "irregular",
+      "review": true,
+      "legacy": "irregular"
+    },
+    {
+      "id": "world:1222085461",
+      "title": "Hex: Or Printing in the Infernal Method",
+      "expected": "mixed",
+      "material": "mixed",
+      "review": true,
+      "legacy": "landscape"
+    },
+    {
+      "id": "world:1645236674",
+      "title": "Very (2018 Remaster)",
+      "expected": "periodic",
+      "material": "solid",
+      "review": true,
+      "legacy": "irregular"
+    }
+  ]
+}

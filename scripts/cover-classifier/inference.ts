@@ -139,7 +139,7 @@ export function detectCoverMaterialPixels(rgb: ArrayLike<number>, rimPixels?: Ar
   return {material, source, scores};
 }
 
-function readSample(source: HTMLImageElement | HTMLCanvasElement, side: number) {
+export function readSample(source: HTMLImageElement | HTMLCanvasElement, side: number) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = side;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowDownToLine, ArrowLeft, Check, CheckCheck, FileArchive, Pipette } from 'lucide-react';
 import { classifyCover } from './coverClassifier.ts';
-import type { CoverMaterial } from '../../scripts/cover-classifier/inference';
 import { readImportFiles } from './ImportManifest.ts';
 import { addPosterDate, canvasBlob, colorAt, decodeCover, initialSample, renderImportPoster } from './ImportPoster.ts';
 import type { PosterSetup, Sample } from './ImportPoster.ts';
@@ -12,14 +11,15 @@ import '../styles/import.css';
 type Draft = PosterSetup & { meta: ImportMetadata; cover: Blob; approved: boolean; edited?: boolean;
   recommendation: Awaited<ReturnType<typeof classifyCover>> | null };
 const labels: Record<ImportMode, string> = { solid: '纯色填充', texture: '纹理延展', soft: '柔和延展', preserve: '保留原构图' };
-const materials: Record<CoverMaterial, string> = {
-  solid: '纯色背景', periodic: '有规律的重复花纹', irregular: '规律不清晰的意象', landscape: '风景',
+const materials: Record<NonNullable<Draft['recommendation']>['material'], string> = {
+  solid: '纯色背景', periodic: '有规律的重复花纹', irregular: '规律不清晰的意象', landscape: '风景', mixed:'混合构图',
 };
 const descriptions: Record<ImportMode, string> = {
   solid: '沿用封面底色，留出日期位置。', texture: '沿取样区的方向和间距续接花纹。',
   soft: '从选区提取颜色过渡，适合无法反复拼接的底材。', preserve: '完整显示封面，适合风景和主体占满的画面。',
 };
-const reasons = { network: '卷积神经网络', 'uniform-border': '多处边缘同色', 'periodic-border': '多处边缘周期一致' };
+const reasons = { network: '轻量 CNN', 'uniform-border': '多处边缘同色', 'periodic-border': '多处边缘周期一致',
+  transfer:'整图特征与局部边缘' };
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 type Props = { onSave: (records: ImportSaveItem[]) => Promise<void>; onClose: () => void };
 
@@ -148,7 +148,9 @@ export function CoverImport({ onSave, onClose }: Props) {
         try {
           const canvas = await decodeCover(cover, 320);
           const recommendation = await classifyCover(canvas).catch(() => null);
-          next.push({ meta, cover, approved: false, recommendation, mode: recommendation?.mode ?? 'preserve', ...initialSample(canvas) });
+          const initial = initialSample(canvas);
+          next.push({ meta, cover, approved: false, recommendation, mode: recommendation?.mode ?? 'preserve',
+            color: initial.color, sample: recommendation?.sample ?? initial.sample });
         } catch (e) { throw Error(meta.filename + '：' + message(e)); }
       }
       if (active.current) { setDrafts(next); setSelected(0); setSaved(false); }
@@ -214,7 +216,8 @@ export function CoverImport({ onSave, onClose }: Props) {
         </nav>
         <section className="import-panel import-record"><div className="import-record-head"><p>{current.meta.group} · {current.meta.kind} · {current.meta.date}</p>
           <h2>{current.meta.title}</h2>{current.recommendation && <p className="import-material">
-            封面识别 · <strong>{materials[current.recommendation.material]}</strong></p>}
+            封面识别 · <strong>{materials[current.recommendation.material]}</strong>
+            {current.recommendation.uncertain && <span className="import-review"> · 待复核</span>}</p>}
           <p>{current.edited ? '已手动选择 · ' + labels[current.mode]
             : current.recommendation ? <>系统建议 · {labels[current.recommendation.mode]}
               <span className="import-reason">（{reasons[current.recommendation.source]}）</span></> : '暂时没有系统建议，请手动选择海报方案。'}</p></div>
