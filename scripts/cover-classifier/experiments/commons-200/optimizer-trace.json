@@ -1,0 +1,147 @@
+[
+  {
+    "step": 1,
+    "validationMacroF1": 0.36227071473750794,
+    "trainCrossEntropy": 1.5908190276156768
+  },
+  {
+    "step": 10,
+    "validationMacroF1": 0.603601807549176,
+    "trainCrossEntropy": 1.4998986798158767
+  },
+  {
+    "step": 20,
+    "validationMacroF1": 0.5667013167013167,
+    "trainCrossEntropy": 1.4392015294963194
+  },
+  {
+    "step": 30,
+    "validationMacroF1": 0.5673943173943174,
+    "trainCrossEntropy": 1.3928443168927884
+  },
+  {
+    "step": 40,
+    "validationMacroF1": 0.61003861003861,
+    "trainCrossEntropy": 1.355887368342548
+  },
+  {
+    "step": 50,
+    "validationMacroF1": 0.61003861003861,
+    "trainCrossEntropy": 1.3259417849682804
+  },
+  {
+    "step": 60,
+    "validationMacroF1": 0.6584352209352209,
+    "trainCrossEntropy": 1.3014131233333204
+  },
+  {
+    "step": 70,
+    "validationMacroF1": 0.6643992732228026,
+    "trainCrossEntropy": 1.2811501211534557
+  },
+  {
+    "step": 80,
+    "validationMacroF1": 0.6801587301587302,
+    "trainCrossEntropy": 1.2642945665930936
+  },
+  {
+    "step": 90,
+    "validationMacroF1": 0.6801587301587302,
+    "trainCrossEntropy": 1.2501926649841977
+  },
+  {
+    "step": 100,
+    "validationMacroF1": 0.6801587301587302,
+    "trainCrossEntropy": 1.2383374835619694
+  },
+  {
+    "step": 110,
+    "validationMacroF1": 0.7116331381037264,
+    "trainCrossEntropy": 1.228330101131072
+  },
+  {
+    "step": 120,
+    "validationMacroF1": 0.7116331381037264,
+    "trainCrossEntropy": 1.2198526563427565
+  },
+  {
+    "step": 130,
+    "validationMacroF1": 0.7116331381037264,
+    "trainCrossEntropy": 1.212649195483705
+  },
+  {
+    "step": 140,
+    "validationMacroF1": 0.7143308080808081,
+    "trainCrossEntropy": 1.2065117646870436
+  },
+  {
+    "step": 150,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.203338946507609
+  },
+  {
+    "step": 160,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.2004442374660178
+  },
+  {
+    "step": 170,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.1978013903832199
+  },
+  {
+    "step": 180,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.1953868961991745
+  },
+  {
+    "step": 190,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.193179650182933
+  },
+  {
+    "step": 200,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.191160673652567
+  },
+  {
+    "step": 210,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.189312874507888
+  },
+  {
+    "step": 220,
+    "validationMacroF1": 0.6953914141414141,
+    "trainCrossEntropy": 1.1876208389330376
+  },
+  {
+    "step": 230,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.1860706492803155
+  },
+  {
+    "step": 240,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.1846497242865224
+  },
+  {
+    "step": 250,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.183346678473586
+  },
+  {
+    "step": 260,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.182151198104702
+  },
+  {
+    "step": 270,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.181053931480816
+  },
+  {
+    "step": 280,
+    "validationMacroF1": 0.6897824397824398,
+    "trainCrossEntropy": 1.1800463917002315
+  }
+]

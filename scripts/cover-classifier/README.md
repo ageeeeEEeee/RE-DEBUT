@@ -115,3 +115,5 @@ v0.28.0 使用 [Torchvision MobileNetV3 Small 的预训练权重](https://docs.p
 上表使用 Chromium 导入界面逐条读出结果，宏平均 F1 从 0.536 提升至 0.779。另外的 8 张混合封面有 7 张标记为混合并推荐保留。44 张中有 18 张通过复核阈值，其中 16 张类别与参考一致。还比较了 MobileNetV3 Large 和大小模型组合。组合模型的验证宏平均 F1 为 0.803，在 Python 留出组判对 26/36，小模型为 27/36。本版采用约 3.7 MB 的小模型编码器。[浏览器逐张复测](browser-evaluation.json) · [Python 训练与对照](transfer-evaluation.json)
 
 页面把「识别结果」「推荐排版」分开显示。混合构图和低置信结果先预览保留原构图，四种手动排版按钮仍可选。WebAssembly 或新版模型暂时无法载入时由轻量 CNN 给出预览建议。
+
+[加入 200 张 Commons 封面的独立实验](experiments/commons-200/)记录了来源、可复训特征、候选模型与浏览器逐张结果。网站当前使用上文的 v0.28.0 权重。

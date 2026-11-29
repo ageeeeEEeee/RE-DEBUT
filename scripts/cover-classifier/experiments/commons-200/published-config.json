@@ -1,0 +1,11 @@
+{
+  "chosen": {
+    "featuresScale": 0,
+    "penalty": 0.012,
+    "classWeightExponent": 0.7,
+    "geometryPolicy": 1,
+    "temperature": 0.25,
+    "reviewMargin": 0.04,
+    "reviewScore": 0.62
+  }
+}
