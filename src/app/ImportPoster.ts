@@ -149,8 +149,21 @@ function extendEdgeRepeat(ctx: CanvasRenderingContext2D, source: HTMLCanvasEleme
   // color near the join so a narrow printed paper margin can stay visible.
   const paper = canvasOf(1, source.height);
   const paperCtx = paper.getContext('2d')!;
-  paperCtx.imageSmoothingQuality = 'high';
-  paperCtx.drawImage(source, source.width * .64, 0, source.width * .32, source.height, 0, 0, 1, paper.height);
+  // Sample each row separately so width reduction cannot blur thin lines
+  // across adjacent rows. A median also ignores isolated marks on the paper.
+  const stripLeft = Math.floor(source.width * .64);
+  const stripWidth = Math.max(1, Math.floor(source.width * .32));
+  const strip = source.getContext('2d')!.getImageData(stripLeft, 0, stripWidth, source.height).data;
+  const columns = [.02, .24, .49, .75, .94].map(fraction => Math.floor(fraction * stripWidth));
+  const rows = paperCtx.createImageData(1, source.height);
+  for (let y = 0; y < source.height; y++) {
+    for (let channel = 0; channel < 3; channel++) {
+      const values = columns.map(x => strip[(y * stripWidth + x) * 4 + channel]);
+      rows.data[y * 4 + channel] = values.sort((a, b) => a - b)[2];
+    }
+    rows.data[y * 4 + 3] = 255;
+  }
+  paperCtx.putImageData(rows, 0, 0);
   ctx.drawImage(paper, 0, top, Math.ceil(left) + 1, artH);
 
   const margin = canvasOf(Math.max(2, artW * .026), artH);

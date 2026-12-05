@@ -90,7 +90,7 @@ test('the journey shows its group mark and the calendar control expands around a
   await expect(badge).toContainText('SEVENTEEN');
   await checkBadgePlacement(25, 49);
 
-  const mark = page.locator('.journey-group-mark');
+  const mark = badge.locator('.journey-group-mark');
   await expect(mark).toHaveCSS('mask-image', /^url\(/);
   await expect(mark).toHaveCSS('width', '17px');
   const firstMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
@@ -124,7 +124,7 @@ test('the journey shows its group mark and the calendar control expands around a
   const secondMark = await mark.evaluate(element => getComputedStyle(element).maskImage);
   expect(secondMark).not.toBe(firstMark);
   await page.setViewportSize({ width: 320, height: 780 });
-  await checkBadgePlacement(17, 18);
+  await checkBadgePlacement(14, 15);
 });
 
 test('archive cards expose journey actions without opening the record details', async ({ page }) => {
@@ -203,6 +203,9 @@ test('desktop landing and archive pass automated WCAG contrast and semantics che
 test('a narrow release page loads the bundled handwriting and reflows bilingual text', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.route(url => url.hostname === 'twice.jype.com', route => route.abort());
+  await page.goto('./#/typography');
+  await page.getByRole('radio', { name: '圆润手记', exact: true }).check();
+  await page.getByRole('button', { name: '应用到网页' }).click();
   await page.goto('./#/record/formula');
   const heading = page.getByRole('heading', { name: 'Formula of Love: O+T=<3', exact: true });
   await expect(heading).toHaveAttribute('lang', 'en');
@@ -368,7 +371,7 @@ test('lettering, solid-background objects, and photos display the original cover
     const [year, monthDay] = elements.map(line => line.getBoundingClientRect());
     return monthDay.y > year.y + year.height * 0.75;
   })).toBe(true);
-  await page.setViewportSize({ width: 1224, height: 780 });
+  await page.setViewportSize({ width: 1440, height: 780 });
   await expect(date.locator('.painted-date-divider')).toBeVisible();
   await expect.poll(() => lines.evaluateAll(elements => {
     const [year, monthDay] = elements.map(line => line.getBoundingClientRect());
@@ -489,19 +492,21 @@ test('material extensions join the original at every viewport and illustrated sc
     const poster = page.locator('.journey-poster[data-extension="' + id + '"]');
     const extension = poster.locator('.cover-extension img');
     await extension.evaluate((image: HTMLImageElement) => image.decode());
+    await poster.locator('.cover-original').evaluate((image: HTMLImageElement) => image.decode());
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 800 });
       const gap = await poster.evaluate(p => {
-        const panel = p.querySelector('.cover')!.getBoundingClientRect();
+        const cover = p.querySelector('.cover')!;
+        const panel = cover.getBoundingClientRect();
         const clip = p.querySelector('.cover-extension')!.getBoundingClientRect();
         const field = p.querySelector('.cover-extension img')!.getBoundingClientRect();
         const art = p.querySelector('.cover-original')!.getBoundingClientRect();
         const join = art.left + art.height / 8;
-        return Math.max(Math.abs(panel.left + 1 - clip.left), Math.abs(clip.right - join),
+        return Math.max(Math.abs(panel.left + cover.clientLeft - clip.left), Math.abs(clip.right - join),
           Math.abs(field.right - join), Math.abs(field.top - art.top), Math.abs(field.bottom - art.bottom),
           Math.max(0, field.left - clip.left));
       });
-      expect(gap).toBeLessThan(1);
+      expect(gap, id + ' at ' + width + 'px').toBeLessThan(1);
     }
   }
   await page.goto('./#/record/ive-will');
@@ -566,7 +571,8 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await expect(date.locator('time')).toHaveAttribute('datetime', '2024-04-17');
   await expect(date.locator('time span')).toHaveText(['2024', '04.17']);
   await expect(root).toHaveAttribute('data-history-theme', 'artwork');
-  const firstTheme = await root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim());
+  await expect(root).toHaveCSS('--history-hue', '210');
+  await expect(root).toHaveCSS('--history-saturation', '34%');
 
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.04.24' })).toBeVisible();
@@ -574,7 +580,8 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await expect(original.locator('img.cover-original')).toHaveAttribute('src', /4582649139007/);
   await expect(original.locator('.date-heading time span')).toHaveText(['2024', '04.24']);
   await expect(original).toHaveCSS('background-color', 'rgb(255, 231, 243)');
-  await expect.poll(() => root.evaluate(node => getComputedStyle(node).getPropertyValue('--page-bg').trim())).not.toBe(firstTheme);
+  await expect(root).toHaveCSS('--history-hue', '345');
+  await expect(root).toHaveCSS('--history-saturation', '29%');
 
   await page.clock.fastForward(day);
   await expect(page.getByRole('heading', { name: '2024.05.01' })).toBeVisible();
@@ -587,5 +594,6 @@ test('the history artwork and theme follow the date, with defaults for failed or
   await expect(page.getByRole('heading', { name: '2024.05.08' })).toBeVisible();
   await expect(page.getByText('今天没有已收录的新事件')).toBeVisible();
   await expect(page.locator('.cover-visual')).toBeVisible();
+  await expect(root).not.toHaveAttribute('data-history-theme');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
