@@ -1,7 +1,8 @@
 import type { ImportMode } from './ImportTypes.ts';
+import type { EdgeRepeat } from '../../scripts/cover-classifier/edgeRepeat.ts';
 
 export type Sample = { x: number; y: number; w: number; h: number };
-export type PosterSetup = { mode: ImportMode; color: string; sample: Sample };
+export type PosterSetup = { mode: ImportMode; color: string; sample: Sample; repeat?: EdgeRepeat };
 const bounded = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 const mod = (n: number, d: number) => ((n % d) + d) % d;
 export function canvasOf(width: number, height: number) {
@@ -129,6 +130,42 @@ function extendTexture(ctx: CanvasRenderingContext2D, source: HTMLCanvasElement,
   return field.fits;
 }
 
+function extendEdgeRepeat(ctx: CanvasRenderingContext2D, source: HTMLCanvasElement, repeat: EdgeRepeat,
+  left: number, top: number, artW: number, artH: number) {
+  if (repeat.kind === 'tile') {
+    // The first period ends where the next would begin at the cover's left edge.
+    const width = source.width * repeat.period;
+    const ribbon = canvasOf(width, source.height);
+    ribbon.getContext('2d')!.drawImage(source, 0, 0, width, source.height, 0, 0, ribbon.width, ribbon.height);
+    const pattern = ctx.createPattern(ribbon, 'repeat-x');
+    if (!pattern) return false;
+    pattern.setTransform(new DOMMatrix().translate(left, top).scale(artW * repeat.period / ribbon.width, artH / ribbon.height));
+    ctx.fillStyle = pattern;
+    ctx.fillRect(0, top, Math.ceil(left) + 1, artH);
+    return true;
+  }
+
+  // Read the line colors from the unobstructed side. Use the cover's boundary
+  // color near the join so a narrow printed paper margin can stay visible.
+  const paper = canvasOf(1, source.height);
+  const paperCtx = paper.getContext('2d')!;
+  paperCtx.imageSmoothingQuality = 'high';
+  paperCtx.drawImage(source, source.width * .64, 0, source.width * .32, source.height, 0, 0, 1, paper.height);
+  ctx.drawImage(paper, 0, top, Math.ceil(left) + 1, artH);
+
+  const margin = canvasOf(Math.max(2, artW * .026), artH);
+  const marginCtx = margin.getContext('2d')!;
+  marginCtx.drawImage(source, 0, 0, 1, source.height, 0, 0, margin.width, margin.height);
+  marginCtx.globalCompositeOperation = 'destination-in';
+  const mask = marginCtx.createLinearGradient(0, 0, margin.width, 0);
+  mask.addColorStop(0, 'transparent');
+  mask.addColorStop(1, 'black');
+  marginCtx.fillStyle = mask;
+  marginCtx.fillRect(0, 0, margin.width, margin.height);
+  ctx.drawImage(margin, left - margin.width, top, margin.width, artH);
+  return true;
+}
+
 function extendSoftly(ctx: CanvasRenderingContext2D, source: HTMLCanvasElement, sample: Sample, left: number) {
   // Downsample only the selected background. Keep the low-frequency colours
   // while avoiding obvious repeats of silhouettes, lettering and sharp edges.
@@ -153,7 +190,10 @@ export function renderImportPoster(source: HTMLCanvasElement, setup: PosterSetup
   const artW = source.width * scale, artH = source.height * scale;
   const left = w - inset - artW, top = (h - artH) / 2;
   let regular = true;
-  if (setup.mode === 'texture') regular = extendTexture(ctx, source, setup.sample, left, top, artW, artH);
+  if (setup.mode === 'texture') {
+    regular = setup.repeat ? extendEdgeRepeat(ctx, source, setup.repeat, left, top, artW, artH)
+      : extendTexture(ctx, source, setup.sample, left, top, artW, artH);
+  }
   if (setup.mode === 'soft') extendSoftly(ctx, source, setup.sample, left);
   if (setup.mode === 'preserve') {
     ctx.shadowColor = 'rgba(0,0,0,.21)'; ctx.shadowBlur = h * .044; ctx.shadowOffsetY = h * .014;

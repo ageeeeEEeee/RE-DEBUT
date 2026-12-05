@@ -97,3 +97,47 @@ test('diagonal texture continues in phase across the join without repeating the 
   });
   expect(metrics.redCopies).toBe(0); expect(metrics.agreement, JSON.stringify(metrics)).toBeGreaterThan(.98);
 });
+
+test('a ruled background is continued automatically without copying the ink drawing', async ({ page }) => {
+  await page.goto('./#/import');
+  const png = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 192;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#fafafa';
+    ctx.fillRect(0, 0, 192, 192);
+    ctx.fillStyle = '#d8d8d8';
+    for (let y = 18; y < 185; y += 8) ctx.fillRect(6, y, 180, 2);
+    ctx.fillStyle = '#bd163f';
+    ctx.fillRect(36, 34, 67, 90);
+    return canvas.toDataURL().split(',')[1];
+  });
+  const rows = [
+    { name: 'records.csv', data: new TextEncoder().encode(
+      '团名,出道日期,作品/活动名,事件日期,类型,图片文件名\n纹理测试,2025-01-01,线纸,2025-01-03,专辑,paper.png') },
+    { name: 'paper.png', data: new Uint8Array(Buffer.from(png, 'base64')) },
+  ];
+  const file = await templateZip(rows);
+  await page.getByLabel('导入 ZIP').setInputFiles({
+    name: 'paper.zip', mimeType: 'application/zip', buffer: Buffer.from(await file.arrayBuffer()),
+  });
+  await page.getByRole('button', {name:'读取文件'}).click();
+  await expect(page.locator('.import-material strong')).toHaveText('有规律的重复花纹');
+  await expect(page.getByRole('button', {name:'纹理延展', exact:true})).toHaveAttribute('aria-pressed', 'true');
+  const poster = page.getByRole('img', {name:'线纸 海报，日期 2025-01-03'});
+  await expect(poster).toBeVisible();
+  const counts = await poster.evaluate(el => {
+    const canvas = el as HTMLCanvasElement, ctx = canvas.getContext('2d')!;
+    const data = ctx.getImageData(8, 0, 1, canvas.height).data;
+    let lines = 0, red = 0, dark = false;
+    for (let i = 0; i < data.length; i += 4) {
+      const next = data[i] < 235;
+      if (next && !dark) lines++;
+      if (data[i] - data[i + 1] > 20) red++;
+      dark = next;
+    }
+    return { lines, red };
+  });
+  expect(counts.lines).toBeGreaterThanOrEqual(17);
+  expect(counts.red).toBe(0);
+});

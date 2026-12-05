@@ -150,14 +150,15 @@ export function CoverImport({ onSave, onClose }: Props) {
           const recommendation = await classifyCover(canvas).catch(() => null);
           const initial = initialSample(canvas);
           next.push({ meta, cover, approved: false, recommendation, mode: recommendation?.mode ?? 'preserve',
-            color: initial.color, sample: recommendation?.sample ?? initial.sample });
+            color: initial.color, sample: recommendation?.sample ?? initial.sample, repeat: recommendation?.repeat });
         } catch (e) { throw Error(meta.filename + '：' + message(e)); }
       }
       if (active.current) { setDrafts(next); setSelected(0); setSaved(false); }
     });
   }
   function changeEntry(changes: Partial<PosterSetup>) {
-    setDrafts(entries => entries.map((d, i) => i === selected ? { ...d, ...changes, approved: false, edited: true } : d));
+    setDrafts(entries => entries.map((d, i) => i === selected
+      ? { ...d, ...changes, repeat: changes.sample ? undefined : d.repeat, approved: false, edited: true } : d));
   }
   function confirm() {
     const next = drafts.map((d, i) => i === selected ? { ...d, approved: true } : d);

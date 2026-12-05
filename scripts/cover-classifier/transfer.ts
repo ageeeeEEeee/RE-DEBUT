@@ -4,6 +4,7 @@ import wasmLoader from '../../node_modules/onnxruntime-web/dist/ort-wasm-simd-th
 import encoderAsset from './mobilenet-cover.onnx?url';
 import head from './transfer-model.json' with { type: 'json' };
 import { analyzeBackground, backgroundSide } from './background.ts';
+import { findEdgeRepeat, hasEdgeDetail } from './edgeRepeat.ts';
 import { readSample, type CoverMaterial } from './inference.ts';
 
 const width = 224;
@@ -36,7 +37,8 @@ export async function detectWithTransfer(canvas: HTMLCanvasElement) {
   const { embedding } = await model.run({pixel_values:new Tensor('float32', values, [1,3,width,width])});
   const vector = embedding.data as Float32Array;
   const magnitude = Math.max(1e-8, Math.sqrt(vector.reduce((n,p)=>n+p*p,0)));
-  const background = analyzeBackground(readSample(canvas,backgroundSide));
+  const boundary = readSample(canvas, backgroundSide);
+  const background = analyzeBackground(boundary);
   const features = [
     ...Array.from(vector, p => p / magnitude),
     ...background.stats.map((p,i)=>Math.max(-4,Math.min(4,(p-head.geometryMean[i])/head.geometryStd[i])) * head.geometryScale),
@@ -53,17 +55,21 @@ export async function detectWithTransfer(canvas: HTMLCanvasElement) {
   };
   const scores=probabilities(head.temperature);
   const ranked=[...scores].sort((a,b)=>b-a);
+  const patternAtBoundary = background.patternBothSides && hasEdgeDetail(boundary);
   let best = scores.indexOf(ranked[0]);
   if (head.geometryPolicy && best!==3 && (head.geometryPolicy!==2 || probabilities(1)[3]<.29)) {
     const repeats = background.periodic>=4 ||
       (head.geometryPolicy===3 && background.periodic>=2 && background.patternQuality>=.74);
     if (background.solid>=6 && background.uniformCorners>=3) best=0;
-    else if (repeats && background.solid<6) best=1;
+    else if (repeats && background.solid<6 && patternAtBoundary) best=1;
   }
   const material=head.labels[best] as CoverMaterial | 'mixed';
   return {
     material,
     uncertain: material === 'mixed' || ranked[0] < head.reviewScore || ranked[0]-ranked[1] < head.reviewMargin,
+    solidSupported: background.solid >= 4 && background.uniformCorners >= 2,
+    textureSupported: background.periodic >= 2 && patternAtBoundary,
+    repeat: material !== 'landscape' ? findEdgeRepeat(boundary) : undefined,
     sample: material==='periodic' && background.periodic >= 2 ? background.patternSample
       : material==='irregular' ? background.smoothSample : undefined,
   };

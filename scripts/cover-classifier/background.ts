@@ -26,7 +26,7 @@ export function analyzeBackground(rgb: ArrayLike<number>) {
   }).sort((a,b)=>b.votes-a.votes || b.corners-a.corners || a.window.spread-b.window.spread)[0];
   // A period must beat neighboring displacements, and the same lag must recur
   // in separated windows. Use different sample parities to avoid stripe aliasing.
-  let periodic = {votes:0, jump:0, agreement:0, from:0, axis:0};
+  let periodic = {votes:0, jump:0, agreement:0, from:0, bothSides:false};
   for (const axis of [0,1]) {
     const matches = windows.map(w=>{
       const errors: number[] = [];
@@ -48,7 +48,8 @@ export function analyzeBackground(rgb: ArrayLike<number>) {
       const votes=scores.filter(Boolean).length;
       const agreement=scores.reduce((a,b)=>a+b,0)/Math.max(1,votes);
       if (votes>periodic.votes || (votes===periodic.votes && agreement>periodic.agreement)) {
-        periodic={votes,jump:lag+1,agreement,from:scores.indexOf(Math.max(...scores)),axis};
+        periodic={votes,jump:lag+1,agreement,from:scores.indexOf(Math.max(...scores)),
+          bothSides:[0, 3, 5].some(i => scores[i] > 0) && [2, 4, 7].some(i => scores[i] > 0)};
       }
     }
   }
@@ -68,6 +69,6 @@ export function analyzeBackground(rgb: ArrayLike<number>) {
     return {x:w.x/backgroundSide,y:w.y/backgroundSide,w:size/backgroundSide,h:size/backgroundSide};
   };
   return {stats, solid:solid.votes, uniformCorners:solid.corners, periodic:periodic.votes,
-    patternQuality:periodic.agreement, patternSample:box(periodic.from),
+    patternQuality:periodic.agreement, patternSample:box(periodic.from), patternBothSides:periodic.bothSides,
     smoothSample:box(windows.map(w=>w.activity+w.spread*.13).reduce((best,n,i,all)=>n<all[best]?i:best,0))};
 }
